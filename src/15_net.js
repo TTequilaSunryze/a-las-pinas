@@ -1,7 +1,7 @@
 /* ===== ONLINE: sala de hasta 8 casas (WebRTC directo) + rollback =====
    El que crea la sala es el centro: cada amigo se conecta directo con su PC y ella reparte los botones.
    El servidor público de PeerJS solo los presenta; la pelea no pasa por ahí. */
-const VERSION = 'p11', MAXPC = 8;
+const VERSION = 'p13', MAXPC = 8;
 const NETCFG = {
   signal: 'wss://0.peerjs.com/peerjs',
   ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }],
@@ -14,8 +14,8 @@ const ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', rid = n => Array.from(crypto.getRandomVal
 class Link {
   constructor(peer) { this.peer = peer; this.pid = -1; this.st = 'link'; this.rtt = 0; this.last = performance.now(); this.pend = []; this.cid = ''; this.pc = this.ctl = this.inp = null; }
   msg(o) { if (this.ctl && this.ctl.readyState === 'open') this.ctl.send(JSON.stringify(o)); }
-  raw(b) { if (this.inp && this.inp.readyState === 'open' && this.inp.bufferedAmount < 60000) this.inp.send(b); }
-  kill() { clearTimeout(this.to); this.st = 'off'; try { if (this.pc) this.pc.close(); } catch (_) { } }
+  raw(b) { if (this.via && (this.alt = (this.alt | 0) + 1) % this.via) return; if (this.inp && this.inp.readyState === 'open' && this.inp.bufferedAmount < 60000) this.inp.send(b); }
+  kill() { clearTimeout(this.to); clearTimeout(this.tp); if (this.pu) this.pu.cerrar(); this.st = 'off'; try { if (this.pc) this.pc.close(); } catch (_) { } }
 }
 const Net = {
   st: 'off', host: false, pid: 0, code: '', links: [], cb: {},
@@ -34,23 +34,23 @@ const Net = {
   },
   beat() { if (this.ws && this.ws.readyState === 1) this.ws.send('{"type":"HEARTBEAT"}'); },
   create() { this.close(); this.host = true; this.pid = 0; this.st = 'opening'; this.tok = rid(8); this.code = rid(4); this.open('alaspinas-' + this.code); this.timer(); },
-  join(code, n) { this.close(); this.n = n || 1; this.host = false; this.pid = -1; this.st = 'opening'; this.tok = rid(8); this.code = code; this.open('alaspinas-g-' + rid(10)); this.timer(); },
+  join(code) { this.close(); this.host = false; this.pid = -1; this.st = 'opening'; this.tok = rid(8); this.code = code; this.open('alaspinas-g-' + rid(10)); this.timer(); },
   send(type, payload, dst) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, payload, dst })); },
   async sig(m) {
     const by = () => this.links.find(l => l.peer === m.src);
     if (m.type === 'OPEN') {
       if (this.host) { if (this.st === 'opening') { this.st = 'on'; this.fire('state', 'room'); } return; }
-      this.st = 'link'; this.fire('state', 'link'); const l = this.add('alaspinas-' + this.code); l.cid = 'dc_' + rid(10).toLowerCase();
+      this.st = 'link'; this.fire('state', 'link'); const l = this.add('alaspinas-' + this.code); l.cid = 'dc_' + rid(10).toLowerCase(); l.k = rid(26);
       this.chan(l, l.pc.createDataChannel('ctl')); this.chan(l, l.pc.createDataChannel('inp', { ordered: false, maxRetransmits: 0 })); await l.pc.setLocalDescription(await l.pc.createOffer());
-      this.send('OFFER', { sdp: this.sdp(l), type: 'data', connectionId: l.cid, metadata: { v: VERSION }, label: l.cid, reliable: false, serialization: 'binary' }, l.peer);
+      this.send('OFFER', { sdp: this.sdp(l), type: 'data', connectionId: l.cid, metadata: { v: VERSION, k: l.k }, label: l.cid, reliable: false, serialization: 'binary' }, l.peer);
     } else if (m.type === 'ID-TAKEN') { if (this.host && this.st === 'opening') this.create(); }
     else if (m.type === 'EXPIRE') { if (!this.host && this.st === 'link') this.fail('No encontré esa sala. Revisá el código, y que tu amigo la tenga abierta.'); }
     else if (m.type === 'OFFER' && this.host) {
       // Formato oficial de PeerJS: el servidor corta los mensajes que no lo respetan.
       if (!m.payload || !m.payload.sdp || by() || this.links.length > MAXPC + 4) return;
-      const l = this.add(m.src); l.cid = m.payload.connectionId; l.ans = true; l.pc.ondatachannel = e => this.chan(l, e.channel); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); await l.pc.setLocalDescription(await l.pc.createAnswer());
+      const l = this.add(m.src); l.cid = m.payload.connectionId; l.k = String(m.payload.metadata && m.payload.metadata.k || ''); l.ans = true; l.pc.ondatachannel = e => this.chan(l, e.channel); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); await l.pc.setLocalDescription(await l.pc.createAnswer());
       this.send('ANSWER', { sdp: this.sdp(l), type: 'data', connectionId: l.cid }, l.peer);
-    } else if (m.type === 'ANSWER' && !this.host && by()) { const l = by(); l.ans = true; await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); }
+    } else if (m.type === 'ANSWER' && !this.host && by()) { const l = by(); l.ans = true; if (l.pc.signalingState === 'closed') return; await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); }
     else if (m.type === 'CANDIDATE' && by() && m.payload && m.payload.candidate) { const l = by(); this.anota(l.rem, m.payload.candidate.candidate); if (l.pc.remoteDescription) await l.pc.addIceCandidate(m.payload.candidate).catch(() => { }); else l.pend.push(m.payload.candidate); }
   },
   sdp(l) { const d = l.pc.localDescription; return { type: d.type, sdp: d.sdp }; },
@@ -58,7 +58,7 @@ const Net = {
   /* cuántos caminos ofreció cada PC: h = red de la casa, s = internet, r = servidor puente */
   anota(o, c) { const k = / typ (host|srflx|prflx|relay)/.exec(c || ''); if (k && / udp /i.test(c)) o[k[1][0]] = (o[k[1][0]] || 0) + 1; },
   porque(l) {
-    const a = l.loc, b = l.rem, yo = this.host ? 'Alguien quiso entrar y no pudo. ' : '', k = o => 'h' + (o.h || 0) + 's' + (o.s || 0) + 'r' + (o.r || 0), cod = ` (código ${k(a)}-${k(b)})`;
+    const a = l.loc, b = l.rem, yo = this.host ? 'Alguien quiso entrar y no pudo. ' : '', k = o => 'h' + (o.h || 0) + 's' + (o.s || 0) + 'r' + (o.r || 0), cod = (l.pu ? ' Tampoco se pudo por el puente.' : '') + ` (código ${k(a)}-${k(b)})`;
     if (!l.ans) return 'La sala existe pero no contestó. El que la creó tiene que tener el juego abierto y a la vista.' + cod;
     if (!a.s && !a.r) return yo + 'Tu internet no deja salir la conexión directa. Suele ser una VPN, el antivirus o el firewall: apagá la VPN y permití el navegador.' + cod;
     if (!b.s && !b.r) return yo + 'El internet del otro no deja salir la conexión directa. Suele ser una VPN, el antivirus o el firewall de esa PC.' + cod;
@@ -69,13 +69,22 @@ const Net = {
   add(peer) {
     const l = new Link(peer), pc = l.pc = new RTCPeerConnection({ iceServers: NETCFG.ice.concat(NETCFG.turn) }); this.links.push(l); l.loc = {}; l.rem = {};
     pc.onicecandidate = e => { if (e.candidate) this.anota(l.loc, e.candidate.candidate); if (e.candidate) this.send('CANDIDATE', { candidate: e.candidate.toJSON(), type: 'data', connectionId: l.cid }, l.peer); };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.gone(l, l.st === 'link' ? this.porque(l) : ''); };
-    l.to = setTimeout(() => { if (l.st === 'link') this.gone(l, this.porque(l)); }, 20000);
+    pc.onconnectionstatechange = () => { if (pc.connectionState !== 'failed' && pc.connectionState !== 'closed') return; if (l.st === 'link' && l.k && Puente.hay) this.puente(l); else this.gone(l, l.st === 'link' ? this.porque(l) : ''); };
+    l.tp = setTimeout(() => this.puente(l), 2200);
+    l.to = setTimeout(() => { if (l.st === 'link') this.gone(l, this.porque(l)); }, 32000);
     return l;
+  },
+  /* la conexión directa tarda o falló: se prueba también por el puente, y gana la que abra primero. Decide el que entra */
+  puente(l) {
+    if (l.st !== 'link' || l.pu || l.up && !this.host || !l.k || !Puente.hay) return; if (!this.host) this.fire('state', 'puente');
+    l.pu = Puente.abrir(l.k, this.host, {
+      corta: () => { if (l.st !== 'link' || l.up && !this.host) return false; l.pc.onconnectionstatechange = l.pc.ondatachannel = null; for (const d of [l.ctl, l.inp]) if (d) d.onopen = d.onclose = d.onmessage = null; l.ctl = l.inp = null; l.up = false; l.pc.close(); return true; },
+      up: (a, b, cada) => { l.via = cada; this.chan(l, a); this.chan(l, b); }, fin: () => this.gone(l)
+    });
   },
   chan(l, d) {
     d.binaryType = 'arraybuffer'; l[d.label] = d;
-    const up = () => { if (!l.up && l.ctl && l.inp && l.ctl.readyState === 'open' && l.inp.readyState === 'open') { l.up = true; l.msg({ t: 'hi', v: VERSION }); } };
+    const up = () => { if (!l.up && l.ctl && l.inp && l.ctl.readyState === 'open' && l.inp.readyState === 'open') { l.up = true; if (l.pu && !l.via && !this.host) l.pu.cerrar(); l.msg({ t: 'hi', v: VERSION }); } };
     d.onopen = up; d.onclose = () => this.gone(l);
     d.onmessage = e => { l.last = performance.now(); if (d.label === 'inp') return this.fire('inp', e.data, l); let m; try { m = JSON.parse(e.data); } catch (_) { return; } this.ctlMsg(l, m); };
     if (d.readyState === 'open') up();
@@ -87,9 +96,9 @@ const Net = {
       if (!this.host || l.st !== 'link') return;
       const used = this.on().map(q => q.pid), pid = [1, 2, 3, 4, 5, 6, 7].find(k => k < MAXPC && !used.includes(k));
       if (!pid) { l.msg({ t: 'full' }); return void setTimeout(() => this.gone(l), 600); }
-      l.pid = pid; l.st = 'on'; clearTimeout(l.to); l.msg({ t: 'you', pid }); this.fire('join', l);
+      l.pid = pid; l.st = 'on'; clearTimeout(l.to); clearTimeout(l.tp); if (l.pu && !l.via) l.pu.cerrar(); l.msg({ t: 'you', pid }); this.fire('join', l);
     } else if (m.t === 'full') this.fail('Esa sala ya está llena: entran ' + MAXPC + '.');
-    else if (m.t === 'you' && !this.host) { this.pid = m.pid | 0; l.pid = 0; l.st = this.st = 'on'; clearTimeout(l.to); const w = this.ws; setTimeout(() => { if (this.ws === w && w && !this.host) { this.ws = null; w.close(); } }, 2500); this.fire('state', 'on'); }
+    else if (m.t === 'you' && !this.host) { this.pid = m.pid | 0; l.pid = 0; l.st = this.st = 'on'; clearTimeout(l.to); clearTimeout(l.tp); const w = this.ws; setTimeout(() => { if (this.ws === w && w && !this.host) { this.ws = null; w.close(); } }, 2500); this.fire('state', 'on'); }
     else if (m.t === 'ping') l.msg({ t: 'pong', a: m.a });
     else if (m.t === 'pong') { const r = performance.now() - m.a; l.rtt = l.rtt ? l.rtt * .8 + r * .2 : r; }
     else if (l.st === 'on') this.fire('msg', m, l);
@@ -100,7 +109,7 @@ const Net = {
   gone(l, why) {
     if (l.st === 'off') return; const was = l.st; l.kill(); if (!this.links.includes(l)) return;
     if (this.host) { this.links = this.links.filter(q => q !== l); if (was === 'on') this.fire('leave', l); else if (why) this.fire('miss', why); }
-    else if (was === 'on') { this.close(); this.fire('lost'); } else if (why && this.n < 2) this.join(this.code, 2); else this.fail(why || 'No se pudo conectar con la sala. Probá de nuevo.');
+    else if (was === 'on') { this.close(); this.fire('lost'); } else this.fail(why || 'No se pudo conectar con la sala. Probá de nuevo.');
   },
   fail(t) { this.close(); this.st = 'err'; this.fire('fail', t); },
   close() { clearInterval(this.pi); clearTimeout(this.re); const { ws, links } = this; this.ws = null; this.links = []; this.st = 'off'; for (const l of links) l.kill(); try { if (ws) ws.close(); } catch (_) { } }

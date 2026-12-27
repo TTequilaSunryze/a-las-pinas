@@ -44,8 +44,8 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen a
 
 Cada PC se conecta directo con la del que creó la sala, y esa reparte los botones: conviene que la cree el que tenga mejor internet, sobre todo si son muchos (con 8 sube cerca de 1 Mbps). Si la cierra, se corta para todos.
 Un servidor público gratuito (PeerJS) solo los presenta.
-Si la conexión falla, el juego prueba una segunda vez y después dice por qué: versiones distintas, sala cerrada, VPN o firewall, o router. El código del final (`h2s1r0-h2s1r0`) cuenta los caminos que ofreció cada PC: red de la casa, internet y servidor puente.
-Si dos casas no logran conectarse por el router, hace falta agregar un servidor puente (TURN) en `src/15_net.js` (`NETCFG.turn`).
+Si dos casas no logran conectarse directo por el router, el juego pasa solo por un puente (`src/15_a_puente.js`): las dos PC se mandan los datos, cifrados, a través de un servidor público gratuito de mensajes (HiveMQ; EMQX de repuesto, bastante más lento). Tarda unos 10 segundos más en entrar y se siente algo menos fluido que la conexión directa. Son servidores ajenos, sin garantía.
+Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewall, o router. El código del final (`h2s1r0-h2s1r0`) cuenta los caminos que ofreció cada PC: red de la casa, internet y TURN. Con una cuenta en un servicio TURN se puede cargar en `src/15_net.js` (`NETCFG.turn`).
 
 ## Relator, voces y música
 - **Cacho**, el relator, presenta la party y comenta las jugadas en los nueve juegos, con cartel y voz.
@@ -64,7 +64,7 @@ Si cambian golpes, reglas o personajes, subir también `VERSION` en `src/15_net.
 Agregar un renglón en `CARDS` (`src/14_tiros.js`): nombre, dibujo (`ic`, de los que están en `ICO` de `14_tiros_vista.js`), color, rareza, texto y qué números cambia. Subir también `VERSION`.
 
 ## Carpetas
-- Todos los juegos: `02_roster.js` personas · `03_rig.js` dibujo · `04_stage.js` fondos · `05_audio.js` sonidos · `05_musica.js` canciones · `05_voces.js` voces, gritos y relator · `15_net.js` online · `16_input.js` teclado, mouse y joystick · `17_main.js` menús y sala
+- Todos los juegos: `02_roster.js` personas · `03_rig.js` dibujo · `04_stage.js` fondos · `05_audio.js` sonidos · `05_musica.js` canciones · `05_voces.js` voces, gritos y relator · `15_a_puente.js` puente entre casas · `15_net.js` online · `16_input.js` teclado, mouse y joystick · `17_main.js` menús y sala
 - Clásico: `01_sim.js` motor y golpes · `06_view.js` cámara y marcador · `07_ai.js` compu
 - A volar: `08_volar.js` motor, poderes y escenarios · `09_volar_vista.js` cámara, dibujo y marcador · `10_volar_ia.js` compu
 - A fondo: `11_fondo_pistas.js` recorridos · `12_fondo.js` motor, autos, objetos y compu · `13_fondo_3d.js` dibujo 3D (WebGL) · `14_fondo_autos.js` autos y pilotos · `14_fondo_pais.js` paisajes · `14_fondo_lugares.js` Palermo, La Boca, Mar del Plata y Bariloche · `14_fondo_vista.js` cámara y marcador

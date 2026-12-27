@@ -247,7 +247,8 @@ function goOnline(g) {
   App.s = App.sess.s; tune(); show('fight');
 }
 Net.cb.state = st => {
-  if (st === 'link') { $('onMsg').textContent = Net.n > 1 ? 'No se pudo a la primera. Probando otra vez…' : 'Conectando con la sala…'; return; }
+  if (st === 'link') { $('onMsg').textContent = 'Conectando con la sala…'; return; }
+  if (st === 'puente') { $('onMsg').textContent = 'La conexión directa no sale. Probando por el puente…'; return; }
   App.sets = {}; App.mode = 'online'; Snd.play('bell');
   if (st === 'room') { App.gm = 'duel'; App.seats = [{ k: 'pc', pid: 0, id: App.last.me || 'rodri', lock: false }]; while (App.seats.length < MAXPC) App.seats.push(free()); tidy(); }
   else App.seats = [{ k: 'pc', pid: Net.pid, id: 'rodri', lock: false }];
@@ -516,5 +517,5 @@ addEventListener('resize', fit); fit();
 const fonts = () => { VVerso.olvida(); if (G3.ok) G3.atlas(); for (const k in stageCache) delete stageCache[k]; mkCards(); Menu.caras($('gCaras')); Menu.fotos(); };
 mkCards(); home(); if (/^#[A-Z]{4}$/i.test(location.hash)) { show('online'); $('iCode').value = location.hash.slice(1).toUpperCase(); $('onMsg').textContent = 'Te invitaron a esta sala. Tocá Entrar.'; }
 if (document.fonts) Promise.all([document.fonts.load('40px "Bowlby One"', 'ÑÁ'), document.fonts.load('700 30px "Barlow Condensed"')]).then(fonts, fonts); else fonts();
-if (/[?&]prueba/.test(location.search)) window.__T = { Musica, Voz, Rel, RELATOR, VCalle, Calle, VVoley, Voley, Cuerpo, Cancha3, drawFighter, PO, FAMOSOS, ARQUEROS, TODOS, byId, VFierros, Chapa, G3, Fierros, Arenas, Party, Menu, get View() { return Vw; }, Tiros, VTiros, Ptr, Pelotas, VPelotas, Verso, VVerso, Fondo, VFondo, Pistas, Pais, G3, Garage, raceOp, demo, home, goOnline, ENG, CRIT, Rel, VVista, Volar, aiVolar, MANY, App, Net, Session, Pad, Dev, step, newMatch, teamsOf, cloneS, hashS, aiInput, KITS, ROSTER, B, U, HALF, tick, render, Snd, show, begin, clean, startFight, toSelect, selUI, keys };
+if (/[?&]prueba/.test(location.search)) window.__T = { Puente, Musica, Voz, Rel, RELATOR, VCalle, Calle, VVoley, Voley, Cuerpo, Cancha3, drawFighter, PO, FAMOSOS, ARQUEROS, TODOS, byId, VFierros, Chapa, G3, Fierros, Arenas, Party, Menu, get View() { return Vw; }, Tiros, VTiros, Ptr, Pelotas, VPelotas, Verso, VVerso, Fondo, VFondo, Pistas, Pais, G3, Garage, raceOp, demo, home, goOnline, ENG, CRIT, Rel, VVista, Volar, aiVolar, MANY, App, Net, Session, Pad, Dev, step, newMatch, teamsOf, cloneS, hashS, aiInput, KITS, ROSTER, B, U, HALF, tick, render, Snd, show, begin, clean, startFight, toSelect, selUI, keys };
 requestAnimationFrame(frame);
