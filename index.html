@@ -200,7 +200,7 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
       <h2>Jugar online</h2>
       <div class="two">
         <div><h3>Abrí una sala</h3><p>Entran hasta 8, cada uno desde su casa. En Clásico pelean de a 4 y los demás miran. Te damos un código de 4 letras para pasarles. Conviene que la abra el que tenga mejor internet.</p><button class="big" id="bCreate">Crear sala</button></div>
-        <div><h3>Entrá a una sala</h3><p>Escribí el código que te pasaron.</p><form id="fJoin"><input id="iCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de sala" placeholder="ABCD"><button class="big">Entrar</button></form></div>
+        <div><h3>Entrá a una sala</h3><p>Escribí las cuatro letras o pegá la invitación completa.</p><form id="fJoin"><input id="iCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de sala" placeholder="ABCD"><button class="big">Entrar</button></form></div>
       </div>
       <p id="onMsg" role="status"></p>
       <button class="back" data-go="title">Volver</button>
@@ -3210,7 +3210,7 @@ const Bombas = (() => {
     const str=JSON.stringify({...s,ev:[]});
     let h=0;
     for (let i=0;i<str.length;i++) h=(Math.imul(h,31)+str.charCodeAt(i))|0;
-    return h;
+    return h >>> 0;
   }
   return { CN, ARM, SIZE, make, step, clone, hash, ai, launch, fly };
 })();
@@ -6016,8 +6016,24 @@ const VERSION = 'p12', MAXPC = 8;
 const NETCFG = {
   signal: 'wss://0.peerjs.com/peerjs',
   ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }]
-  // Si alguna casa no logra conectar, acá se agrega un servidor TURN.
 };
+
+// Open Relay publica este secreto para su modalidad Static Auth.
+// https://www.metered.ca/tools/openrelay/ · Las claves privadas de otros
+// proveedores nunca deben ir en el HTML. WebRTC cifra los datos extremo a extremo.
+async function roomIce() {
+  const ice = NETCFG.ice.slice();
+  if (!crypto.subtle) return ice;
+  try {
+    const enc = new TextEncoder(), host = 'staticauth.openrelay.metered.ca';
+    const username = (Math.floor(Date.now() / 1000) + 3600) + ':alaspinas';
+    const key = await crypto.subtle.importKey('raw', enc.encode('openrelayprojectsecret'), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+    const sig = await crypto.subtle.sign('HMAC', key, enc.encode(username));
+    ice.push({ urls: ['turn:' + host + ':80?transport=udp', 'turn:' + host + ':443?transport=tcp', 'turns:' + host + ':443?transport=tcp'],
+      username, credential: btoa(String.fromCharCode(...new Uint8Array(sig))) });
+  } catch (_) { /* Sin Web Crypto sigue disponible la conexión directa. */ }
+  return ice;
+}
 const ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => ABC[v % ABC.length]).join('');
 
 /* Una conexión con otra PC. pid = número de jugador en la sala (0 = quien la creó). */
@@ -6025,7 +6041,7 @@ class Link {
   constructor(peer) { this.peer = peer; this.pid = -1; this.st = 'link'; this.rtt = 0; this.last = performance.now(); this.pend = []; this.cid = ''; this.pc = this.ctl = this.inp = null; }
   msg(o) { if (this.ctl && this.ctl.readyState === 'open') this.ctl.send(JSON.stringify(o)); }
   raw(b) { if (this.inp && this.inp.readyState === 'open' && this.inp.bufferedAmount < 60000) this.inp.send(b); }
-  kill() { clearTimeout(this.to); this.st = 'off'; try { if (this.pc) this.pc.close(); } catch (_) { } }
+  kill() { clearTimeout(this.to); clearTimeout(this.answerTimer); this.st = 'off'; try { if (this.pc) this.pc.close(); } catch (_) { } }
 }
 const Net = {
   st: 'off', host: false, pid: 0, code: '', links: [], cb: {},
@@ -6034,75 +6050,164 @@ const Net = {
   get hub() { return this.links[0]; },
   /* servidor que presenta */
   open(id) {
-    const ws = this.ws = new WebSocket(`${NETCFG.signal}?key=peerjs&id=${id}&token=${this.tok}&version=1.5.4`), live = () => this.ws === ws;
-    ws.onmessage = e => { if (!live()) return; let m; try { m = JSON.parse(e.data); } catch (_) { return; } this.sig(m).catch(() => { if (!this.host) this.fail('No se pudo negociar la conexión.'); }); };
-    ws.onclose = ws.onerror = () => {
-      if (!live()) return; this.ws = null;
-      if (this.host && this.st === 'on') { clearTimeout(this.re); this.re = setTimeout(() => { if (this.host && this.st === 'on' && !this.ws) this.open(id); }, 2500); return; } // la sala sigue: vuelve a anotarse sola
-      if (this.st !== 'on' && this.st !== 'off') this.fail('No hay conexión con el servidor que presenta a los jugadores. Revisá internet y probá de nuevo.');
+    const ws = this.ws = new WebSocket(`${NETCFG.signal}?key=peerjs&id=${id}&token=${this.tok}&version=1.5.4`);
+    const live = () => this.ws === ws;
+    const lost = () => {
+      if (!live()) return;
+      this.ws = null; clearTimeout(this.openTimer);
+      try { ws.close(); } catch (_) { }
+      if (this.host && this.st === 'on') {
+        // Mantener las partidas y el código al recuperar la señalización.
+        clearTimeout(this.re);
+        this.re = setTimeout(() => { if (this.host && this.st === 'on' && !this.ws) this.open(id); }, 2000);
+      } else if (this.st === 'opening' || this.st === 'link') {
+        this.retry('Se cortó el contacto con el servidor de salas. Revisá tu conexión.');
+      }
+    };
+    this.openTimer = setTimeout(lost, 9500);
+    ws.onclose = ws.onerror = lost;
+    ws.onmessage = e => {
+      if (!live()) return;
+      let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+      if (m.type === 'OPEN') clearTimeout(this.openTimer);
+      if (m.type === 'ERROR' || m.type === 'ID-TAKEN' && this.st === 'on') { lost(); return; }
+      this.sig(m).catch(() => {
+        if (!live()) return;
+        if (!this.host && this.st !== 'on') this.retry('No se pudo negociar la conexión con la sala.');
+        else if (this.host) {
+          const l = this.links.find(q => q.peer === m.src && q.st === 'link');
+          if (l) this.gone(l);
+        }
+      });
     };
   },
+  retry(why) {
+    if (this.attempt >= 2) { this.fail(why); return; }
+    const host = this.host, code = this.code, attempt = this.attempt + 1;
+    this.close(); this.st = 'retry';
+    this.fire('progress', 'Reintentando ' + (host ? 'abrir la sala' : 'entrar a ' + code) + ' (' + attempt + '/2)…');
+    this.re = setTimeout(() => this.start(host, code, attempt), 1100);
+  },
   beat() { if (this.ws && this.ws.readyState === 1) this.ws.send('{"type":"HEARTBEAT"}'); },
-  create() { this.close(); this.host = true; this.pid = 0; this.st = 'opening'; this.tok = rid(8); this.code = rid(4); this.open('alaspinas-' + this.code); this.timer(); },
-  join(code) { this.close(); this.host = false; this.pid = -1; this.st = 'opening'; this.tok = rid(8); this.code = code; this.open('alaspinas-g-' + rid(10)); this.timer(); },
+  create() { this.start(true, rid(4), 1); },
+  join(code) { this.start(false, code, 1); },
+  start(host, code, attempt) {
+    this.close(); this.host = host; this.pid = host ? 0 : -1;
+    this.st = 'opening'; this.tok = rid(8); this.code = code; this.attempt = attempt;
+    this.open(host ? 'alaspinas-' + code : 'alaspinas-g-' + rid(10)); this.timer();
+  },
   send(type, payload, dst) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, payload, dst })); },
   async sig(m) {
     const by = () => this.links.find(l => l.peer === m.src);
     if (m.type === 'OPEN') {
       if (this.host) { if (this.st === 'opening') { this.st = 'on'; this.fire('state', 'room'); } return; }
+      if (this.st !== 'opening') return;
       this.st = 'link'; this.fire('state', 'link'); const l = this.add('alaspinas-' + this.code); l.cid = 'dc_' + rid(10).toLowerCase();
+      if (!await this.prepare(l)) return;
       this.chan(l, l.pc.createDataChannel('ctl')); this.chan(l, l.pc.createDataChannel('inp', { ordered: false, maxRetransmits: 0 })); await l.pc.setLocalDescription(await l.pc.createOffer());
+      if (l.st !== 'link') return;
       this.send('OFFER', { sdp: this.sdp(l), type: 'data', connectionId: l.cid, metadata: { v: VERSION }, label: l.cid, reliable: false, serialization: 'binary' }, l.peer);
-    } else if (m.type === 'ID-TAKEN') { if (this.host && this.st === 'opening') this.create(); }
-    else if (m.type === 'EXPIRE') { if (!this.host && this.st === 'link') this.fail('No encontré esa sala. Revisá el código, y que tu amigo la tenga abierta.'); }
+      this.flushIce(l);
+      l.answerTimer = setTimeout(() => {
+        if (l.st === 'link' && !l.pc.remoteDescription) this.retry('No respondió la sala. Revisá el código y que siga abierta.');
+      }, 8500);
+    } else if (m.type === 'ID-TAKEN') { if (this.st === 'opening') this.start(this.host, this.host ? rid(4) : this.code, this.attempt); }
+    else if (m.type === 'EXPIRE') { if (!this.host && this.st === 'link' && !this.hub?.pc?.remoteDescription) this.retry('No encontré esa sala. Revisá el código, y que tu amigo la tenga abierta.'); }
     else if (m.type === 'OFFER' && this.host) {
       // Formato oficial de PeerJS: el servidor corta los mensajes que no lo respetan.
       if (!m.payload || !m.payload.sdp || by() || this.links.length > MAXPC + 4) return;
-      const l = this.add(m.src); l.cid = m.payload.connectionId; l.pc.ondatachannel = e => this.chan(l, e.channel); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); await l.pc.setLocalDescription(await l.pc.createAnswer());
+      const l = this.add(m.src); l.cid = m.payload.connectionId; if (!await this.prepare(l)) return; l.pc.ondatachannel = e => this.chan(l, e.channel); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); await l.pc.setLocalDescription(await l.pc.createAnswer());
+      if (l.st !== 'link') return;
       this.send('ANSWER', { sdp: this.sdp(l), type: 'data', connectionId: l.cid }, l.peer);
-    } else if (m.type === 'ANSWER' && !this.host && by()) { const l = by(); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); }
-    else if (m.type === 'CANDIDATE' && by() && m.payload && m.payload.candidate) { const l = by(); if (l.pc.remoteDescription) await l.pc.addIceCandidate(m.payload.candidate).catch(() => { }); else l.pend.push(m.payload.candidate); }
+      this.flushIce(l);
+    } else {
+      const l = by(), data = m.payload;
+      if (!l || !data || data.connectionId !== l.cid) return;
+      if (m.type === 'ANSWER' && !this.host && l.pc && !l.pc.remoteDescription) {
+        clearTimeout(l.answerTimer);
+        await l.pc.setRemoteDescription(data.sdp);
+        if (l.st !== 'link') return;
+        this.fire('progress', 'Sala encontrada. Probando conexión directa y retransmisión…');
+        await this.drain(l);
+      } else if (m.type === 'CANDIDATE' && data.candidate) {
+        if (l.pc?.remoteDescription) await l.pc.addIceCandidate(data.candidate).catch(() => {});
+        else if (l.pend.length < 128) l.pend.push(data.candidate);
+      }
+    }
   },
   sdp(l) { const d = l.pc.localDescription; return { type: d.type, sdp: d.sdp }; },
   async drain(l) { const q = l.pend; l.pend = []; for (const c of q) await l.pc.addIceCandidate(c).catch(() => { }); },
   add(peer) {
-    const l = new Link(peer), pc = l.pc = new RTCPeerConnection({ iceServers: NETCFG.ice }); this.links.push(l);
-    pc.onicecandidate = e => { if (e.candidate) this.send('CANDIDATE', { candidate: e.candidate.toJSON(), type: 'data', connectionId: l.cid }, l.peer); };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.gone(l); };
-    l.to = setTimeout(() => { if (l.st === 'link') this.gone(l, 'Se encontraron, pero no se pudo abrir la conexión directa. Suele ser el router o la red del celu: prueben con otra red, o que cree la sala otro.'); }, 20000);
+    const l = new Link(peer);
+    this.links.push(l);
+    l.to = setTimeout(() => {
+      if (l.st === 'link') this.gone(l, 'La sala respondió, pero no se pudo abrir una ruta de juego. Prueben otra red o que otro cree la sala.');
+    }, 23000);
     return l;
   },
+  // Reservar el enlace antes de esperar credenciales para no perder candidatos.
+  async prepare(l) {
+    const iceServers = await roomIce();
+    if (l.st !== 'link') return false;
+    const pc = l.pc = new RTCPeerConnection({ iceServers });
+    l.pendingLocal = [];
+    pc.onicecandidate = e => {
+      if (!e.candidate || l.st === 'off') return;
+      const { candidate, sdpMid, sdpMLineIndex, usernameFragment } = e.candidate;
+      const data = { candidate: { candidate, sdpMid, sdpMLineIndex, usernameFragment }, type: 'data', connectionId: l.cid };
+      if (l.pendingLocal) l.pendingLocal.push(data);
+      else this.send('CANDIDATE', data, l.peer);
+    };
+    pc.onconnectionstatechange = () => {
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.gone(l);
+    };
+    return true;
+  },
+  flushIce(l) {
+    for (const data of l.pendingLocal) this.send('CANDIDATE', data, l.peer);
+    l.pendingLocal = null;
+  },
   chan(l, d) {
+    if (l.st === 'off' || !['ctl','inp'].includes(d.label) || l[d.label]) { d.close(); return; }
     d.binaryType = 'arraybuffer'; l[d.label] = d;
-    const up = () => { if (!l.up && l.ctl && l.inp && l.ctl.readyState === 'open' && l.inp.readyState === 'open') { l.up = true; l.msg({ t: 'hi', v: VERSION }); } };
+    const up = () => {
+      if (l.st !== 'link' || l.up || l.ctl?.readyState !== 'open' || l.inp?.readyState !== 'open') return;
+      l.up = true; l.last = performance.now(); l.msg({ t: 'hi', v: VERSION });
+      if (l.hello) this.ctlMsg(l, l.hello);
+    };
     d.onopen = up; d.onclose = () => this.gone(l);
-    d.onmessage = e => { l.last = performance.now(); if (d.label === 'inp') return this.fire('inp', e.data, l); let m; try { m = JSON.parse(e.data); } catch (_) { return; } this.ctlMsg(l, m); };
+    d.onmessage = e => { if (l.st === 'off') return; l.last = performance.now(); if (d.label === 'inp') return this.fire('inp', e.data, l); let m; try { m = JSON.parse(e.data); } catch (_) { return; } this.ctlMsg(l, m); };
     if (d.readyState === 'open') up();
   },
   ctlMsg(l, m) {
-    const dif = 'Tienen versiones distintas del juego. Usen todos el mismo archivo.';
+    if (!m || typeof m.t !== 'string' || l.st === 'off') return;
+    const dif = 'Tienen versiones distintas del juego. Recarguen la página y vuelvan a entrar.';
     if (m.t === 'hi') {
-      if (m.v !== VERSION) return void setTimeout(() => this.host ? this.gone(l, dif) : this.fail(dif), 300);
+      if (!l.up) { l.hello = m; return; }
+      if (m.v !== VERSION) {
+        if (!this.host) return this.fail(dif);
+        return void setTimeout(() => this.gone(l, dif), 600);
+      }
       if (!this.host || l.st !== 'link') return;
       const used = this.on().map(q => q.pid), pid = [1, 2, 3, 4, 5, 6, 7].find(k => k < MAXPC && !used.includes(k));
       if (!pid) { l.msg({ t: 'full' }); return void setTimeout(() => this.gone(l), 600); }
       l.pid = pid; l.st = 'on'; clearTimeout(l.to); l.msg({ t: 'you', pid }); this.fire('join', l);
-    } else if (m.t === 'full') this.fail('Esa sala ya está llena: entran ' + MAXPC + '.');
-    else if (m.t === 'you' && !this.host) { this.pid = m.pid | 0; l.pid = 0; l.st = this.st = 'on'; clearTimeout(l.to); const w = this.ws; setTimeout(() => { if (this.ws === w && w && !this.host) { this.ws = null; w.close(); } }, 2500); this.fire('state', 'on'); }
+    } else if (m.t === 'full' && !this.host) this.fail('Esa sala ya está llena: entran ' + MAXPC + '.');
+    else if (m.t === 'you' && !this.host && l.st === 'link') { this.pid = m.pid | 0; l.pid = 0; l.st = this.st = 'on'; clearTimeout(l.to); const w = this.ws; setTimeout(() => { if (this.ws === w && w && !this.host) { this.ws = null; w.close(); } }, 2500); this.fire('state', 'on'); }
     else if (m.t === 'ping') l.msg({ t: 'pong', a: m.a });
     else if (m.t === 'pong') { const r = performance.now() - m.a; l.rtt = l.rtt ? l.rtt * .8 + r * .2 : r; }
     else if (l.st === 'on') this.fire('msg', m, l);
   },
-  timer() { clearInterval(this.pi); this.pi = setInterval(() => { for (const l of this.on()) { l.msg({ t: 'ping', a: performance.now() }); if (performance.now() - l.last > 9000) this.gone(l); } }, 1000); },
+  timer() { clearInterval(this.pi); this.pi = setInterval(() => { for (const l of this.on()) { l.msg({ t: 'ping', a: performance.now() }); if (performance.now() - l.last > 16000) this.gone(l); } }, 1000); },
   all(o, but) { for (const l of this.on()) if (l !== but) l.msg(o); },
   /* se cayó una conexión */
   gone(l, why) {
     if (l.st === 'off') return; const was = l.st; l.kill(); if (!this.links.includes(l)) return;
     if (this.host) { this.links = this.links.filter(q => q !== l); if (was === 'on') this.fire('leave', l); else if (why) this.fire('miss', why); }
-    else if (was === 'on') { this.close(); this.fire('lost'); } else this.fail(why || 'No se pudo conectar con la sala. Probá de nuevo.');
+    else if (was === 'on') { this.close(); this.fire('lost'); } else this.retry(why || 'La sala respondió, pero no pudimos conectarnos. Probá con otra red.');
   },
   fail(t) { this.close(); this.st = 'err'; this.fire('fail', t); },
-  close() { clearInterval(this.pi); clearTimeout(this.re); const { ws, links } = this; this.ws = null; this.links = []; this.st = 'off'; for (const l of links) l.kill(); try { if (ws) ws.close(); } catch (_) { } }
+  close() { clearTimeout(this.openTimer); clearInterval(this.pi); clearTimeout(this.re); const { ws, links } = this; this.ws = null; this.links = []; this.st = 'off'; for (const l of links) l.kill(); try { if (ws) ws.close(); } catch (_) { } }
 };
 
 /* Todos los juegos hablan el mismo idioma: crear, avanzar un cuadro, copiar, controlar y compu. bits: qué parte de los 16 bits usa cada cuadro */
@@ -6141,7 +6246,7 @@ class Session {
     this.flush(); return { out, moved };
   }
   /* control: cada segundo se compara que todas las PCs hayan calculado lo mismo */
-  cmp(f, h, who) { const o = this.ck.get(f) || {}; o[who] = h; this.ck.set(f, o); if (o.yo !== undefined) for (const k in o) if (o[k] !== o.yo) this.desync = f; for (const k of this.ck.keys()) if (k < f - 600) this.ck.delete(k); }
+  cmp(f, h, who) { const o = this.ck.get(f) || {}; o[who] = h >>> 0; this.ck.set(f, o); if (o.yo !== undefined) for (const k in o) if (o[k] !== o.yo) this.desync = f; for (const k of this.ck.keys()) if (k < f - 600) this.ck.delete(k); }
   flush() {
     for (const [pid, l] of this.links) {
       const B2 = []; let z = 7 + this.n * 4;
@@ -6721,8 +6826,9 @@ function goOnline(g) {
   App.sess = new Session(App.F.slice(0, seats.length), te, g.rot & 7, own, clamp(g.dl | 0, 1, 6), App.ep, Net.host ? Net.on().map(l => ({ pid: l.pid, own: of(l.pid) })) : [{ pid: 0, own: seats.map((q, i) => i).filter(i => !own.includes(i)) }], Net.host, (p, b) => { const l = Net.links.find(q => q.pid === p); if (l) l.raw(b); }, (f, h) => { if (!Net.host) Net.hub.msg({ t: 'ck', f, h, ep: App.ep }); }, Eng, op);
   App.s = App.sess.s; tune(); show('fight');
 }
+Net.cb.progress = t => { if (App.scr === 'online') $('onMsg').textContent = t; };
 Net.cb.state = st => {
-  if (st === 'link') { $('onMsg').textContent = 'Conectando con la sala…'; return; }
+  if (st === 'link') { $('onMsg').textContent = 'Buscando la sala ' + Net.code + (Net.attempt > 1 ? ' (segundo intento)' : '') + '…'; return; }
   App.sets = {}; App.mode = 'online'; Snd.play('bell');
   if (st === 'room') { App.gm = 'duel'; App.seats = [{ k: 'pc', pid: 0, id: App.last.me || 'rodri', lock: false }]; while (App.seats.length < MAXPC) App.seats.push(free()); tidy(); }
   else App.seats = [{ k: 'pc', pid: Net.pid, id: 'rodri', lock: false }];
@@ -6860,9 +6966,35 @@ document.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => { Snd.play
 document.querySelectorAll('[data-kc]').forEach(b => b.onclick = () => { Snd.play('ok'); App.kc = b.dataset.kc; toSelect(modeFor); });
 const gameUI = () => { document.querySelectorAll('[data-game]').forEach(b => b.setAttribute('aria-pressed', b.dataset.game === App.game)); $('gmFight').hidden = kart() || party(); $('gmKart').hidden = !kart(); $('gmParty').hidden = !party(); $('gmH').textContent = party() ? '¿Cuánto dura?' : kart() ? '¿Qué corren?' : pelotas() || verso() ? '¿Cómo juegan?' : '¿Cómo pelean?'; { const e = document.querySelector('#gmFight [data-gm=team]'), f = document.querySelector('#gmFight [data-gm=ffa]'); e.hidden = verso(); const m = fierros() || bombas(); e.children[0].textContent = m ? 'Equipos' : '2 vs 2'; e.children[1].textContent = bombas() ? 'Dos alianzas de 2 a 4 escuadras.' : m ? 'Dos equipos, hasta 4 contra 4.' : 'Dos equipos, los cuatro a la vez.'; f.children[1].textContent = bombas() ? 'De tres a ocho escuadras.' : m ? 'De tres a ocho autos en la arena.' : 'De a tres o cuatro, cada uno en la suya.'; } document.querySelector('#gmFight [data-gm=duel] span').textContent = bombas() ? 'Dos escuadras de cuatro.' : 'Mano a mano.'; $('gmP').textContent = bombas() ? 'Cada jugador maneja cuatro cabezones. La compu ocupa los lugares libres.' : party() ? 'El 1º suma 10, el 2º 7, el 3º 5 y el 4º 4. La última vale doble.' : kart() ? 'Son 8 autos por carrera: los que falten los maneja la compu.' : 'Los lugares que falten los juega la compu.'; };
 document.querySelectorAll('[data-game]').forEach(b => b.onclick = () => { Snd.play('ui'); App.game = b.dataset.game; gameUI(); }); gameUI();
-$('bCreate').onclick = () => { Snd.play('ok'); $('onMsg').textContent = 'Abriendo la sala…'; Net.create(); };
-$('fJoin').onsubmit = e => { e.preventDefault(); const c = $('iCode').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length !== 4) { $('onMsg').textContent = 'El código tiene 4 letras.'; Snd.play('bad'); return; } $('onMsg').textContent = 'Buscando la sala…'; $('iCode').blur(); Net.join(c); };
-$('bCopy').onclick = async () => { const web = /^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname), t = `¡Te espero A LAS PIÑAS! Código de sala: ${Net.code}` + (web ? `\n${location.origin}${location.pathname}#${Net.code}` : ''); try { await navigator.clipboard.writeText(t); $('bCopy').textContent = 'Copiado'; } catch (_) { $('bCopy').textContent = 'Copialo a mano'; } setTimeout(() => $('bCopy').textContent = 'Copiar', 1800); };
+function roomCode(text) {
+  const value = text.trim();
+  const match = value.match(/(?:#|c[oó]digo de sala:\s*)([a-z]{4})(?![a-z])/i) || value.match(/^([a-z]{4})$/i);
+  return match ? match[1].toUpperCase() : '';
+}
+function invite() {
+  const code = roomCode(location.hash);
+  if (!code || !['title','online'].includes(App.scr) || !['off','err'].includes(Net.st)) return;
+  show('online'); $('iCode').value = code;
+  $('onMsg').textContent = 'Te invitaron a la sala ' + code + '. Tocá Entrar.';
+  $('fJoin').querySelector('button').focus();
+}
+addEventListener('hashchange', invite);
+$('iCode').addEventListener('paste', e => {
+  const code = roomCode(e.clipboardData?.getData('text') || '');
+  if (code) { e.preventDefault(); $('iCode').value = code; }
+});
+$('bCreate').onclick = () => {
+  if (Net.host && ['opening','retry'].includes(Net.st)) return;
+  Snd.play('ok'); $('onMsg').textContent = 'Abriendo la sala…'; Net.create();
+};
+$('fJoin').onsubmit = e => {
+  e.preventDefault();
+  const c = roomCode($('iCode').value);
+  if (!c) { $('onMsg').textContent = 'El código tiene 4 letras.'; Snd.play('bad'); return; }
+  if (!Net.host && c === Net.code && ['opening','link','retry'].includes(Net.st)) return;
+  $('onMsg').textContent = 'Buscando la sala…'; $('iCode').blur(); Net.join(c);
+};
+$('bCopy').onclick = async () => { const web = /^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname), t = `¡Te espero A LAS PIÑAS! Código de sala: ${Net.code}` + (web ? `\n${location.origin}${location.pathname}?sala=2#${Net.code}` : ''); try { await navigator.clipboard.writeText(t); $('bCopy').textContent = 'Copiado'; } catch (_) { $('bCopy').textContent = 'Copialo a mano'; } setTimeout(() => $('bCopy').textContent = 'Copiar', 1800); };
 $('bLock').onclick = lockIn;
 $('bSelBack').onclick = () => { Snd.play('ui'); if (!online() && App.turn > 0) { App.turn--; selUI(); } else if (App.mode === 'cpu' || App.mode === 'local') { const m = App.mode; home(); modeFor = m; show('modes'); } else home(); };
 $('bHelpBack').onclick = helpBack; $('bPadBack').onclick = () => { Pad.wiz = null; openHelp(helpF); };
@@ -6975,7 +7107,7 @@ try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMe
 function fit() { const w = Math.min(innerWidth, innerHeight * 16 / 9), h = w * 9 / 16, g = $('game'); g.style.width = w + 'px'; g.style.height = h + 'px'; g.style.fontSize = Math.max(8.5, w / 80) + 'px'; const d = Math.min(1920, Math.round(w * Math.min(2, devicePixelRatio || 1))); if (cv.width !== d) { cv.width = d; cv.height = Math.round(d * 9 / 16); } }
 addEventListener('resize', fit); fit();
 const fonts = () => { VVerso.olvida(); if (G3.ok) G3.atlas(); for (const k in stageCache) delete stageCache[k]; mkCards(); Menu.caras($('gCaras')); Menu.fotos(); };
-mkCards(); home(); if (/^#[A-Z]{4}$/i.test(location.hash)) { show('online'); $('iCode').value = location.hash.slice(1).toUpperCase(); $('onMsg').textContent = 'Te invitaron a esta sala. Tocá Entrar.'; }
+mkCards(); home(); invite();
 if (document.fonts) Promise.all([document.fonts.load('40px "Bowlby One"', 'ÑÁ'), document.fonts.load('700 30px "Barlow Condensed"')]).then(fonts, fonts); else fonts();
 if (/[?&]prueba/.test(location.search)) window.__T = { VFierros, Chapa, G3, Fierros, Arenas, Party, Menu, get View() { return Vw; }, Tiros, VTiros, Ptr, Pelotas, VPelotas, Verso, VVerso, Fondo, VFondo, Pistas, Pais, G3, Garage, raceOp, demo, home, goOnline, ENG, VVista, Volar, aiVolar, MANY, App, Net, Session, Pad, Dev, step, newMatch, teamsOf, cloneS, hashS, aiInput, KITS, ROSTER, B, U, HALF, tick, render, Snd, show, begin, clean, startFight, toSelect, selUI, keys };
 requestAnimationFrame(frame);
