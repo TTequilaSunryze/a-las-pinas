@@ -138,10 +138,10 @@ const VTiros = (() => {
         case 'out': { S('blast'); this.shk = 20; this.fl = 4; this.spark(x, y, 34, C(e.i), 13, 7); this.spark(x, y, 12, '#fff', 9, 5); ring(170, C(e.i), 14); const p = s.p[e.i]; this.fly.push({ i: e.i, x, y, vx: clamp(p.vx * .7, -9, 9) + (Math.random() - .5) * 5, vy: -11 - Math.random() * 4, a: 0, w: (Math.random() < .5 ? -1 : 1) * .16, r: p.st.r }); if (s.p.length > 2) { this.feed.push({ i: e.i, a: e.a, t: 0 }); if (this.feed.length > 3) this.feed.shift(); } break; }
         case 'elige': S('carta'); this.pan = null; break; case 'sel': if (e.i === this.me || s.sq) S('ui'); break; case 'carta': S('ok'); break;
         case 'round': this.pan = null; this.fly = []; this.nums = []; this.parts = []; this.tr.clear(); S('dash'); break;
-        case 'fight': this.announce('¡A LOS TIROS!', '#ffd23a', 38); S('bell'); if (!quiet && s.rd < 2) Snd.say('¡A los tiros!', .4); break;
+        case 'fight': this.announce('¡A LOS TIROS!', '#ffd23a', 38); S('bell'); break;
         case 'punto': this.pan = { te: e.i, rw: e.n, t: 0 }; if (e.n) S('cheer'); break;
         case 'apuren': this.announce('¡APÚRENSE!', '#ff5a3a', 80, 'Todos van perdiendo vida'); S('multa'); break;
-        case 'over': S('ko'); this.announce(`¡GANÓ ${this.side(e.i, s)}!`, '#ffd23a', 150); this.pan = null; if (!quiet) Snd.say('Ganó ' + this.side(e.i, s).toLowerCase(), .5); break;
+        case 'over': S('ko'); this.announce(`¡GANÓ ${this.side(e.i, s)}!`, '#ffd23a', 150); this.pan = null; break;
         case 'winpose': if (e.i >= 0) this.bubble(e.i, this.F[e.i].phrase); S('cheer'); break;
       }
     },

@@ -39,10 +39,10 @@ const Pad = {
 const keys = new Set(), taps = new Set(); // taps: teclas tocadas entre dos cuadros, para no perder toques cortísimos
 const rd = m => { let v = 0; for (const k of keys) v |= m[k] || 0; for (const k of taps) v |= m[k] || 0; return v; };
 const Dev = {
-  ids: ['k0', 'k1', 'g0', 'g1', 'g2', 'g3'], cur: {}, prev: {}, mask: {}, last: 'k0', plat: false, // plat: se está jugando A VOLAR (espacio salta)
+  ids: ['k0', 'k1', 'g0', 'g1', 'g2', 'g3'], cur: {}, prev: {}, mask: {}, on: new Set(), last: 'k0', plat: false, // plat: se está jugando A VOLAR (espacio salta)
   /* una vez por cuadro */
   poll() {
-    const g = Pad.list();
+    const g = Pad.list(); this.on = new Set([...keys, ...taps]); // on: las teclas de este cuadro, para las que no son botones de pelea
     for (const d of this.ids) { this.prev[d] = this.cur[d] || 0; const v = d === 'k0' ? rd(T0) | (this.plat && (keys.has('Space') || taps.has('Space')) ? B.LK : 0) : d === 'k1' ? rd(T1) : g[+d[1]] ? Pad.read(g[+d[1]]) : 0; this.mask[d] = (this.mask[d] || 0) & v; this.cur[d] = v; if (v & ~this.prev[d]) this.last = d; }
     taps.clear();
   },

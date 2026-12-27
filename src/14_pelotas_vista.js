@@ -96,7 +96,7 @@ const VPelotas = (() => {
       const S = quiet ? () => { } : (k, p) => Snd.play(k, p), mine = e.i === this.me, nm = i => this.F[i].name, g = P.geo(s.N), col = i => this.cols[i] || '#ffd23a', big = (t, c, d, z) => { this.big = { s: t, col: c, t: 0, d, z }; };
       switch (e.k) {
         case 'kcnt': S('beep'); big(e.n + '', '#fff', 56, 190); break;
-        case 'kgo': S('bell'); S('cheer'); big('¡A LOS PELOTAZOS!', '#ffd23a', 72, 86); if (!quiet) Snd.say('¡A los pelotazos!', .5); break;
+        case 'kgo': S('bell'); S('cheer'); big('¡A LOS PELOTAZOS!', '#ffd23a', 72, 86); break;
         case 'avisa': S('aviso'); break;
         case 'sale': S('torre'); { const j = e.j, d = -(g.th[j] + Math.PI / s.N), x = e.x + Math.sin(d) * g.tr, z = e.z + Math.cos(d) * g.tr; this.puff(x, 1, z, 7, ['#ffffff', '#d9dde4'], .32, .07, { l: 22, g: -.001, gr: 1, a: .8 }); } break;
         case 'ataja': S('peloteo', mine ? 1 : 0); this.puff(e.x, .6, e.z, 3, '#ffffff', .13, .1, { l: 12 }); if (this.v[e.i]) this.v[e.i].h = 1; break;
@@ -110,11 +110,11 @@ const VPelotas = (() => {
         case 'pasa': this.fb.push({ x: e.x, y: .55, z: e.z, vx: e.vx, vy: .03, vz: e.vz, ty: 2, R: [1, 0, 0, 0, 1, 0, 0, 0, 1], t: 0 }); break;
         case 'pfuera': {
           const [x, z] = this.pos(s, e.i), p = s.p[e.i], n = g.n[p.sd]; S('crash'); S('blast'); this.shk = 14; this.ex.push({ i: e.i, x, y: 1, z, vx: n[0] * .03, vy: .36, vz: n[1] * .03, a: -g.th[p.sd], t: 0 }); this.puff(x, .8, z, 26, ['#ff8a2a', '#ffd23a', '#ff4a3a', '#ffffff'], .5, .24, { l: 34, gr: 1, up: .12 }); this.puff(x, .8, z, 14, [col(e.i), '#2e2b3a', '#8f97a8'], .22, .3, { l: 46, up: .26, g: .012 }); this.puff(x, 1, z, 12, ['#4a4656', '#6d6c78'], .6, .1, { l: 60, gr: 1, up: .09, g: -.001, a: .7 });
-          if (!quiet && e.q > 1) { this.note(mine ? '¡TE QUEDASTE AFUERA!' : `${nm(e.i)}, ¡AFUERA!`, mine ? '#ff6a5a' : col(e.i), 100); Snd.say(mine ? 'Afuera' : nm(e.i).toLowerCase() + ', afuera', .5); } break; }
+          if (!quiet && e.q > 1) { this.note(mine ? '¡TE QUEDASTE AFUERA!' : `${nm(e.i)}, ¡AFUERA!`, mine ? '#ff6a5a' : col(e.i), 100); } break; }
         case 'bum': S('quake'); this.shk = Math.max(this.shk, 9); this.puff(e.x, .6, e.z, 24, ['#ff8a2a', '#ffd23a', '#ff4a3a', '#ffffff'], .5, .22, { l: 28, gr: 1, up: .1 }); this.puff(e.x, .8, e.z, 10, '#4a4656', .5, .08, { l: 46, gr: 1, up: .07, g: -.001, a: .7 }); break;
         case 'patapum': if (mine && !quiet) this.note('¡ERA UNA BOMBA!', '#ff6a5a', 70); break;
-        case 'apuren': S('multa'); big('¡APUREN!', '#ff6a5a', 76, 110); if (!quiet) Snd.say('¡Apuren!', .5); break;
-        case 'over': this.wt = 0; if (quiet) break; S('cheer'); S('bell'); { const L = s.p.filter(p => p.te === e.w), me = this.me >= 0 && s.p[this.me].te === e.w; big(me ? '¡GANASTE!' : L.length > 1 ? '¡GANARON!' : `¡GANÓ ${nm(L[0].i)}!`, me ? '#7df09a' : '#ffd23a', 120, 100); Snd.say(me ? '¡Ganaste!' : L.length > 1 ? '¡Ganaron!' : '¡Ganó ' + nm(L[0].i).toLowerCase() + '!', .5); } break;
+        case 'apuren': S('multa'); big('¡APUREN!', '#ff6a5a', 76, 110); break;
+        case 'over': this.wt = 0; if (quiet) break; S('cheer'); S('bell'); { const L = s.p.filter(p => p.te === e.w), me = this.me >= 0 && s.p[this.me].te === e.w; big(me ? '¡GANASTE!' : L.length > 1 ? '¡GANARON!' : `¡GANÓ ${nm(L[0].i)}!`, me ? '#7df09a' : '#ffd23a', 120, 100); } break;
       }
     },
     tick(s) {

@@ -28,19 +28,19 @@ const View = {
       case 'clash': S('clash'); this.spark(x, y, 16, '#fff', 9, 7); break; case 'armor': S('armor'); this.words.push({ s: '¡NI ME DOLIÓ!', x, y: y - 70, t: 0, r: -.1 }); break;
       case 'counter': this.note = { i: e.i, s: '¡TE LA VI VENIR!', t: 0 }; break;
       case 'tele': S('tele'); this.smoke(x, y - 60, 12, F[e.i].color); break; case 'quake': S('quake'); this.shk = 16; this.smoke(x, 0, 14); break;
-      case 'super': S('super'); this.ann = null; this.cut = { i: e.i, t: 0, d: e.d || 46 }; this.hype = 1; if (!quiet) Snd.say(F[e.i].moves.su, .7); break;
-      case 'taunt': this.bubble(e.i, F[e.i].phrase); if (F[e.i].look.extra === 'keytar') S('cumbia'); if (!quiet) Snd.say(F[e.i].phrase, 1); break;
-      case 'round': S('bell'); this.announce('ROUND ' + e.n, '#fff', 62); if (!quiet) Snd.say('Round ' + e.n, .4); break;
-      case 'fight': this.announce('¡PIÑAS!', '#ffd23a', 40); if (!quiet) Snd.say('¡Piñas!', .4); S('cheer'); break;
+      case 'super': S('super'); this.ann = null; this.cut = { i: e.i, t: 0, d: e.d || 46 }; this.hype = 1; if (!quiet) Voz.habla(F[e.i].id, F[e.i].moves.su, 3); break;
+      case 'taunt': this.bubble(e.i, F[e.i].phrase); if (F[e.i].look.extra === 'keytar') S('cumbia'); break;
+      case 'round': S('bell'); this.announce('ROUND ' + e.n, '#fff', 62); break;
+      case 'fight': this.announce('¡PIÑAS!', '#ffd23a', 40); S('cheer'); break;
       case 'ko': S('ko'); this.fl = 10; this.announce(e.i < 0 ? 'DOBLE K.O.' : 'K.O.', '#ff4a3a', 120); this.shk = 22; this.hype = 1; break;
       case 'out': S('ko'); this.fl = 5; this.shk = 16; this.hype = 1; this.feed.push({ i: e.i, a: e.a, t: 0 }); if (this.feed.length > 3) this.feed.shift(); break;
       case 'aim': S('ui'); break;
       case 'time': S('bell'); this.announce('¡TIEMPO!', '#fff', 100, e.i < 0 ? 'Empate' : ''); break;
-      case 'finish': S('ko'); this.fl = 8; this.announce('¡REMATALO!', '#ff4a3a', 110, (s.p.length > 2 ? (this.tags[e.i] === 'VOS' ? 'Vos: tocá' : `${this.F[e.i].name}: tocá`) : 'Tocá') + ' SÚPER o ESPECIAL'); this.shk = 14; if (!quiet) Snd.say('¡Rematalo!', .2); break;
+      case 'finish': S('ko'); this.fl = 8; this.announce('¡REMATALO!', '#ff4a3a', 110, (s.p.length > 2 ? (this.tags[e.i] === 'VOS' ? 'Vos: tocá' : `${this.F[e.i].name}: tocá`) : 'Tocá') + ' SÚPER o ESPECIAL'); this.shk = 14; break;
       case 'fatal': this.ann = null; S('super'); break; case 'fatalhit': S('hit', 2); this.fl = 6; this.shk = 24; this.spark(x, y, 26, '#ffd23a', 14, 9); break;
       case 'whistle': S('whistle'); break; case 'moon': S('moon'); this.shk = 14; break;
-      case 'remate': this.announce('REMATE', '#ff4a3a', 110, F[e.i].fatal); if (!quiet) Snd.say('Remate', .2); S('cheer'); break;
-      case 'winpose': this.bubble(e.i, F[e.i].phrase, s.ph === 'fatal' ? 105 : 0); if (F[e.i].look.extra === 'keytar') S('cumbia'); S('cheer'); if (!quiet && s.ph !== 'fatal') Snd.say('Gana ' + F[e.i].name.toLowerCase(), .5); break;
+      case 'remate': this.announce('REMATE', '#ff4a3a', 110, F[e.i].fatal); S('cheer'); break;
+      case 'winpose': this.bubble(e.i, F[e.i].phrase, s.ph === 'fatal' ? 105 : 0); if (F[e.i].look.extra === 'keytar') S('cumbia'); S('cheer'); break;
     }
   },
   tick(s) {

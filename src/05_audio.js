@@ -1,8 +1,8 @@
 /* ===== SONIDO: todo sintetizado, sin archivos ===== */
 const Snd = {
   ctx: null, vol: 1, mus: true, voice: true, song: null,
-  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const x = this.ctx = new A(); this.out = x.createDynamicsCompressor(); this.master = x.createGain(); this.master.gain.value = .8; this.out.connect(this.master); this.master.connect(x.destination); this.mg = x.createGain(); this.mg.gain.value = .3; this.mg.connect(this.out); const b = this.nb = x.createBuffer(1, x.sampleRate, x.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; setInterval(() => this.tick(), 60); },
-  mute(v) { this.muted = v; if (this.master) this.master.gain.value = v ? 0 : .8; if (v && window.speechSynthesis) speechSynthesis.cancel(); },
+  init() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const x = this.ctx = new A(); this.out = x.createDynamicsCompressor(); this.master = x.createGain(); this.master.gain.value = .8; this.out.connect(this.master); this.master.connect(x.destination); this.mg = x.createGain(); this.mg.gain.value = this.MV; this.mg.connect(this.out); const b = this.nb = x.createBuffer(1, x.sampleRate, x.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; setInterval(() => this.tick(), 60); },
+  mute(v) { this.muted = v; if (this.master) this.master.gain.value = v ? 0 : .8; if (v) Voz.calla(); },
   noise(t, d, f0, f1, g, type, to) { const x = this.ctx, s = x.createBufferSource(), f = x.createBiquadFilter(), a = x.createGain(); s.buffer = this.nb; s.loop = true; f.type = type || 'lowpass'; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d); a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(f); f.connect(a); a.connect(to || this.out); s.start(t, Math.random()); s.stop(t + d + .02); },
   tone(t, d, f0, f1, g, type, to) { const x = this.ctx, o = x.createOscillator(), a = x.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(a); a.connect(to || this.out); o.start(t); o.stop(t + d + .02); },
   play(k, pw) {
@@ -72,6 +72,22 @@ const Snd = {
       case 'ui': T(.06, 520, 700, .12, 'square'); break;
       case 'ok': T(.08, 520, 540, .13, 'square'); this.tone(t + .08, .14, 780, 800, .13, 'square'); break;
       case 'bad': T(.2, 220, 120, .16, 'square'); break;
+      /* vóley y fútbol callejero */
+      case 'salto': T(.12, 240, 480, .1, 'triangle'); break;
+      case 'silbato': for (const [a, d] of [[0, .13], [.18, .34]]) { const o = x.createOscillator(), l = x.createOscillator(), lg = x.createGain(), g = x.createGain(); o.frequency.value = 2750; l.frequency.value = 38; lg.gain.value = 130; l.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(.001, t + a); g.gain.linearRampToValueAtTime(.12, t + a + .015); g.gain.setValueAtTime(.12, t + a + d - .03); g.gain.exponentialRampToValueAtTime(.001, t + a + d); o.connect(g); g.connect(this.out); o.start(t + a); l.start(t + a); o.stop(t + a + d + .02); l.stop(t + a + d + .02); } break;
+      case 'vgolpe': T(.1, 330, 170, .6, 'triangle'); N(.05, 2400, 900, .34, 'bandpass'); break;
+      case 'varma': T(.07, 520, 400, .3, 'triangle'); N(.03, 3800, 2600, .16, 'bandpass'); break;
+      case 'vremate': N(.11, 5200, 700, .8, 'bandpass'); T(.2, 300, 60, .9); T(.05, 1100, 400, .25, 'square'); break;
+      case 'vred': for (let i = 0; i < 4; i++) this.noise(t + i * .035, .06, 2600 - i * 300, 900, .22, 'bandpass'); break;
+      case 'vpica': T(.13, 210, 80, .55); N(.04, 1200, 400, .24); break;
+      case 'patada': T(.13, 260 + (pw || 0) * 30, 85, .55 + (pw || 0) * .15, 'triangle'); N(.05 + (pw || 0) * .02, 2600, 600, .3 + (pw || 0) * .14, 'bandpass'); break;
+      case 'supertiro': T(.5, 900, 90, .5, 'sawtooth'); N(.55, 700, 5200, .5, 'bandpass'); T(.4, 90, 34, 1); break;
+      case 'cano': T(.1, 420, 900, .24, 'square'); this.tone(t + .1, .22, 900, 1500, .2, 'square'); N(.12, 1600, 4200, .24, 'bandpass'); break;
+      case 'palo': T(.8, 620, 600, .5, 'triangle'); T(.5, 1490, 1470, .22); N(.05, 5000, 2000, .5, 'bandpass'); break;
+      case 'atrapa': N(.09, 1500, 400, .55, 'bandpass'); T(.09, 200, 90, .5, 'triangle'); break;
+      case 'red': for (let i = 0; i < 7; i++) this.noise(t + i * .03, .07, 3600 - i * 320, 1500, .2, 'bandpass'); T(.2, 150, 60, .4); break;
+      case 'gritogol': for (let i = 0; i < 7; i++) Voz.sil(t + Math.random() * .12, 1.5 + Math.random() * .5, 150 + i * 26, 170 + i * 28, 'o', 'o', .075, { k: .86 + i * .05, n: .2 }); break;
+      case 'fanfarria': [0, 4, 7, 12, 7, 12].forEach((n, i) => { const f = 392 * Math.pow(2, n / 12), w = t + [0, .11, .22, .33, .5, .61][i]; for (const r of [1, 1.006, 2]) this.tone(w, i > 4 ? .7 : .13, f * r, f * r, r > 1.5 ? .05 : .12, 'sawtooth'); }); break;
       /* A LOS FIERROS */
       case 'metra': N(.05, 4200, 700, pw ? .3 : .16, 'bandpass'); T(.05, 210, 80, pw ? .3 : .14, 'square'); break;
       case 'misil': N(.5, 900, 3600, .34, 'bandpass'); T(.22, 260, 720, .12, 'sawtooth'); break;
@@ -84,45 +100,10 @@ const Snd = {
     }
   },
   cheer(g) { const x = this.ctx, t = x.currentTime, s = x.createBufferSource(), f = x.createBiquadFilter(), a = x.createGain(); s.buffer = this.nb; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = .7; a.gain.setValueAtTime(.001, t); a.gain.linearRampToValueAtTime(.28 * g, t + .35); a.gain.exponentialRampToValueAtTime(.001, t + 2.4); s.connect(f); f.connect(a); a.connect(this.out); s.start(t); s.stop(t + 2.5); },
-  say(txt, pitch) { if (this.muted || !this.voice || !window.speechSynthesis) return; try { const u = new SpeechSynthesisUtterance(txt); const v = speechSynthesis.getVoices(), e = v.find(z => /es-AR/i.test(z.lang)) || v.find(z => /es-(MX|US|419)/i.test(z.lang)) || v.find(z => /^es/i.test(z.lang)); if (!e) return; u.voice = e; u.lang = e.lang; u.pitch = pitch || .5; u.rate = 1.05; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (_) { } },
-  /* Secuenciador: 32 pasos. Notas en semitonos sobre la tónica; '.' = silencio */
-  songs: {
-    menu: { bpm: 96, root: 45, k: 'x..x..x.x..x..x.', s: '....x.......x...', h: 'x.xxx.xxx.xxx.xx', b: '0..0..7.0..0..3.5..5..0.7..7..5.', l: '7...c.a.7.5.3...5...a.7.5.3.0...', lt: 'triangle' },
-    canchita: { bpm: 138, root: 40, k: 'x...x...x...x.x.', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', b: '0.000.000.0030303.333.335.555.57', l: '0..3..5.7...5.3.0..3..5.a...7...', lt: 'sawtooth' },
-    terraza: { bpm: 104, root: 45, k: 'x.......x.......', s: '....x.......x..x', h: 'x.xxx.xxx.xxx.xx', b: '0...7.0.0...7.0.5...c.5.7...2.7.', l: '..c.c.a.c...7.....a.a.7.a...5...', lt: 'square' },
-    volar: { bpm: 150, root: 43, k: 'x..x..x.x..x..x.', s: '....x.......x..x', h: 'x.xxx.xxx.xxx.xx', b: '0.0.7.0.3.3.a.3.5.5.c.5.7.7.a.7.', l: '7.a.c...f.c.a.7.5.8.c...a...7...', lt: 'square' },
-    c_obelisco: { bpm: 132, root: 45, k: 'x..x..x.x..x..x.', s: '....x.......x...', h: 'x.xxx.xxx.xxx.xx', b: '0..0..7.0..0..8.5..5..0.7..7..7.', l: 'c...e.f.e.c.b...c...8.7.5.7.b...', lt: 'sawtooth' },
-    c_colores: { bpm: 118, root: 45, k: 'x...x.x.x...x.x.', s: '..x...x...x...x.', h: 'x.xxx.xxx.xxx.xx', b: '0...0.7.3...3.a.5...5.c.7...7.3.', l: 'c.cfc.a.f.fhf.c.c.caf.a.c.a.7...', lt: 'square' },
-    c_cataratas: { bpm: 144, root: 43, k: 'x..x..x..x..x.x.', s: '...x..x....x..x.', h: 'x.xx.xx.xx.xx.xx', b: '0..4..7..4..7.4.5..9..c..9..7.b.', l: 'g.e.c.e.g...j.g.h.e.c.9.b.e.c...', lt: 'triangle' },
-    c_fin: { bpm: 126, root: 40, k: 'x...x...x...x...', s: '....x.......x.x.', h: 'x.x.xxx.x.x.xxx.', b: '0.0.7.0.3.3.a.3.8.8.3.8.a.a.5.a.', l: 'c...f.e.c...a...8...c.a.7...a...', lt: 'sawtooth' },
-    c_palermo: { bpm: 140, root: 43, k: 'x...x...x...x...', s: '....x.......x...', h: '..x.x.x...x.x.xx', b: '0.0.7.4.9.9.4.9.5.5.c.5.7.7.b.7.', l: 'g...e.g.j...g.e.h...e.c.b.c.e...', lt: 'square' },
-    c_boca: { bpm: 124, root: 45, k: 'x.....x.x.....x.', s: '....x...x...x...', h: 'x...x...x...x.x.', b: '0..0..0.8..8..8.5..5..5.7..7..b.', l: 'c.f.e.f.c...7...8.c.b.c.8...7...', lt: 'sawtooth' },
-    c_mardel: { bpm: 156, root: 40, k: 'x...x.x.x...x.x.', s: '....x..x....x...', h: 'x.x.x.x.x.x.x.x.', b: '0.0.c.0.0.0.c.0.5.5.h.5.7.7.j.a.', l: 'c.c.e.g.e.c.a.c.h.g.e.c.b...g...', lt: 'triangle' },
-    c_bariloche: { bpm: 134, root: 41, k: 'x...x...x...x...', s: '..x...x...x...x.', h: 'x...x...x...x...', b: '0...7...5...c...7...2...0...7...', l: 'g.e.g.j.i.h.e...f.h.b.e.c...g...', lt: 'square' },
-    tiros: { bpm: 122, root: 40, k: 'x...x...x..x..x.', s: '....x.......x..x', h: '..x...x...x...xx', b: '0.0...0.3...0.5.0.0...0.7...6.5.', l: '....c...a.7.........f...e.c.a...', lt: 'square' },
-    verso: { bpm: 92, root: 45, k: 'x.....x...x.....', s: '....x.......x..x', h: 'x..xx..xx..xx..x', b: '0...7...3...a...5...c...7...2.7.', l: '....c...f.e.c.......8...b.8.7...', lt: 'triangle' },
-    calesita: { bpm: 136, root: 43, k: 'x.......x.......', s: '....x.......x...', h: '..x...x...x...x.', b: '0...7...0...4...5...c...7...2...', l: 'c.g.j.g.h.e.c.e.c.f.h.f.g.e.b.7.', lt: 'triangle' },
-    fierros: { bpm: 152, root: 40, k: 'x..xx...x..xx.x.', s: '....x.......x..x', h: 'x.x.x.x.x.x.x.x.', b: '0.00.0.3.0.5.0.60.00.0.3.0.a.7.5', l: 'c...c.f.e.c.....c...f.h.i.h.f.e.', lt: 'sawtooth' },
-    fierros2: { bpm: 144, root: 38, k: 'x...x..xx...x..x', s: '....x..x....x...', h: 'xxx.xxx.xxx.xxx.', b: '0.0.0.7.0.0.0.a.3.3.3.a.5.5.6.7.', l: '7.a.c...a.7.5...3.5.7...a.7.6.5.', lt: 'square' },
-    subte: { bpm: 126, root: 41, k: 'x...x...x...x...', s: '....x.......x...', h: '..x...x...x...x.', b: '0.0.0.3.0.0.0.5.0.0.0.3.7.5.3.2.', l: 'c.....a.....7...5.....7.....3...', lt: 'square' }
-  },
   /* motores: uno por cada jugador que se ve en esta PC. L: [{ v: velocidad 0–1, d: derrapa, o: afuera, b: turbo }] */
   mot: [], motT: 0,
   motor(L) {
     const x = this.ctx; if (!x) return; this.motT = performance.now(); while (this.mot.length < Math.min(2, L.length)) { const o = x.createOscillator(), o2 = x.createOscillator(), f = x.createBiquadFilter(), g = x.createGain(), n = x.createBufferSource(), nf = x.createBiquadFilter(), ng = x.createGain(); o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 700; g.gain.value = 0; o.connect(f); o2.connect(f); f.connect(g); g.connect(this.out); n.buffer = this.nb; n.loop = true; nf.type = 'bandpass'; nf.frequency.value = 1500; nf.Q.value = 1.4; ng.gain.value = 0; n.connect(nf); nf.connect(ng); ng.connect(this.out); o.start(); o2.start(); n.start(); this.mot.push({ o, o2, f, g, nf, ng }); }
     this.mot.forEach((m, i) => { const q = L[i], t = x.currentTime; if (!q) { m.g.gain.setTargetAtTime(0, t, .05); m.ng.gain.setTargetAtTime(0, t, .05); return; } const c = Math.min(3, Math.floor(q.v * 3.6)), r = q.v * 3.6 - c, h = 46 + (c ? 26 : 0) + (.25 + r * .75) * (62 + c * 7) + (q.b ? 26 : 0); m.o.frequency.setTargetAtTime(h, t, .04); m.o2.frequency.setTargetAtTime(h / 2, t, .04); m.f.frequency.setTargetAtTime(420 + q.v * 900 + (q.b ? 700 : 0), t, .06); m.g.gain.setTargetAtTime((.05 + q.v * .035) / Math.sqrt(L.length), t, .06); m.nf.frequency.setTargetAtTime(q.d ? 1700 : 520, t, .05); m.ng.gain.setTargetAtTime((q.d ? .1 : q.o ? .16 * q.v : .02 * q.v), t, .05); });
-  },
-  music(n) { if (this.song === n) return; this.song = n; this.stp = 0; this.nt = 0; },
-  tick() {
-    const x = this.ctx; if (this.mot.length && performance.now() - this.motT > 160) for (const m of this.mot) { m.g.gain.setTargetAtTime(0, x.currentTime, .04); m.ng.gain.setTargetAtTime(0, x.currentTime, .04); }
-    if (!x || !this.song || !this.mus || this.muted || document.hidden) { this.nt = 0; return; }
-    const S = this.songs[this.song], sp = 60 / S.bpm / 4; if (!this.nt || this.nt < x.currentTime) this.nt = x.currentTime + .05;
-    while (this.nt < x.currentTime + .2) {
-      const t = this.nt, i = this.stp % 16, j = this.stp % 32, m = this.mg, f = n => 440 * Math.pow(2, (S.root + n - 69) / 12), v = ch => parseInt(ch, 20);
-      if (S.k[i] === 'x') this.tone(t, .16, 150, 42, .9, 'sine', m); if (S.s[i] === 'x') { this.noise(t, .14, 3500, 900, .5, 'bandpass', m); this.tone(t, .08, 220, 120, .3, 'triangle', m); } if (S.h[i] === 'x') this.noise(t, .04, 8000, 6000, i % 4 ? .16 : .28, 'highpass', m);
-      if (S.b[j] !== '.') this.tone(t, sp * 1.7, f(v(S.b[j]) - 12 + 12), f(v(S.b[j])), .55, 'triangle', m);
-      if (S.l[j] !== '.' && ((this.stp / 32 | 0) % 2 || this.song === 'menu')) this.tone(t, sp * 2.4, f(v(S.l[j]) + 24), f(v(S.l[j]) + 24), .13, S.lt, m);
-      this.nt += sp; this.stp++;
-    }
   }
 };

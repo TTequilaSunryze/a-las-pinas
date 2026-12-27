@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
-<title>A LAS PIÑAS</title>
+<title>Party Con los Pibes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Bowlby+One&display=swap">
 <!--STYLE-->
@@ -13,7 +13,7 @@
   <canvas id="cv" width="1280" height="720" aria-label="Juego"></canvas>
   <div id="ui">
     <section id="title" class="scr">
-      <h1 class="logo"><span>A LAS</span> PIÑAS</h1>
+      <h1 class="logo">PARTY <span>CON LOS PIBES</span></h1>
       <nav class="menu">
         <button class="big fiesta" data-go="party"><b>Party</b><span>Todos los juegos, sumando puntos</span></button>
         <button class="big" data-go="online">Jugar online</button>
@@ -34,8 +34,8 @@
     </section>
     <section id="modes" class="scr panel" hidden>
       <h2>¿A qué juegan?</h2>
-      <button data-game="party" id="gParty"><b>Party</b><span>Todos los juegos seguidos, sumando puntos en cada uno. La última partida vale doble.</span><canvas id="gCaras" width="840" height="150"></canvas></button>
       <div class="three games">
+        <button data-game="party" id="gParty"><canvas id="gCaras" width="400" height="225"></canvas><b>Party</b><span>Todos los juegos, sumando puntos. La última vale doble.</span></button>
         <button data-game="volar"><canvas data-foto="volar" width="400" height="225"></canvas><b>A volar</b><span>Plataformas y poderes. Pierde el que sale volando de la pantalla.</span></button>
         <button data-game="pinas"><canvas data-foto="pinas" width="400" height="225"></canvas><b>Clásico</b><span>Pelea de frente, con barra de vida, combos y remate.</span></button>
         <button data-game="fondo"><canvas data-foto="fondo" width="400" height="225"></canvas><b>A fondo</b><span>Carreras con autos argentinos en 8 lugares reales del país.</span></button>
@@ -43,6 +43,8 @@
         <button data-game="pelotas"><canvas data-foto="pelotas" width="400" height="225"></canvas><b>A los pelotazos</b><span>Cuidá tu arco con un autito chocador. Cada gol saca una vida.</span></button>
         <button data-game="verso"><canvas data-foto="verso" width="400" height="225"></canvas><b>A puro verso</b><span>Póker de mentirosos. Se apuestan piñas: el que pierde, reza.</span></button>
         <button data-game="fierros"><canvas data-foto="fierros" width="400" height="225"></canvas><b>A los fierros</b><span>Autos armados en una arena, a los choques y a los tiros.</span></button>
+        <button data-game="voley"><canvas data-foto="voley" width="400" height="225"></canvas><b>A la red</b><span>Vóley con armado, remate y bloqueo. Hasta 4 contra 4.</span></button>
+        <button data-game="calle"><canvas data-foto="calle" width="400" height="225"></canvas><b>A los caños</b><span>Fútbol callejero con trucos. En modo crack, el gol vale dos.</span></button>
       </div>
       <h3 id="gmH">¿Cómo pelean?</h3>
       <div class="three" id="gmFight">
@@ -56,8 +58,8 @@
       </div>
       <div class="three" id="gmParty" hidden>
         <button data-pn="4"><b>Corta</b><span>4 partidas. Unos 10 minutos.</span></button>
-        <button data-pn="7"><b>Completa</b><span>7 partidas: sale una de cada juego.</span></button>
-        <button data-pn="10"><b>Larga</b><span>10 partidas, para la noche entera.</span></button>
+        <button data-pn="9"><b>Completa</b><span>9 partidas: salen todos los juegos.</span></button>
+        <button data-pn="12"><b>Larga</b><span>12 partidas, para la noche entera.</span></button>
       </div>
       <p id="gmP">Los lugares que falten los juega la compu.</p>
       <button class="back" data-go="title">Volver</button>
@@ -104,7 +106,7 @@
     </section>
     <p id="net" hidden></p>
     <div id="toast" role="alert" hidden></div>
-    <div class="corner"><button id="bPause" aria-label="Pausa" hidden>II</button><button id="bSnd" aria-label="Sonido" aria-pressed="true">Sonido: sí</button></div>
+    <div class="corner"><button id="bPause" aria-label="Pausa" hidden>II</button><button id="bMus" aria-pressed="true">Música: sí</button><button id="bRel" aria-pressed="true">Relator: sí</button><button id="bVoz" aria-pressed="true">Voces: sí</button><button id="bSnd" aria-pressed="true">Sonido: sí</button></div>
   </div>
 </div>
 <!--SCRIPT-->

@@ -30,12 +30,12 @@ const VFierros = (() => {
     cacho(k, x, y, z, vx, vy, vz, o) { o = o || {}; if (this.ch.length > 70) this.ch.shift(); this.ch.push({ k, x, y, z, vx, vy, vz, a: Math.random() * TAU, p: 0, q: 0, va: rn(-.12, .12), vp: rn(-.25, .25), vq: rn(-.2, .2), l: o.l || 90, sc: o.sc || 1, pc: o.pc, rs: o.rs === undefined ? .15 : o.rs }); },
     cerca(x, z, d) { return this.cam.some(c => c && hyp(c.e[0] - x, c.e[2] - z) < d); },
     event(e, s, quiet) {
-      const L = this.eyes, eye = L.includes(e.i) && !(this.me < 0 && this.net), near = e.x === undefined || this.cerca(e.x, e.z, 46), S = quiet || !near ? () => { } : (k, p, w) => { if (w && this.t - (this.sn[k] || -99) < w) return; this.sn[k] = this.t; Snd.play(k, p); }, say = (t, p) => { if (!quiet) Snd.say(t, p || .5); }, nm = i => i < 0 ? '' : this.F[i].name, solo1 = L.length < 2;
+      const L = this.eyes, eye = L.includes(e.i) && !(this.me < 0 && this.net), near = e.x === undefined || this.cerca(e.x, e.z, 46), S = quiet || !near ? () => { } : (k, p, w) => { if (w && this.t - (this.sn[k] || -99) < w) return; this.sn[k] = this.t; Snd.play(k, p); }, nm = i => i < 0 ? '' : this.F[i].name, solo1 = L.length < 2;
       const sac = (x, z, n) => L.forEach((i, k) => { const c = this.cam[k]; if (c) { const d = hyp(c.e[0] - x, c.e[2] - z); this.shk[i] = Math.max(this.shk[i], n * clamp(1.3 - d / 34, 0, 1)); } });
       switch (e.k) {
         case 'kcnt': if (!quiet) Snd.play('beep'); this.big = { s: e.n + '', col: '#fff', t: 0, d: 48 }; break;
-        case 'kgo': if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.big = { s: '¡A LOS FIERROS!', col: '#ffd23a', t: 0, d: 72 }; say('¡A los fierros!', .4); break;
-        case 'apuren': if (!quiet) Snd.play('multa'); this.big = { s: '¡APUREN!', col: '#ff6a5a', t: 0, d: 84, b: 'Sin choripanes, y todo pega más' }; say('¡Apuren!'); break;
+        case 'kgo': if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.big = { s: '¡A LOS FIERROS!', col: '#ffd23a', t: 0, d: 72 }; break;
+        case 'apuren': if (!quiet) Snd.play('multa'); this.big = { s: '¡APUREN!', col: '#ff6a5a', t: 0, d: 84, b: 'Sin choripanes, y todo pega más' }; break;
         case 'fbala': { const p = s.p[e.i], v = this.v && this.v[e.i]; if (!v || !this.cerca(p.x, p.z, 70)) break; const f = Math.atan2(e.x - p.x, e.z - p.z), m = [v.x + Math.sin(f) * 1.9, v.y + .95, v.z + Math.cos(f) * 1.9]; this.tr.push({ a: m, b: [e.x, e.y, e.z], t: 0, d: hyp(e.x - m[0], e.z - m[2]) }); this.puff(...m, 1, ['#fff2b0', '#ffb03a'], .3, .02, { l: 4, g: 0, up: 0, gr: 0, e: .15 }); this.puff(e.x, e.y, e.z, e.a >= 0 ? 3 : 2, e.a >= 0 ? ['#ffd23a', '#fff', '#ff8a2a'] : ['#e8e4d8', '#ffd23a'], .11, .13, { l: 11, g: .012, up: .1, gr: 0, e: .3 }); if (this.cerca(p.x, p.z, 46)) S('metra', eye ? 1 : 0, eye ? 3 : 5); if (e.a >= 0 && this.v[e.a]) this.v[e.a].h = Math.max(this.v[e.a].h, 3); break; }
         case 'ftira': S({ cania: 'misil', paloma: 'misil', sifon: 'misil', helado: 'shoot', migue: 'chispa', brasa: 'sw', cable: 'corte' }[e.h], e.h === 'brasa' ? 2 : 1, 3); this.puff(e.x, e.y + 1, e.z, 6, ['#ffffff', '#ffd23a'], .3, .08, { l: 14 }); break;
         case 'fvacio': if (eye) { S('bad'); this.word(e.i, 'SIN ARMAS: JUNTÁ UNA', '#cfd6e2', 46); } break;
@@ -70,8 +70,8 @@ const VFierros = (() => {
           break; }
         case 'fbaja': {
           this.fd.unshift({ i: e.i, a: e.a, h: e.h, t: 0, u: e.u }); this.fd.length = Math.min(5, this.fd.length); if (quiet) break; const c = CA[e.h] || ''; if (eye) this.word(e.i, e.u ? '¡QUEDASTE AFUERA!' : e.a >= 0 ? `TE BAJÓ ${nm(e.a)}` : '¡BUM!', '#ff6a5a', 104); if (this.words[e.i] && eye) this.words[e.i].b = c && 'Caíste ' + c + (e.u ? '' : e.li === 1 ? ' · te queda una vida' : ` · te quedan ${e.li} vidas`);
-          if (e.a >= 0 && e.a !== e.i && L.includes(e.a) && !(this.me < 0 && this.net)) { this.word(e.a, `¡BAJASTE A ${nm(e.i)}!`, '#7df09a', 84); Snd.play('ok'); } if (e.u) { Snd.play('cheer'); if (!eye) say(nm(e.i).toLowerCase() + ', afuera', .5); } break; }
-        case 'over': { const W = s.p.filter(p => p.te === e.w), me = L.some(i => s.p[i].te === e.w) && !(this.me < 0 && this.net); if (!quiet) { Snd.play('bell'); Snd.play('cheer'); say(me && solo1 ? '¡Ganaste!' : W.map(p => nm(p.i)).join(' y ')); } this.big = { s: me && solo1 ? '¡GANASTE!' : W.length > 1 ? '¡GANÓ EL EQUIPO DE ' + nm(W[0].i) + '!' : `¡GANÓ ${nm(W[0].i)}!`, col: '#ffd23a', t: 0, d: 130 }; break; }
+          if (e.a >= 0 && e.a !== e.i && L.includes(e.a) && !(this.me < 0 && this.net)) { this.word(e.a, `¡BAJASTE A ${nm(e.i)}!`, '#7df09a', 84); Snd.play('ok'); } if (e.u) { Snd.play('cheer'); } break; }
+        case 'over': { const W = s.p.filter(p => p.te === e.w), me = L.some(i => s.p[i].te === e.w) && !(this.me < 0 && this.net); if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.big = { s: me && solo1 ? '¡GANASTE!' : W.length > 1 ? '¡GANÓ EL EQUIPO DE ' + nm(W[0].i) + '!' : `¡GANÓ ${nm(W[0].i)}!`, col: '#ffd23a', t: 0, d: 130 }; break; }
         case 'match': this.res = { t: 0 }; break;
       }
     },

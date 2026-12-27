@@ -1,23 +1,26 @@
-# A LAS PIÑAS
+# Party Con los Pibes
 
-Juego para PC, de 1 a 8 personas, con online directo entre casas. Todo el juego es un solo archivo: `dist/a-las-pinas.html`.
+Juego para PC, de 1 a 8 personas, con online directo entre casas. Todo el juego es un solo archivo: `dist/party-con-los-pibes.html`.
 
-Personajes: Gasti, Gus, Lucho, Mauro, Rodri, Axel y Facu.
+Personajes: Gasti, Gus, Lucho, Mauro, Rodri, Axel y Facu. Los lugares que no ocupa una persona los juegan parodias de famosos argentinos: Lio, Diego, Susana, Mirtha, Guille, Ricardo, Manu, Charly, Marcelo y Gaby (Dibu y Pato atajan en el fútbol). No se pueden elegir para uno, pero contra la compu sí se elige a quién enfrentar.
 
 ## Modo Party
-Todos los juegos seguidos, sumando puntos. Se juegan 4, 7 o 10 partidas: salen al azar y ninguno se repite hasta que salieron todos. En cada una el 1º suma 10, el 2º 7, el 3º 5, y siguen 4, 3, 2, 1 y 0 (de a dos: 10 y 4). La última vale doble. Los empatados suman lo mismo.
+Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen al azar y ninguno se repite hasta que salieron todos. En cada una el 1º suma 10, el 2º 7, el 3º 5, y siguen 4, 3, 2, 1 y 0 (de a dos: 10 y 4). La última vale doble. Los empatados suman lo mismo.
 - Entre partida y partida está el tablero: cuánto sumó cada uno, quién va primero, qué juego sigue y con qué teclas se juega.
 - Online es de 2 a 8. Si alguien se cae, la compu juega por esa persona; si vuelve a entrar con el código, recupera el lugar y los puntos. El que llega con la party empezada toma el lugar de una compu, o suma uno nuevo.
 - En la misma PC o contra la compu es de 2 a 4.
 - Con más de 4 no sale Clásico, que es de a cuatro.
+- En A la red y A los caños los equipos salen por sorteo y los que ganan suman lo mismo. Si son impares, un famoso completa el equipo.
 
-## Siete juegos en uno
+## Nueve juegos en uno
 - **A volar**: plataformas, poderes y objetos. Cada golpe suma % y cuanto más tenés, más lejos salís volando. Se pierde una vida al salir de la pantalla. Se gana por vidas, por bajas o juntando empanadas.
 - **Clásico**: pelea de frente con barra de vida, combos y remate.
 - **A fondo**: carreras de 8 autos argentinos en 3D, a tres vueltas, con derrapes, turbos y objetos. Hay 8 pistas: Obelisco, Siete Colores, Cataratas, Fin del Mundo, Bosques de Palermo, Caminito, Mar del Plata y Bariloche. Las últimas cuatro siguen calles reales, con sus edificios en su lugar (el Planetario y el Rosedal; la Bombonera y el Transbordador; el Casino, los lobos marinos y el Torreón; el Centro Cívico y la Catedral). **Carrera** es una pista; **Copa Argentina** son cuatro seguidas desde la que elijan, sumando puntos. En **Practicar** se corre contra el reloj y se guarda tu récord.
 - **A los tiros**: duelos cortos con el mouse, al estilo de Rounds. El que pierde la ronda elige una de cinco cartas y se vuelve más fuerte. Hay 42 cartas que se combinan y 29 mapas: 13 para uno contra uno y 16 más grandes para cuando son más, de tres tamaños (hasta 4, hasta 6 y hasta 8). En los grandes la cámara te sigue y unas caritas en el borde marcan dónde están los demás. En **Practicar** elegís una carta cada vez que bajás al muñeco.
 - **A los pelotazos**: cada uno cuida su arco con un autito chocador, al estilo del Crashball de Crash Bash. Las torres de las esquinas tiran pelotas, cada gol saca una vida y el que se queda sin vidas explota. Gana el último. Canchas: El Potrero, La Costa (redes que tapan arcos), La Calesita (gira en el medio) y El Boliche (pelota dorada que saca tres y bomba que aturde). En **Practicar** jugás solo contra las paredes y se guarda tu récord de atajadas seguidas.
 - **A puro verso**: póker de mentirosos en un bar, al estilo de Liar's Bar. Dos cartas en la mano y cinco en la mesa. No se apuestan fichas sino piñas: todos arrancan con una y se sube hasta seis. El que gana la mano zafa; los demás, también los que se fueron, abren una de seis puertas, que tienen tantas piñas como habían puesto. Si te toca una, perdés una vida. Gana el último sentado. Se puede poner cara de agrandado, llorar o apurar a los otros. En **Practicar** no se pierden vidas y se ve la chance de ganar.
+- **A la red**: vóley al estilo de Just Volleyball. Tres toques por lado: se recibe, se arma y se remata, con salto, bloqueo y tirada al piso. Se apunta con el mouse adónde va la pelota y el saque se carga y se suelta en el verde. Canchas: El Club, La Playa, La Terraza y El Glaciar. En **Practicar** se saca y se juega sin que cuenten los puntos.
+- **A los caños**: fútbol callejero al estilo de FIFA Street 2. Trucos, caños, pases por arriba, paredes contra la reja y tiros de volea y de chilena. Cada truco que sale llena la barra de estilo; llena, entra en modo crack y el próximo gol vale doble. Cada equipo lleva un arquero famoso. Canchas: El Potrero, La Ribera, Bajo la Autopista y La Jaula. En **Practicar** el rival juega tranquilo.
 - **A los fierros**: combate de autos en una arena, al estilo de Twisted Metal. Los mismos seis autos de A fondo, con metralleta, siete armas que se juntan del piso (cañitas, palomas, sifón, helado, miguelitos, brasas y cable pelado) y un especial distinto cada uno. Chocar también saca vida: cuenta la velocidad, el turbo y el peso. El choripán cura y el bidón llena el turbo. Arenas: El Obelisco (rampas, techos y el 60 que pasa sin frenar), El desarmadero, El campo y El puerto; crecen según cuántos juegan. Cuando el reloj llega a cero (entre un minuto y medio y cuatro, según las vidas) los motores se empiezan a fundir, para que no se haga eterno. En **Practicar** hay un rival que no tira.
 
 ## Modos
@@ -28,11 +31,13 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 7 o 10 partidas: salen a
 - **A puro verso**: 1 vs 1 y todos contra todos (de 3 a 8), con 1, 2 o 3 vidas. Cada cuatro manos se arranca con una piña más, hasta tres. Online cada turno tiene 25 segundos; contra la compu no hay reloj. Se juega con teclado, joystick, mouse o tocando la pantalla.
 - **A fondo**: hasta 8 personas en 8 autos.
 - **A los fierros**: 1 vs 1, por equipos (hasta 4 vs 4) y todos contra todos (de 3 a 8), con 1, 2, 3 o 5 vidas. También contra la compu se puede jugar de a 8.
-- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, que llega a 8).
-- Los siete juegos van online, contra la compu o varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
+- **A la red**: 1 vs 1 y por equipos (2 vs 2, 3 vs 3 o 4 vs 4), a 5, 7, 11 o 15 puntos con dos de diferencia.
+- **A los caños**: 1 vs 1 y por equipos (hasta 4 vs 4), a 2, 3, 5 o 7 goles. Los compañeros que falten los pone la compu, y con E se cambia de jugador.
+- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red y A los caños, que llegan a 8).
+- Los nueve juegos van online, contra la compu o varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
 
 ## Jugar online
-1. Mandales `a-las-pinas.html` (WhatsApp Web, Discord, mail). Todos tienen que usar el mismo archivo.
+1. Mandales `party-con-los-pibes.html` (WhatsApp Web, Discord, mail). Todos tienen que usar el mismo archivo.
 2. Cada uno lo abre con doble clic en Chrome o Edge.
 3. Uno toca **Jugar online → Crear sala** y pasa el código de 4 letras. Los demás lo escriben y tocan **Entrar**. Entran hasta 8.
 4. El que creó la sala elige el juego, el modo, el lugar o la pista, las reglas y los equipos.
@@ -41,23 +46,32 @@ Cada PC se conecta directo con la del que creó la sala, y esa reparte los boton
 Un servidor público gratuito (PeerJS) solo los presenta.
 Si dos casas no logran conectarse por el router, hace falta agregar un servidor TURN en `src/15_net.js` (`NETCFG`).
 
+## Relator, voces y música
+- **Cacho**, el relator, presenta la party y comenta las jugadas en los nueve juegos, con cartel y voz.
+- Cada personaje tiene su voz, sus gritos y sus frases. Las palabras las dice el lector de voz de la PC: si no tiene voces en español, se escucha un murmullo con el tono de cada uno y la frase se lee en el cartel. Edge suele traer más voces que Chrome.
+- Cada juego tiene su música, y casi cada lugar la suya; en el final se acelera.
+- En la pantalla principal y en la pausa se apagan por separado: **Música**, **Relator** y **Voces**. Queda guardado en esa PC.
+
 ## Joystick
 Enchufalo y apretá cualquier botón para que el navegador lo vea. Si algún botón no coincide: **Controles y joystick → Configurar joystick**. Queda guardado en esa PC.
 
 ## Sumar un amigo
-Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los siete juegos. Después ejecutar `tools/build.sh` con Git Bash.
+Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los nueve juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
 Si cambian golpes, reglas o personajes, subir también `VERSION` en `src/15_net.js` para que no se crucen versiones distintas.
 
 ## Sumar una carta
 Agregar un renglón en `CARDS` (`src/14_tiros.js`): nombre, dibujo (`ic`, de los que están en `ICO` de `14_tiros_vista.js`), color, rareza, texto y qué números cambia. Subir también `VERSION`.
 
 ## Carpetas
-- Todos los juegos: `02_roster.js` personas · `03_rig.js` dibujo · `04_stage.js` fondos · `05_audio.js` sonido y música · `15_net.js` online · `16_input.js` teclado, mouse y joystick · `17_main.js` menús y sala
+- Todos los juegos: `02_roster.js` personas · `03_rig.js` dibujo · `04_stage.js` fondos · `05_audio.js` sonidos · `05_musica.js` canciones · `05_voces.js` voces, gritos y relator · `15_net.js` online · `16_input.js` teclado, mouse y joystick · `17_main.js` menús y sala
 - Clásico: `01_sim.js` motor y golpes · `06_view.js` cámara y marcador · `07_ai.js` compu
 - A volar: `08_volar.js` motor, poderes y escenarios · `09_volar_vista.js` cámara, dibujo y marcador · `10_volar_ia.js` compu
 - A fondo: `11_fondo_pistas.js` recorridos · `12_fondo.js` motor, autos, objetos y compu · `13_fondo_3d.js` dibujo 3D (WebGL) · `14_fondo_autos.js` autos y pilotos · `14_fondo_pais.js` paisajes · `14_fondo_lugares.js` Palermo, La Boca, Mar del Plata y Bariloche · `14_fondo_vista.js` cámara y marcador
 - A los tiros: `14_tiros.js` motor, cartas, mapas y compu · `14_tiros_vista.js` dibujo de personajes, cartas y marcador
 - A los pelotazos: `14_pelotas.js` motor, canchas y compu · `14_pelotas_vista.js` canchas en 3D, cámara y marcador (usa `13_fondo_3d.js` y los personajes de `14_fondo_autos.js`)
+- A la red: `14_voley.js` motor y compu · `14_voley_vista.js` canchas en 3D, cámara y marcador
+- A los caños: `14_calle.js` motor, trucos y compu · `14_calle_vista.js` canchas en 3D, cámara y marcador
+- Las dos: `13_u_cuerpo.js` personajes de cuerpo entero en 3D y público · `16_input_canchas.js` controles
 - Party: `16_party.js` mazo de juegos, puntos y tablero
 - Menú principal: `16_menu.js` terraza, pantalla en vivo y fotos de los juegos
 - A puro verso: `14_verso.js` motor, reglas, manos y compu · `14_verso_vista.js` bar, cartas, botones y caja

@@ -25,10 +25,10 @@ const VFondo = (() => {
     word(i, s, col) { this.words[i] = { s, col: col || '#ffd23a', t: 0 }; },
     puff(x, y, z, n, col, r, sp, o) { o = o || {}; if (this.P.length > 420) return; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = sp * (.3 + Math.random() * .7); this.P.push({ x: x + (Math.random() - .5) * .5, y: y + Math.random() * .3, z: z + (Math.random() - .5) * .5, vx: Math.sin(a) * v + (o.vx || 0), vy: (o.up || .04) * (.5 + Math.random()), vz: Math.cos(a) * v + (o.vz || 0), g: o.g === undefined ? -.002 : o.g, r: r * (.6 + Math.random() * .7), l: (o.l || 26) * (.7 + Math.random() * .6), m: o.l || 26, col: Array.isArray(col) ? col[Math.random() * col.length | 0] : col, b: o.b ? 1 : 0, gr: o.gr === undefined ? 1 : o.gr, a: o.a || .9 }); } },
     event(e, s, quiet) {
-      const eye = this.eyes.includes(e.i), near = e.x === undefined || this.cam.some(c => c && Math.hypot(c.e[0] - e.x, c.e[2] - e.z) < 34), S = quiet || !near ? () => { } : (k, p) => Snd.play(k, p), say = (t, p) => { if (!quiet) Snd.say(t, p || .6); }, nm = i => i < 0 ? '' : this.F[i].name;
+      const eye = this.eyes.includes(e.i), near = e.x === undefined || this.cam.some(c => c && Math.hypot(c.e[0] - e.x, c.e[2] - e.z) < 34), S = quiet || !near ? () => { } : (k, p) => Snd.play(k, p), nm = i => i < 0 ? '' : this.F[i].name;
       switch (e.k) {
         case 'kcnt': if (!quiet) Snd.play('beep'); this.big = { s: e.n + '', col: '#fff', t: 0, d: 58 }; break;
-        case 'kgo': if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.big = { s: '¡A FONDO!', col: '#ffd23a', t: 0, d: 70 }; say('¡A fondo!', .4); break;
+        case 'kgo': if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.big = { s: '¡A FONDO!', col: '#ffd23a', t: 0, d: 70 }; break;
         case 'turbo': S('turbo'); if (eye) this.flash[e.i] = 14; this.puff(e.x, e.y + .3, e.z, 8, ['#ff8a2a', '#ffd23a', '#fff'], .3, .16, { l: 16, g: 0 }); break;
         case 'chispa': if (eye) S('chispa', e.n); break; case 'salta': if (eye) S('jump'); break; case 'cae': S('land'); this.puff(e.x, e.y, e.z, 5 + e.pw * 3, this.dust(s, e.i), .4, .09); break;
         case 'vuela': S('sw', 2); break; case 'truco': S('whistle'); if (eye) this.word(e.i, '¡OLÉ!', '#7df09a'); break; case 'rebufo': if (eye) { S('turbo'); this.word(e.i, '¡REBUFO!', '#8fe3ff'); } break;
@@ -38,13 +38,13 @@ const VFondo = (() => {
         case 'golpe': S(e.h === 'chancla' ? 'hit' : 'trompo', 1); if (e.h === 'bondi') S('crash'); this.shk[e.i] = 9; this.puff(e.x, e.y + .8, e.z, 16, ['#fff', '#ffd23a', '#e8e8f0'], .42, .22, { l: 28 }); if (eye) this.word(e.i, { chancla: '¡CHANCLAZO!', pelota: '¡PELOTAZO!', bache: '¡EL BACHE!', bondi: '¡TE PISÓ EL 60!', llama: '¡LA LLAMA!', coati: '¡EL COATÍ!', pinguino: '¡EL PINGÜINO!', ganso: '¡EL GANSO!', tango: '¡DOS POR CUATRO!', lobo: '¡EL LOBO MARINO!', perro: '¡EL SAN BERNARDO!', chori: '¡TE COMIÓ!' }[e.h] || '¡PUM!', '#ff7a6a'); if (e.a >= 0 && e.a !== e.i && this.eyes.includes(e.a) && this.eyes.length < 2) { this.word(e.a, '¡LE DISTE A ' + nm(e.i) + '!', '#7df09a'); if (!quiet) Snd.play('ok'); } break;
         case 'cobre': S('parry'); this.puff(e.x, e.y + .8, e.z, 14, ['#dfe6f0', '#a9b6c8'], .3, .2, { l: 24 }); if (eye) this.word(e.i, '¡TE SALVÓ EL COBERTOR!', '#dfe6f0'); break;
         case 'caja': S('caja'); this.puff(e.x, e.y, e.z, 12, ['#7ec8f2', '#ffffff', '#f2b01e'], .26, .2, { g: .008, l: 24, up: .12 }); break; case 'item': if (eye) S('pick'); break;
-        case 'usa': S(e.h === 'mate' || e.h === 'termo' ? 'turbo' : e.h === 'bache' ? 'fall' : 'shoot'); if (e.h === 'mate' || e.h === 'termo') this.puff(e.x, e.y + .5, e.z, 12, ['#5f9a34', '#8fc85a', '#d9f0b0'], .3, .13, { l: 24 }); if (e.h === 'chori' && !quiet && near) say('¡Choripán!'); if (e.h === 'bondi') S('bocina', 3); break;
+        case 'usa': S(e.h === 'mate' || e.h === 'termo' ? 'turbo' : e.h === 'bache' ? 'fall' : 'shoot'); if (e.h === 'mate' || e.h === 'termo') this.puff(e.x, e.y + .5, e.z, 12, ['#5f9a34', '#8fc85a', '#d9f0b0'], .3, .13, { l: 24 }); if (e.h === 'bondi') S('bocina', 3); break;
         case 'corte': if (!quiet) Snd.play('corte'); for (const i of this.eyes) if (i !== e.i && s.p[i] && s.p[i].cor > 0) this.word(i, '¡CORTE DE LUZ!', '#c9d4e4'); else if (i === e.i) this.word(i, '¡LOS DEJASTE A OSCURAS!', '#7df09a'); break;
         case 'multa': S('multa'); if (eye) { this.word(e.i, '¡FOTOMULTA!', '#ff7a6a'); this.flash[e.i] = -16; } else if (this.eyes.includes(e.a)) this.word(e.a, '¡MULTASTE A ' + nm(e.i) + '!', '#7df09a'); break;
         case 'rompe': S('hit', 0); this.puff(e.x, e.y, e.z, 9, ['#fff', '#c9c4d4'], .24, .16, { l: 20 }); break; case 'rebota': S('block'); break; case 'grua': S('whistle'); if (eye) this.word(e.i, '¡AL AGUA!', '#8fe3ff'); break; case 'baja': if (eye) S('land'); break;
         case 'bocina': S('bocina', this.cars[e.i]); break;
-        case 'klap': if (eye) { if (!quiet) Snd.play('ok'); if (e.n === Fondo.LAPS - 1) { this.word(e.i, '¡ÚLTIMA VUELTA!', '#ffd23a'); say('¡Última vuelta!'); } else this.word(e.i, 'VUELTA ' + (e.n + 1), '#fff'); } break;
-        case 'kfin': if (eye) { if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.word(e.i, e.n === 1 ? '¡GANASTE!' : '¡LLEGASTE ' + e.n + '.º!', POS[Math.min(3, e.n - 1)]); this.words[e.i].hold = 1; if (e.n === 1) say('¡Ganaste!'); } break;
+        case 'klap': if (eye) { if (!quiet) Snd.play('ok'); if (e.n === Fondo.LAPS - 1) { this.word(e.i, '¡ÚLTIMA VUELTA!', '#ffd23a'); } else this.word(e.i, 'VUELTA ' + (e.n + 1), '#fff'); } break;
+        case 'kfin': if (eye) { if (!quiet) { Snd.play('bell'); Snd.play('cheer'); } this.word(e.i, e.n === 1 ? '¡GANASTE!' : '¡LLEGASTE ' + e.n + '.º!', POS[Math.min(3, e.n - 1)]); this.words[e.i].hold = 1; } break;
         case 'match': if (!quiet) Snd.play('cheer'); this.res = { t: 0 }; break;
       }
     },

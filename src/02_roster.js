@@ -50,5 +50,66 @@ const ROSTER = [
     look: { skin: '#8f5d3f', face: 'ovalada', hair: 'corto', hairC: '#17110f', beard: 'barba', brow: 'gruesas', glasses: 'redondossol', hat: 'piluso', hatC: '#f1efe9', body: 'normal', height: 'alto', top: 'estampada', topC: '#efe4cc', topC2: '#7a4f28', bottom: 'short', bottomC: '#f7f6f2', shoesC: '#f7f6f2', socks: '#ffffff', extra: 'reloj' }
   }
 ];
-for (const F of ROSTER) { F.look = Object.assign({}, LOOK0, F.look); F.mark = ''; }
-const byId = id => ROSTER.find(f => f.id === id) || null;
+/* ===== FAMOSOS =====
+   Personajes inspirados en figuras argentinas, en caricatura. Los usa solo la compu: los amigos juegan con los suyos.
+   look.num: número en la camiseta · fem: pestañas y labios · tie: corbata */
+const FAMOSOS = [
+  {
+    id: 'lio', car: 0, name: 'LIO', job: 'El mejor del mundo', kit: 2, fin: 1, color: '#6cb8ea', phrase: '¿Qué mirás, bobo?', item: 'pelota', heavy: '@copa',
+    moves: { sN: 'Zurdazo', sF: 'Gambeta larga', sD: 'De rabona', sB: 'Pared', su: '¡AL ÁNGULO!' }, fatal: 'Campeón del mundo',
+    look: { skin: '#f3c39c', hair: 'corto', hairC: '#6b4426', beard: 'barbacorta', body: 'atleta', height: 'bajo', top: 'futbol', topC: '#ffffff', topC2: '#7cc4ee', bottom: 'short', bottomC: '#1b1d2a', shoesC: '#ffd23a', socks: '#ffffff', num: '10' }
+  },
+  {
+    id: 'diego', car: 2, name: 'DIEGO', job: 'El Diez', kit: 4, fin: 1, color: '#2f56b8', phrase: 'La pelota no se mancha.', item: 'pelota', heavy: '@copa',
+    moves: { sN: 'Tiro libre', sF: 'Barrilete cósmico', sD: 'La mano', sB: 'Rabona', su: '¡EL GOL DEL SIGLO!' }, fatal: 'Vuelta olímpica',
+    look: { skin: '#d9a077', face: 'redonda', hair: 'rulos', hairC: '#17110f', brow: 'gruesas', body: 'atleta', height: 'bajo', top: 'futbol', topC: '#2f56b8', topC2: '#223f92', bottom: 'short', bottomC: '#17181f', shoesC: '#14121c', socks: '#2f56b8', num: '10', gold: 1 }
+  },
+  {
+    id: 'susana', car: 5, name: 'SUSANA', job: 'La diva de los teléfonos', kit: 3, fin: 1, color: '#e83a9a', phrase: '¿Hola? ¡Hola, Susana!', item: 'telefono', heavy: '@telefono',
+    moves: { sN: 'Telefonazo', sF: 'Llamado sorpresa', sD: 'Puro glamour', sB: 'Corte comercial', su: '¡MEGASHOW!' }, fatal: 'Número equivocado',
+    look: { skin: '#f7cda6', hair: 'melena', hairC: '#f2cf6a', brow: 'finas', nose: 'chica', body: 'flaco', height: 'medio', top: 'vestido', topC: '#e83a9a', topC2: '#ffd23a', bottom: 'pollera', bottomC: '#e83a9a', shoesC: '#ffd23a', extra: 'aros', fem: 1 }
+  },
+  {
+    id: 'mirtha', car: 1, name: 'MIRTHA', job: 'La señora de los almuerzos', kit: 4, fin: 1, color: '#f08fb4', phrase: 'Como te ven, te tratan.', item: 'plato', heavy: '@plato',
+    moves: { sN: 'Platazo', sF: 'Pregunta incómoda', sD: 'Sobremesa', sB: 'Etiqueta', su: '¡ALMUERZO COMPLETO!' }, fatal: 'Levanten la mesa',
+    look: { skin: '#f9d9c0', hair: 'batido', hairC: '#f4e3b0', brow: 'finas', nose: 'chica', body: 'flaco', height: 'bajo', top: 'campera', topC: '#f4a8c0', topC2: '#ffffff', bottom: 'pollera', bottomC: '#f4a8c0', shoesC: '#ffffff', extra: 'perlas', fem: 1 }
+  },
+  {
+    id: 'guille', car: 4, name: 'GUILLE', job: 'Capocómico', kit: 0, fin: 1, color: '#e0a02e', phrase: '¡A comerla!', item: 'empanada', heavy: '@claqueta',
+    moves: { sN: 'Empanadazo', sF: 'Hincha fanático', sD: 'Remate del chiste', sB: 'Carcajada', su: '¡RISAS GRABADAS!' }, fatal: 'Se cae el telón',
+    look: { skin: '#f0bd96', face: 'larga', hair: 'corto', hairC: '#4a3a30', beard: 'bigote', brow: 'gruesas', nose: 'grande', body: 'normal', height: 'medio', top: 'campera', topC: '#2b3350', topC2: '#ffffff', tie: '#c2203a', bottom: 'pantalon', bottomC: '#2b3350', shoesC: '#17181f' }
+  },
+  {
+    id: 'ricardo', car: 3, name: 'RICARDO', job: 'Actor de película', kit: 1, fin: 1, color: '#5a7fa8', phrase: 'Esta escena la hago yo.', item: 'libro', heavy: '@claqueta',
+    moves: { sN: 'Guionazo', sF: 'Toma dos', sD: 'Primer plano', sB: 'Corten', su: '¡Y EL PREMIO ES PARA…!' }, fatal: 'Créditos finales',
+    look: { skin: '#f0c09a', hair: 'copete', hairC: '#a5a6aa', beard: 'barbacorta', brow: 'normales', body: 'normal', height: 'medio', top: 'campera', topC: '#23242c', topC2: '#9fb6c8', bottom: 'jean', bottomC: '#33486a', shoesC: '#5a3a22' }
+  },
+  {
+    id: 'manu', car: 4, name: 'MANU', job: 'Basquetbolista', kit: 1, fin: 1, color: '#7ac8b0', phrase: '¡Esta va de tres!', item: 'basquet', heavy: '@basquet',
+    moves: { sN: 'Triple', sF: 'Paso europeo', sD: 'Volcada', sB: 'Tapón', su: '¡MEDALLA DE ORO!' }, fatal: 'Sobre la bocina',
+    look: { skin: '#efb88e', face: 'larga', hair: 'entradas', hairC: '#2a1c16', beard: 'sombra', brow: 'gruesas', nose: 'grande', body: 'atleta', height: 'alto', top: 'musculosa', topC: '#f5f5f2', topC2: '#6cb8ea', bottom: 'short', bottomC: '#f5f5f2', shoesC: '#6cb8ea', num: '5' }
+  },
+  {
+    id: 'charly', car: 1, name: 'CHARLY', job: 'Rockero', kit: 3, fin: 1, color: '#c2352b', phrase: 'Si sale mal, es rock.', item: 'nota', heavy: 'parlante',
+    moves: { sN: 'Nota falsa', sF: 'Salto a la pileta', sD: 'Silencio', sB: 'Otra vez', su: '¡BIS, BIS, BIS!' }, fatal: 'Fin del recital',
+    look: { skin: '#f3cfae', face: 'larga', hair: 'largo', hairC: '#4a3222', beard: 'bicolor', brow: 'finas', glasses: 'redondos', body: 'flaco', height: 'alto', top: 'campera', topC: '#17181f', topC2: '#e5352b', bottom: 'pantalon', bottomC: '#17181f', shoesC: '#ffffff' }
+  },
+  {
+    id: 'marcelo', car: 3, name: 'MARCELO', job: 'Conductor', kit: 1, fin: 1, color: '#7a5fe0', phrase: '¡Buenas noches, América!', item: 'microfono', heavy: '@microfono',
+    moves: { sN: 'Microfonazo', sF: 'Previa eterna', sD: 'Puntaje: uno', sB: 'Vamos al corte', su: '¡QUE ENTREN TODOS!' }, fatal: 'Quedaste eliminado',
+    look: { skin: '#e8b088', face: 'cuadrada', hair: 'jopo', hairC: '#241812', brow: 'gruesas', body: 'normal', height: 'alto', top: 'campera', topC: '#1f2b55', topC2: '#ffffff', tie: '#7a5fe0', bottom: 'pantalon', bottomC: '#1f2b55', shoesC: '#17181f' }
+  },
+  {
+    id: 'gaby', car: 0, name: 'GABY', job: 'Tenista', kit: 2, fin: 1, color: '#8fd06a', phrase: '¡Punto para mí!', item: 'tenis', heavy: '@tenis',
+    moves: { sN: 'Saque', sF: 'Subida a la red', sD: 'Globo', sB: 'Revés', su: '¡GAME, SET Y MATCH!' }, fatal: 'Partido liquidado',
+    look: { skin: '#d9a077', hair: 'colita', hairC: '#17110f', hat: 'vincha', hatC: '#ffffff', body: 'atleta', height: 'alto', top: 'musculosa', topC: '#ffffff', topC2: '#6cb8ea', bottom: 'pollera', bottomC: '#ffffff', shoesC: '#ffffff', fem: 1 }
+  }
+];
+/* los que atajan en A LOS CAÑOS */
+const ARQUEROS = [
+  { id: 'dibu', car: 0, name: 'DIBU', job: 'Arquero', kit: 1, fin: 1, color: '#3fd07a', phrase: 'Mirá que te como.', item: 'pelota', heavy: '@copa', moves: { sN: 'Saque largo', sF: 'Salida', sD: 'Volada', sB: 'Bailecito', su: '¡PENAL ATAJADO!' }, fatal: 'Arco en cero', look: { skin: '#f0bd96', face: 'larga', hair: 'rapado', hairC: '#5a3a22', beard: 'barbacorta', body: 'atleta', height: 'alto', top: 'camisa', topC: '#3fd07a', topC2: '#1f8a4c', bottom: 'short', bottomC: '#1f8a4c', shoesC: '#ffffff', socks: '#3fd07a', gloves: 'arquero', glovesC: '#ffd23a' } },
+  { id: 'goyco', car: 3, name: 'GOYCO', job: 'Arquero', kit: 1, fin: 1, color: '#ff9a3c', phrase: 'Los penales son lo mío.', item: 'pelota', heavy: '@copa', moves: { sN: 'Saque largo', sF: 'Salida', sD: 'Volada', sB: 'Descuelgue', su: '¡PENAL ATAJADO!' }, fatal: 'Arco en cero', look: { skin: '#eebb92', face: 'cuadrada', hair: 'mechas', hairC: '#7a5230', body: 'atleta', height: 'alto', top: 'camisa', topC: '#ff9a3c', topC2: '#7a3fd0', bottom: 'short', bottomC: '#17181f', shoesC: '#17181f', socks: '#ff9a3c', gloves: 'arquero', glovesC: '#ffffff' } }
+];
+const TODOS = ROSTER.concat(FAMOSOS, ARQUEROS);
+for (const F of TODOS) { F.look = Object.assign({}, LOOK0, F.look); F.mark = F.look.num || ''; }
+const byId = id => TODOS.find(f => f.id === id) || null, famosos = () => FAMOSOS.map(f => f.id);

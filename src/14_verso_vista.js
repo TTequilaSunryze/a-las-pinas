@@ -88,20 +88,20 @@ const VVerso = (() => {
     event(e, s, quiet) {
       const S = quiet ? () => { } : (k, p) => Snd.play(k, p), yo = e.i !== undefined && (e.i === this.me || (this.me < 0 && s.hu >> e.i & 1)), nm = e.i === undefined ? '' : this.nm(e.i), vos = e.i === this.me;
       switch (e.k) {
-        case 'vreparte': S('naipes'); this.ban = null; if (e.n === 1) { this.announce('¡A PURO VERSO!', '#ffd23a', 66); if (!quiet) Snd.say('¡A puro verso!', .4); } break;
+        case 'vreparte': S('naipes'); this.ban = null; if (e.n === 1) { this.announce('¡A PURO VERSO!', '#ffd23a', 66); } break;
         case 'vsube': this.cart(`AHORA SE ARRANCA CON ${e.n} PIÑAS`, 'Cierra el bar: cada vez más picante', '#ff8a5a', 150); S('bell'); break;
         case 'vturno': if (yo) S('aviso'); break; case 'vsel': if (yo) S('ui'); break; case 'vapura': if (yo) S('beep'); break;
         case 'vpasa': S(e.n ? 'pone' : 'toc'); break; case 'vido': S('naipe'); break; case 'vmesa': for (let k = 0; k < (e.n === 3 ? 3 : 1); k++) S('naipe', k); break;
-        case 'vsubo': if (e.n >= V.TOPE) { this.announce('¡A TODO!', '#ff4a3a', 74, `${nm} ${vos ? 'ponés' : 'pone'} las seis piñas`); S('quake'); this.shk = 14; if (!quiet) Snd.say('¡A todo!', .3); } else { S('sube', e.n); this.shk = Math.max(this.shk, 3); } break;
+        case 'vsubo': if (e.n >= V.TOPE) { this.announce('¡A TODO!', '#ff4a3a', 74, `${nm} ${vos ? 'ponés' : 'pone'} las seis piñas`); S('quake'); this.shk = 14; } else { S('sube', e.n); this.shk = Math.max(this.shk, 3); } break;
         case 'vcara': S('ui'); break; case 'vmuestra': S('naipes'); break;
         case 'vgana': { const L = s.gn.map(i => this.nm(i)); this.cart(e.n > 1 ? `EMPATAN ${L.join(' Y ')}` : vos ? '¡GANASTE LA MANO!' : `GANA ${nm}`, V.nombre(e.v) + (V.juegan(s).some(p => !s.gn.includes(p.i) && V.nombre(p.mj) === V.nombre(e.v)) ? ' · gana por la carta más alta' : ''), this.cols[e.i], 170); S(yo || this.me < 0 ? 'cheer' : 'bad'); break; }
         case 'vroba': this.cart(vos ? '¡SE FUERON TODOS!' : `SE LA LLEVA ${nm}`, vos ? 'Zafaste sin mostrar' : 'Sin mostrar las cartas', this.cols[e.i], 150); S('ok'); break;
-        case 'vabre': { const m = V.tipo(e.v) < 1; this.cart(m ? '¡ERA PURO VERSO!' : 'LO TENÍA', `${nm}: ${V.nombre(e.v)}`, m ? '#ff7ad0' : '#ffd23a', 150); S(m ? 'bocina' : 'ok', 4); if (m && !quiet) Snd.say('¡Era puro verso!', .8); break; }
+        case 'vabre': { const m = V.tipo(e.v) < 1; this.cart(m ? '¡ERA PURO VERSO!' : 'LO TENÍA', `${nm}: ${V.nombre(e.v)}`, m ? '#ff7ad0' : '#ffd23a', 150); S(m ? 'bocina' : 'ok', 4); break; }
         case 'velige': this.ban = null; S('puertas'); break; case 'vpuerta': if (yo) S('ok'); break; case 'vcaja': S('redoble'); break;
         case 'vpina': { S('resorte'); S('hit', 2); this.shk = vos ? 34 : 18; this.fl = vos ? 9 : 3; const [x, y] = this.hd[e.i]; if (!vos) { this.spark(x, y, 26, '#ffd23a', 12, 7); this.words.push({ s: WORDS[(Math.random() * WORDS.length) | 0], x: x + 50, y: y - 40, t: 0, r: -.12 }); } break; }
         case 'vzafa': S('zafa'); break;
         case 'vfuera': S('blast'); if (vos) this.announce('¡TE DORMIERON!', '#ff4a3a', 84, 'Quedaste abajo de la mesa'); else this.cart(`¡${nm}, AFUERA!`, e.q > 1 ? `Quedan ${e.q}` : 'No queda nadie más', '#ff6a5a', 90); break;
-        case 'over': S('ko'); this.cart(vos ? '¡GANASTE!' : `¡GANÓ ${nm}!`, 'El único que quedó en pie', '#ffd23a', 420); if (!quiet) Snd.say('Ganó ' + this.F[e.i].name.toLowerCase(), .5); for (let k = 0; k < 90; k++) this.conf.push({ x: Math.random() * VW, y: -20 - Math.random() * 500, v: 2 + Math.random() * 3, a: Math.random() * 6, c: SC[k % 8] }); break;
+        case 'over': S('ko'); this.cart(vos ? '¡GANASTE!' : `¡GANÓ ${nm}!`, 'El único que quedó en pie', '#ffd23a', 420); for (let k = 0; k < 90; k++) this.conf.push({ x: Math.random() * VW, y: -20 - Math.random() * 500, v: 2 + Math.random() * 3, a: Math.random() * 6, c: SC[k % 8] }); break;
       }
     },
     tick(s) {

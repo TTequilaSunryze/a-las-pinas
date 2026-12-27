@@ -21,7 +21,7 @@ button.back{background:transparent;border-color:rgba(255,255,255,.5)}
 button:disabled{opacity:.45;cursor:default}
 #title{justify-content:center;padding:0 0 0 5em;background:linear-gradient(90deg,rgba(8,14,24,.93) 0,rgba(8,14,24,.72) 34%,rgba(8,14,24,0) 62%)}
 .logo{font-size:7em;line-height:.86;color:var(--sun);transform:rotate(-4deg);transform-origin:left;text-shadow:.045em .06em 0 var(--tom),.09em .12em 0 var(--ink);margin-bottom:.34em}
-.logo span{display:block;font-size:.5em;margin-bottom:.72em;color:var(--w);text-shadow:.07em .1em 0 var(--ink)}
+.logo span{display:block;font-size:.5em;margin-top:.24em;color:var(--w);text-shadow:.07em .1em 0 var(--ink)}
 .menu{display:flex;flex-direction:column;gap:.7em;align-items:flex-start}
 .menu button{min-width:14em;text-align:left}
 .menu button.big{min-width:12.6em}
@@ -120,3 +120,11 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 #title:not([hidden])~.corner{right:auto;left:3.6em;bottom:.7em}
 #con .three b{font-size:1.25em;white-space:nowrap}
 #osm{margin-left:auto;opacity:.65;font-size:.72em;max-width:22em;text-align:right}
+
+/* la party y nueve juegos: dos filas de cinco */
+#modes{padding:.7em 1.8em .7em;gap:.45em}#modes .three.games{grid-template-columns:repeat(5,minmax(0,1fr));gap:.55em}#modes .games canvas{aspect-ratio:400/160;object-fit:cover}#modes .games button{padding-bottom:.35em;gap:.1em}#modes .games span{font-size:.86em;line-height:1.08}#modes .games b,#modes #gParty b{font-size:.86em;white-space:nowrap}#modes h2{font-size:1.75em}#modes>.back{margin-top:-2.6em;align-self:flex-end}#modes #gmP{min-height:1.6em}
+#modes #gParty{min-height:0;padding:0 0 .4em;justify-content:flex-start;gap:.15em;border-color:var(--w);background:linear-gradient(100deg,#c2352b,#a02a86 55%,#5a2fb0)}#modes #gParty canvas{position:static;height:auto;width:100%}#modes #gParty b{color:var(--sun)}#modes #gParty span{width:auto}#modes #gParty[aria-pressed=true]{background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);border-color:var(--ink);outline:.24em solid var(--sun)}
+.fight.voley .corner,.fight.calle .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.voley #net,#ui.calle #net{left:1em;transform:none}#ui.voley.fin .corner,#ui.calle.fin .corner{display:none}
+.corner [hidden]{display:none}
+/* la fila de famosos, para elegir rival: son diez */
+#cards button[hidden]{display:none}#select.fam #cards button{width:6.2em}#select.fam #cards b{font-size:.86em}
