@@ -37,8 +37,8 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen a
 - Los nueve juegos van online, contra la compu o varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
 
 ## Jugar online
-1. Mandales `party-con-los-pibes.html` (WhatsApp Web, Discord, mail). Todos tienen que usar el mismo archivo.
-2. Cada uno lo abre con doble clic en Chrome o Edge.
+1. Entren todos a https://ttequilasunryze.github.io/party-con-los-pibes/ con Chrome o Edge.
+2. También sirve mandar `party-con-los-pibes.html` y abrirlo con doble clic, si es la misma versión que la web.
 3. Uno toca **Jugar online → Crear sala** y pasa el código de 4 letras. Los demás lo escriben y tocan **Entrar**. Entran hasta 8.
 4. El que creó la sala elige el juego, el modo, el lugar o la pista, las reglas y los equipos.
 
@@ -77,6 +77,7 @@ Agregar un renglón en `CARDS` (`src/14_tiros.js`): nombre, dibujo (`ic`, de los
 - Menú principal: `16_menu.js` terraza, pantalla en vivo y fotos de los juegos
 - A puro verso: `14_verso.js` motor, reglas, manos y compu · `14_verso_vista.js` bar, cartas, botones y caja
 - A los fierros: `14_fierros_arenas.js` arenas, paredes y rampas · `14_fierros.js` motor, armas, choques y especiales · `14_fierros_ia.js` compu · `14_fierros_mundo.js` arenas y armas en 3D · `14_fierros_vista.js` cámara, efectos y marcador (los autos y el dibujo 3D son los de A fondo)
+- `tools/publicar.sh` sube `main` y actualiza la web (rama `gh-pages`); se usa después de cada commit
 - `tools/serve.pl` servidor local; con él, `/tools/dos.html`, `/tools/cuatro.html` y `/tools/ocho.html` prueban el online con dos, cuatro u ocho juegos a la vez
 
 ## Créditos
