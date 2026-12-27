@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<title>A LAS PIÑAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Bowlby+One&display=swap">
+<!--STYLE-->
+</head>
+<body>
+<div id="game">
+  <canvas id="cv" width="1280" height="720" aria-label="Juego"></canvas>
+  <div id="ui">
+    <section id="title" class="scr">
+      <h1 class="logo"><span>A LAS</span> PIÑAS</h1>
+      <nav class="menu">
+        <button class="big fiesta" data-go="party"><b>Party</b><span>Todos los juegos, sumando puntos</span></button>
+        <button class="big" data-go="online">Jugar online</button>
+        <button data-go="cpu">Contra la compu</button>
+        <button data-go="local">Varios en esta PC</button>
+        <div class="par"><button data-go="train">Practicar</button><button data-go="help">Controles</button></div>
+      </nav>
+    </section>
+    <section id="con" class="scr panel" hidden>
+      <h2>Modo Party</h2>
+      <p>Una partida de cada juego, al azar, y cada puesto suma puntos. La última vale doble y el que más junta se lleva la party.</p>
+      <div class="three">
+        <button data-pt="online"><b>Online</b><span>De 2 a 8, cada uno desde su casa. Si alguno se cae y vuelve, sigue con sus puntos.</span></button>
+        <button data-pt="local"><b>En esta PC</b><span>De 2 a 4, con teclado y joystick.</span></button>
+        <button data-pt="cpu"><b>Contra la compu</b><span>Vos contra hasta tres rivales.</span></button>
+      </div>
+      <button class="back" data-go="title">Volver</button>
+    </section>
+    <section id="modes" class="scr panel" hidden>
+      <h2>¿A qué juegan?</h2>
+      <button data-game="party" id="gParty"><b>Party</b><span>Todos los juegos seguidos, sumando puntos en cada uno. La última partida vale doble.</span><canvas id="gCaras" width="840" height="150"></canvas></button>
+      <div class="three games">
+        <button data-game="volar"><canvas data-foto="volar" width="400" height="225"></canvas><b>A volar</b><span>Plataformas y poderes. Pierde el que sale volando de la pantalla.</span></button>
+        <button data-game="pinas"><canvas data-foto="pinas" width="400" height="225"></canvas><b>Clásico</b><span>Pelea de frente, con barra de vida, combos y remate.</span></button>
+        <button data-game="fondo"><canvas data-foto="fondo" width="400" height="225"></canvas><b>A fondo</b><span>Carreras con autos argentinos en 8 lugares reales del país.</span></button>
+        <button data-game="tiros"><canvas data-foto="tiros" width="400" height="225"></canvas><b>A los tiros</b><span>Duelos con el mouse. El que pierde elige una carta y mejora.</span></button>
+        <button data-game="pelotas"><canvas data-foto="pelotas" width="400" height="225"></canvas><b>A los pelotazos</b><span>Cuidá tu arco con un autito chocador. Cada gol saca una vida.</span></button>
+        <button data-game="verso"><canvas data-foto="verso" width="400" height="225"></canvas><b>A puro verso</b><span>Póker de mentirosos. Se apuestan piñas: el que pierde, reza.</span></button>
+      </div>
+      <h3 id="gmH">¿Cómo pelean?</h3>
+      <div class="three" id="gmFight">
+        <button data-gm="duel"><b>1 vs 1</b><span>Mano a mano.</span></button>
+        <button data-gm="team"><b>2 vs 2</b><span>Dos equipos, los cuatro a la vez.</span></button>
+        <button data-gm="ffa"><b>Todos contra todos</b><span>De a tres o cuatro, cada uno en la suya.</span></button>
+      </div>
+      <div class="two" id="gmKart" hidden>
+        <button data-kc="carrera"><b>Carrera</b><span>Una pista, tres vueltas.</span></button>
+        <button data-kc="copa"><b>Copa Argentina</b><span>Cuatro pistas seguidas, desde la que elijan. Gana el que más puntos junta.</span></button>
+      </div>
+      <div class="three" id="gmParty" hidden>
+        <button data-pn="4"><b>Corta</b><span>4 partidas. Unos 10 minutos.</span></button>
+        <button data-pn="6"><b>Completa</b><span>6 partidas: sale una de cada juego.</span></button>
+        <button data-pn="10"><b>Larga</b><span>10 partidas, para la noche entera.</span></button>
+      </div>
+      <p id="gmP">Los lugares que falten los juega la compu.</p>
+      <button class="back" data-go="title">Volver</button>
+    </section>
+    <section id="online" class="scr panel" hidden>
+      <h2>Jugar online</h2>
+      <div class="two">
+        <div><h3>Abrí una sala</h3><p>Entran hasta 8, cada uno desde su casa. En Clásico pelean de a 4 y los demás miran. Te damos un código de 4 letras para pasarles. Conviene que la abra el que tenga mejor internet.</p><button class="big" id="bCreate">Crear sala</button></div>
+        <div><h3>Entrá a una sala</h3><p>Escribí el código que te pasaron.</p><form id="fJoin"><input id="iCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de sala" placeholder="ABCD"><button class="big">Entrar</button></form></div>
+      </div>
+      <p id="onMsg" role="status"></p>
+      <button class="back" data-go="title">Volver</button>
+    </section>
+    <section id="select" class="scr" hidden>
+      <div id="selTop"><h2 id="selH"></h2><div id="selRoom" hidden><span>Sala</span><output id="oCode"></output><button id="bCopy" aria-label="Copiar invitación">Copiar</button><span id="selN"></span></div><div class="row" id="selMode"></div></div>
+      <div id="cards"></div>
+      <div id="cars" hidden></div>
+      <p id="selTip" hidden></p>
+      <div class="row" id="opts"></div>
+      <div class="row"><button class="back" id="bSelBack">Volver</button><button class="big" id="bLock">¡Listo!</button></div>
+    </section>
+    <section id="help" class="scr panel" hidden>
+      <div id="helpTop"><h2>Controles</h2><div class="row" id="helpGame"></div></div>
+      <div class="two" id="helpB"></div>
+      <div class="row"><button class="back" id="bHelpBack">Volver</button><div id="helpTabs" class="row"></div><small id="osm">Calles de Palermo, La Boca, Mar del Plata y Bariloche: © colaboradores de OpenStreetMap</small></div>
+    </section>
+    <section id="pad" class="scr panel" hidden>
+      <h2>Joystick</h2>
+      <p id="padMsg" role="status"></p>
+      <div class="two"><table id="padT"></table><div><div class="row" id="padSel"></div><p id="padPos"></p><button class="big" id="bPadWiz">Configurar botones</button><button id="bPadStd">Volver al original</button><p>Andan los de Xbox, PlayStation y los USB genéricos. En una pelea en esta PC, cada joystick es un jugador.</p></div></div>
+      <button class="back" id="bPadBack">Volver</button>
+    </section>
+    <section id="end" class="scr" hidden>
+      <h2 id="endH"></h2><p id="endP"></p>
+      <div class="row"><button class="big" id="bAgain">Revancha</button><button id="bChange">Cambiar luchador</button><button class="back" id="bExit">Salir</button></div>
+    </section>
+    <section id="party" class="scr" hidden>
+      <p id="ptTip"></p>
+      <div class="row"><button class="big" id="bPtGo">¡Dale!</button><button id="bPtEnd">Terminar la party</button><button class="back" id="bPtOut">Salir</button></div>
+    </section>
+    <section id="pause" class="scr panel small" hidden>
+      <h2>Pausa</h2>
+      <nav class="menu"><button class="big" id="bResume">Seguir</button><button id="bPauseHelp">Controles y joystick</button><button class="back" id="bPauseExit">Salir</button></nav>
+    </section>
+    <p id="net" hidden></p>
+    <div id="toast" role="alert" hidden></div>
+    <div class="corner"><button id="bPause" aria-label="Pausa" hidden>II</button><button id="bSnd" aria-label="Sonido" aria-pressed="true">Sonido: sí</button></div>
+  </div>
+</div>
+<!--SCRIPT-->
+</body>
+</html>

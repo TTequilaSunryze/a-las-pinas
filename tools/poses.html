@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#5b8f8a"><canvas id=c width=1800 height=1400></canvas>
+<script src="/src/01_sim.js"></script><script src="/src/02_roster.js"></script><script src="/src/03_rig.js"></script><script>
+const c=document.getElementById('c').getContext('2d'); const q=new URLSearchParams(location.search).get('m')||'a';
+function lab(t,x,y){c.fillStyle='#fff';c.font='14px sans-serif';c.fillText(t,x,y)}
+function put(F,p,x,y,e,t,f){c.save();c.translate(x,y);c.scale(.72,.72);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(0,0,70,10,0,0,7);c.fill();drawFighter(c,F,p,f||1,{exp:e||'n',t:60});c.restore();lab(t,x-60,y+22)}
+let L=[];
+if(q==='a'){ROSTER.forEach((F,i)=>{put(F,PO.idle,170+i*340,290,'n',F.name);put(F,AN.cross.s,170+i*340,600,'a','cross');put(F,PO.win,170+i*340,930,'w','win');put(F,PO.idle,170+i*340,1230,'h','idle izq',-1)})}
+if(q==='b'){const k=['guard','crouch','cguard','jumpU','jumpD','dashF','dashB','hitH','hitL','lau1','lau2','down','up','dizzy','arms','thrown'];k.forEach((n,i)=>put(ROSTER[0],PO[n],130+(i%7)*250,290+(i/7|0)*330,n==='down'?'k':n[0]==='h'||n[0]==='l'?'h':n==='dizzy'?'d':'n',n))}
+if(q==='c'){let i=0;for(const n in AN){if(!AN[n])continue;const F=ROSTER[i%5];put(F,AN[n].s,110+(i%9)*195,270+(i/9|0)*330,'a',n);i++}put(ROSTER[2],kickOut,110+(i%9)*195,270+(i/9|0)*330,'a','spin')}
+if(q==="h"){ROSTER.forEach((F,i)=>["n","a","h","w","k"].forEach((e,j)=>{c.save();c.translate(170+i*330,140+j*215);c.scale(1.7,1.7);hairBack(c,F.look,0,null);drawHead(c,F,e,60,-1);c.restore()}));["plano","bug","teclado","billete","pizzaentera","pelota"].forEach((h,i)=>{c.save();c.translate(1720,120+i*170);drawItem(c,h,40,0,"#6cc4ee");c.restore()});ROSTER.forEach((F,i)=>{c.save();c.translate(200+i*350,1380);c.scale(.7,.7);drawHeavy(c,F.heavy);c.restore()})}
+window.READY=1;
+</script>
