@@ -20,6 +20,15 @@ Dev.voley = function (d, i, s) {
   return r | Math.round((clamp(a[0], -1, 1) + 1) * 7.5) << 8 | 1 + Math.round(clamp(a[1], 0, 1) * 14) << 12;
 };
 
+/* A RAQUETAZOS: moverse o apuntar, golpe fuerte, cortado y globo */
+Dev.tenis = function (d, i, s) {
+  const K = Tenis, P = Pad.list(); let r = 0, mv = null; for (const k of d ? [d] : this.ids) {
+    const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), pad = k[0] === 'g', k0 = k === 'k0', q = pad && P[+k[1]]; if (!v && !q && !k0) continue; const te = (...L) => k0 && L.some(c => this.on.has(c)), on = (p, t, b) => { if (v & (pad ? p : t)) r |= b; };
+    on(B.LK, B.LK | B.LP, K.A); on(B.LP | B.HK, B.HK | B.HP, K.B); on(B.HP | B.SP, B.BL, K.C); if (te('Space')) r |= K.A; const m = this.palanca(v, q); if (m) mv = m;
+  }
+  const D = rumbo(mv && VTenis.gira(mv[0], mv[1]), 8); VTenis.dir[i] = D; return r | D;
+};
+
 /* A LOS CAÑOS: pase o quitar, patear o barrer, truco, poder y cambiar de jugador. Se corre siempre */
 Dev.calle = function (d) {
   const K = Calle, P = Pad.list(); let r = 0, mv = null; for (const k of d ? [d] : this.ids) {

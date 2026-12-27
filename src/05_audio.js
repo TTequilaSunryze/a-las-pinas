@@ -82,6 +82,8 @@ const Snd = {
       case 'vremate': N(.11, 5200, 700, .8, 'bandpass'); T(.2, 300, 60, .9); T(.05, 1100, 400, .25, 'square'); break;
       case 'vred': for (let i = 0; i < 4; i++) this.noise(t + i * .035, .06, 2600 - i * 300, 900, .22, 'bandpass'); break;
       case 'vpica': T(.13, 210, 80, .55); N(.04, 1200, 400, .24); break;
+      case 'raqueta': T(.06 + (pw || 0) * .02, 520 + (pw || 0) * 60, 240, .5 + (pw || 0) * .1, 'triangle'); N(.035 + (pw || 0) * .015, 4200, 1400, .34 + (pw || 0) * .1, 'bandpass'); if (pw > 1) T(.16, 190, 60, .3 + pw * .14); break;
+      case 'pique': T(.07, 300, 150, .34, 'triangle'); N(.025, 2200, 900, .16, 'bandpass'); break;
       case 'patada': T(.13, 260 + (pw || 0) * 30, 85, .55 + (pw || 0) * .15, 'triangle'); N(.05 + (pw || 0) * .02, 2600, 600, .3 + (pw || 0) * .14, 'bandpass'); break;
       case 'supertiro': T(.5, 900, 90, .5, 'sawtooth'); N(.55, 700, 5200, .5, 'bandpass'); T(.4, 90, 34, 1); break;
       case 'cano': T(.1, 420, 900, .24, 'square'); this.tone(t + .1, .22, 900, 1500, .2, 'square'); N(.12, 1600, 4200, .24, 'bandpass'); break;

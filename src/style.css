@@ -124,9 +124,14 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 /* la party y nueve juegos: dos filas de cinco */
 #modes{padding:.7em 1.8em .7em;gap:.45em}#modes .three.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.55em}#modes .games canvas{aspect-ratio:400/160;object-fit:cover}#modes .games button{padding-bottom:.35em;gap:.1em}#modes .games span{font-size:.86em;line-height:1.08}#modes .games b,#modes #gParty b{font-size:.8em;white-space:nowrap}#modes h2{font-size:1.75em}#modes>.back{margin-top:-2.6em;align-self:flex-end}#modes #gmP{min-height:1.6em}
 #modes #gParty{min-height:0;padding:0 0 .4em;justify-content:flex-start;gap:.15em;border-color:var(--w);background:linear-gradient(100deg,#c2352b,#a02a86 55%,#5a2fb0)}#modes #gParty canvas{position:static;height:auto;width:100%}#modes #gParty b{color:var(--sun)}#modes #gParty span{width:auto}#modes #gParty[aria-pressed=true]{background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);border-color:var(--ink);outline:.24em solid var(--sun)}
-.fight.voley .corner,.fight.calle .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.voley #net,#ui.calle #net{left:1em;transform:none}#ui.voley.fin .corner,#ui.calle.fin .corner{display:none}
+#iTutti{position:absolute;left:45%;top:45%;width:2em;height:1.4em;padding:0;border:0;opacity:0;pointer-events:none;font-size:16px}
+#modes .three.games{grid-template-columns:repeat(7,minmax(0,1fr));gap:.45em}#modes .games b,#modes #gParty b{font-size:.74em}#modes .games [data-game=pelotas] b{font-size:.63em;line-height:1.7}#modes .games [data-game=esconder] b{font-size:.69em;line-height:1.55}#modes .games span{font-size:.82em}#modes .games canvas{aspect-ratio:400/208}
+.fight.tutti .corner{top:auto;bottom:.6em;right:1em;transform:none}#ui.tutti #net{left:1em;bottom:.6em;top:auto;transform:none}#ui.tutti.fin .corner{display:none}
+.fight.voley .corner,.fight.calle .corner,.fight.tenis .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.voley #net,#ui.calle #net,#ui.tenis #net{left:1em;transform:none}#ui.voley.fin .corner,#ui.calle.fin .corner,#ui.tenis.fin .corner{display:none}
 .corner [hidden]{display:none}
 /* la fila de famosos, para elegir rival: son diez */
 #cards button[hidden]{display:none}#select.fam #cards button{width:6.2em}#select.fam #cards b{font-size:.86em}
 #helpTop #helpGame{gap:.5em;flex-wrap:nowrap}#helpTop #helpGame button{font-size:1em;padding:.25em .5em;white-space:nowrap}
 #select.sala #selMode{gap:.28em}#select.sala #selMode button{font-size:.92em;padding:.25em .42em}#select.sala #selTop{gap:.6em}
+#helpTop{gap:1em}#helpTop #helpGame{gap:.38em}#helpTop #helpGame button{font-size:.92em;padding:.25em .42em}
+#select.sala #selMode{flex-wrap:wrap;justify-content:flex-end;gap:.22em .3em;flex:1 1 0;min-width:0}#select.sala #selMode button{font-size:.88em;padding:.1em .5em;line-height:1.35}#select.sala #selTop h2,#select.sala #selRoom{flex:none}

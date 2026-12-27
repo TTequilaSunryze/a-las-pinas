@@ -20,7 +20,7 @@ const Calle = (() => {
 
   /* op: li goles · cn cancha · sd semilla · lv nivel de los que mueve el motor · tr práctica · dm demo */
   function make(F, te, rot, op) {
-    op = op || {}; const n = F.length, c = [te.filter(t => !t).length, te.filter(t => t).length], m = Math.max(3, c[0], c[1]), [A, B] = DIM(m), s = { f: 0, t: 0, ph: 'intro', n, m, A, B, cn: op.cn | 0, to: op.li || 3, lv: op.lv === undefined ? 1 : op.lv, tr: op.tr ? 1 : 0, dm: op.dm ? 1 : 0, rg: (op.sd | 0) ^ 0x51ab3c7, pts: [0, 0], pw: F.map(() => 30), kp: F.map(poderDe), mu: [0, 0], kt: rot & 1, ck: 0, gg: 0, w: -1, ow: -1, sh: 0, gi: -1, p: [], c: [], ls: -1, b: { x: 0, y: R, z: 0, vx: 0, vy: 0, vz: 0, lt: -1, lp: -1, hot: 0, to: -1, sf: 0, ti: 0, d0: 0, im: -1, gi: 0, vo: 0 }, ev: [] };
+    op = op || {}; const n = F.length, c = [te.filter(t => !t).length, te.filter(t => t).length], m = Math.max(3, c[0], c[1]), [A, B] = DIM(m), s = { f: 0, t: 0, ph: 'intro', n, m, A, B, cn: op.cn | 0, to: op.li || 3, lv: op.lv === undefined ? 1 : op.lv, tr: op.tr ? 1 : 0, dm: op.dm ? 1 : 0, rg: (op.sd | 0) ^ 0x51ab3c7, pts: [0, 0], pw: F.map(() => 30), kp: F.map(poderDe), el: F.map(() => 0), mu: [0, 0], kt: rot & 1, ck: 0, gg: 0, w: -1, ow: -1, sh: 0, gi: -1, p: [], c: [], ls: -1, b: { x: 0, y: R, z: 0, vx: 0, vy: 0, vz: 0, lt: -1, lp: -1, hot: 0, to: -1, sf: 0, ti: 0, d0: 0, im: -1, gi: 0, vo: 0 }, ev: [] };
     const add = (t, ex, gk, o) => { s.p.push({ i: s.p.length, te: t, o, ex, gk, x: 0, y: 0, z: 0, vx: 0, vz: 0, vy: 0, fx: dr(t), fz: 0, ac: 0, at: 0, st: 0, nc: 0, tc: 0, ev: 0, tt: 0, ch: 0, tb: 0, qc: 0, pi: 0, gh: 0, sv: 0, dz: 0, go: 0, ol: 0, ro: 0, aj: 0, pz: 0, pt: 0, inm: 0, ag: 0, agt: 0, pc: 0, pd: 0 }); };
     const k = [0, 0]; for (let i = 0; i < n; i++) { add(te[i], 0, 0, k[te[i]]++); s.c.push(i); } for (const t of [0, 1]) while (k[t] < m) add(t, 1, 0, k[t]++); for (const t of [0, 1]) add(t, 1, 1, m); coloca(s); return s;
   }
@@ -28,8 +28,8 @@ const Calle = (() => {
     for (const p of s.p) { const d = dr(p.te), f = p.gk ? [-.95, 0] : FORM[s.m][p.o]; p.x = d * (f[0] - (!p.gk && p.te !== s.kt && !p.o ? .16 : 0)) * s.A; p.z = f[1] * s.B; p.y = p.vx = p.vz = p.vy = 0; p.fx = d; p.fz = 0; p.ac = p.at = p.st = p.nc = p.tc = p.ev = p.ch = p.tb = p.gh = p.inm = p.ag = p.agt = p.pc = p.pz = p.pt = 0; }
     const b = s.b; b.im = -1; b.d0 = 0; s.mu[0] = s.mu[1] = 0; b.x = b.z = b.vx = b.vy = b.vz = 0; b.y = R; b.hot = 0; b.to = -1; b.lt = b.lp = -1; b.sf = 0; s.ow = -1; s.ls = -1; const L = s.p.filter(p => p.te === s.kt && !p.gk), q = L[0]; q.x = -dr(s.kt) * .62; q.z = 0; s.ow = q.i; q.inm = 80; pasaMando(s, q); for (let i = 0; i < s.n; i++) if (s.p[s.c[i]].gk) s.c[i] = i;
   }
-  const clone = s => { const c = Object.assign({}, s); c.p = s.p.map(p => Object.assign({}, p)); c.b = Object.assign({}, s.b); c.pts = s.pts.slice(); c.pw = s.pw.slice(); c.kp = s.kp.slice(); c.mu = s.mu.slice(); c.c = s.c.slice(); c.ev = []; return c; };
-  const hash = s => { let h = 2166136261; const a = v => { h = Math.imul(h ^ (v | 0), 16777619); }, d = v => a(Math.round(v * 1e4)); a(s.f); a(s.rg); a(s.t); a(s.w); a(s.ow); a(s.ck); a(s.pts[0]); a(s.pts[1]); for (const v of s.pw) d(v); a(s.mu[0]); a(s.mu[1]); for (const i of s.c) a(i); for (const p of s.p) { d(p.x); d(p.y); d(p.z); d(p.vx); d(p.vz); a(p.ac); a(p.at); a(p.st); a(p.ch); a(p.pz); a(p.pt); a(p.inm); a(p.ag); } const b = s.b; a(b.im); d(b.x); d(b.y); d(b.z); d(b.vx); d(b.vy); d(b.vz); a(b.to); return h >>> 0; };
+  const clone = s => { const c = Object.assign({}, s); c.p = s.p.map(p => Object.assign({}, p)); c.b = Object.assign({}, s.b); c.pts = s.pts.slice(); c.pw = s.pw.slice(); c.kp = s.kp.slice(); c.el = s.el.slice(); c.mu = s.mu.slice(); c.c = s.c.slice(); c.ev = []; return c; };
+  const hash = s => { let h = 2166136261; const a = v => { h = Math.imul(h ^ (v | 0), 16777619); }, d = v => a(Math.round(v * 1e4)); a(s.f); a(s.rg); a(s.t); a(s.w); a(s.ow); a(s.ck); a(s.pts[0]); a(s.pts[1]); for (const v of s.pw) d(v); a(s.mu[0]); a(s.mu[1]); for (const i of s.c) a(i); for (const v of s.el) a(v); for (const p of s.p) { d(p.x); d(p.y); d(p.z); d(p.vx); d(p.vz); a(p.ac); a(p.at); a(p.st); a(p.ch); a(p.pz); a(p.pt); a(p.inm); a(p.ag); } const b = s.b; a(b.im); d(b.x); d(b.y); d(b.z); d(b.vx); d(b.vy); d(b.vz); a(b.to); return h >>> 0; };
   const seat = (s, i) => s.c.indexOf(i), campo = (s, t) => s.p.filter(p => p.te === t && !p.gk);
 
   /* ---------- quién maneja a quién ---------- */
@@ -164,12 +164,14 @@ const Calle = (() => {
     else if (s.ph === 'end') { if (s.t === 150) emit(s, 'match', { i: s.w }); }
     else if (!s.tr && !s.dm) { s.ck++; if (s.ck === DUR - 600) emit(s, 'capura'); if (s.ck >= DUR && !s.gg) { if (s.pts[0] !== s.pts[1]) { s.w = s.pts[0] > s.pts[1] ? 0 : 1; s.ph = 'end'; s.t = 0; s.ow = -1; emit(s, 'over', { w: s.w, r: 1 }); } else { s.gg = 1; emit(s, 'coro'); } } }
     if (s.ph === 'juego') { for (let i = 0; i < s.n; i++) suma(s, i, s.tr ? .28 : .07); for (const t of [0, 1]) if (s.mu[t] > 0) s.mu[t]--;
-      /* si la pelota es del otro y tu jugador quedó lejos, pasás solo al que está más cerca */
-      if (s.f % 15 === 0 && !(s.ow >= 0 && s.p[s.ow].gk)) for (let i = 0; i < s.n; i++) { const u = s.p[s.c[i]], o = s.ow >= 0 ? s.p[s.ow].te : b.to >= 0 ? s.p[b.to].te : b.im >= 0 ? u.te : -1; if (o !== u.te && s.ow !== u.i && !u.ac && len(u.x - b.x, u.z - b.z) > 6) cambia(s, i, 4); } }
-    const V = s.p.map(p => { const k = seat(s, p.i); return p.gk ? 0 : k >= 0 ? I[k] | 0 : piensa(s, p, s.lv); }); if (s.ph === 'juego') for (let i = 0; i < s.n; i++) { const u = s.p[s.c[i]]; if (V[u.i] & ~u.pi & CA && s.ow !== u.i) cambia(s, i, 0); }
+      /* si la pelota es del otro y tu jugador quedó lejos, pasás solo al que está más cerca (menos si acabás de elegir con la E) */
+      if (s.f % 15 === 0 && !(s.ow >= 0 && s.p[s.ow].gk)) for (let i = 0; i < s.n; i++) { const u = s.p[s.c[i]], o = s.ow >= 0 ? s.p[s.ow].te : b.to >= 0 ? s.p[b.to].te : b.im >= 0 ? u.te : -1; if (!s.el[i] && o !== u.te && s.ow !== u.i && !u.ac && len(u.x - b.x, u.z - b.z) > 6) cambia(s, i, 4); } }
+    const V = s.p.map(p => { const k = seat(s, p.i); return p.gk ? 0 : k >= 0 ? I[k] | 0 : piensa(s, p, s.lv); }); if (s.ph === 'juego') for (let i = 0; i < s.n; i++) { const u = s.p[s.c[i]]; if (s.el[i] > 0) s.el[i]--; if (V[u.i] & ~u.pi & CA && s.ow !== u.i && cambia(s, i, 0)) s.el[i] = 90; }
     for (const p of s.p) if (p.gk) arquero(s, p); else jugador(s, p, V[p.i]);
     for (const p of s.p) for (const q of s.p) if (q.i > p.i && !p.ev && !q.ev) { const x = q.x - p.x, z = q.z - p.z, m = len(x, z); if (m < .72 && m > 1e-6) { const k = (.72 - m) * .3; p.x -= x / m * k; p.z -= z / m * k; q.x += x / m * k; q.z += z / m * k; } } for (const p of s.p) if (!p.gk) { p.x = cl(p.x, -s.A + .35, s.A - .35); p.z = cl(p.z, -s.B + .35, s.B - .35); }
-    if (s.ow < 0) pelota(s); return s;
+    if (s.ow < 0) pelota(s);
+    /* al que recién recibe el mando no le cuentan los botones que ya venían apretados */
+    for (let i = 0; i < s.n; i++) s.p[s.c[i]].pi = I[i] | 0; return s;
   }
 
   /* ---------- la cabeza de los que no maneja nadie, y de la compu ----------

@@ -146,6 +146,12 @@ const Musica = (() => {
     voleyhielo: { bpm: 128, dr: 'synth', bs: ['synth', 'bajosyn'], cp: ['pad', 'pad'], ar: ['diez', 'campana'], ld: 'campana', l2: 'super', oc: 0, fo: 'iAABaxB',
       A: ['A F#m D E', 'E2 A2 C#\'2 A2 E4 C#4|F#2 A2 C#\'2 A2 F#4 C#4|F#2 A2 D\'2 A2 F#4 D4|G#2 B2 E\'2 B2 G#4 E4'],
       B: ['D E C#m F#m D E A A', 'D\'4 A4 F#4 A4|E\'4 B4 G#4 B4|C#\'4 G#4 E4 G#4|A8 F#8|D\'4 C#\'4 A4 F#4|B4 A4 G#4 E4|A4 C#\'4 E\'4 C#\'4|A8 -8'] },
+    tutti: { bpm: 112, sw: .14, dr: 'polka', bs: ['polka', 'contra'], cp: ['off', 'acord'], ar: ['bell', 'campana'], ld: 'marimba', l2: 'campana', oc: 0, fo: 'iAABaBx',
+      A: ['C Am Dm G7', 'E2 G2 C\'2 G2 E4 C4|C2 E2 A2 E2 C4 a4|D2 F2 A2 F2 D4 F4|G2 F2 E2 D2 b4 G4'],
+      B: ['F G C Am F G C C', 'A4 F2 A2 C\'4 A4|B4 G2 B2 D\'4 B4|C\'2 B2 G2 E2 C4 E4|A4 E4 C4 E4|F2 A2 C\'2 A2 F4 A4|G2 B2 D\'2 B2 G4 F4|E4 G4 C\'4 E\'4|C\'8 -8'] },
+    tenis: { bpm: 136, sw: .1, dr: 'surf', bs: ['walk', 'bajo'], cp: ['off', 'pua'], ar: ['diez', 'chip'], ld: 'surf', l2: 'metales', oc: 0, fo: 'iAABaBx',
+      A: ['G Em C D', 'D2 G2 B2 D\'2 B4 G4|E2 G2 B2 G2 E4 b4|E2 G2 C\'2 G2 E4 C4|D2 F#2 A2 C\'2 B2 A2 F#4'],
+      B: ['C D Bm Em C D G G', 'G4 E2 G2 C\'4 G4|A4 F#2 A2 D\'4 A4|B4 A2 F#2 D4 F#4|G4 E8 -4|E2 G2 C\'2 E\'2 C\'4 G4|F#2 A2 D\'2 F#\'2 D\'4 A4|B2 D\'2 B2 G2 A4 F#4|G8 -8'] },
     calle: { bpm: 98, dr: 'villera', bs: ['cumbia', 'bajosyn'], cp: ['org', 'organo'], ld: 'keytar', l2: 'keytar', oc: 0, fo: 'iAABaBx',
       A: ['Em G D Em', 'E2 G2 B2 G2 E4 D2 E2|D2 G2 B2 G2 D4 b4|D2 F#2 A2 F#2 D4 a4|E2 D2 b2 D2 E8'],
       B: ['C D G Em C D B7 B7', 'G4 E2 G2 C\'4 B2 A2|A4 F#2 A2 D\'4 C\'2 B2|B4 G4 D4 G4|G2 F#2 E2 D2 E8|G4 E2 G2 C\'4 B2 A2|A4 F#2 A2 D\'4 C\'2 B2|B4 A4 F#4 D#4|b4 D#4 F#8'] },
@@ -168,7 +174,7 @@ const Musica = (() => {
   /* ---------- mesa de mezcla ---------- */
   let M = null, rev = null, curva = null;
   /* para que todos los temas suenen igual de fuerte: medido con parlantes chicos */
-  const NIV = { menu: 1.27, party: 1.48, ganaste: .94, canchita: .79, terraza: 1.31, subte: 1.44, volar: 1.22, c_obelisco: 1.24, c_colores: .66, c_cataratas: .64, c_fin: 1.05, c_palermo: 1.07, c_boca: 1.05, c_mardel: 1.05, c_bariloche: 1.45, tiros: .6, verso: 1.29, traicion: 1.2, esconder: 1.2, calesita: .61, fierros: .7, fierros2: .8, voley: 1.18, voleyplaya: 1.02, voleynoche: 1.07, voleyhielo: .95, calle: 1.1, ribera: 1.05, autopista: .72, jaula: 1.05 };
+  const NIV = { menu: 1.27, party: 1.48, ganaste: .94, canchita: .79, terraza: 1.31, subte: 1.44, volar: 1.22, c_obelisco: 1.24, c_colores: .66, c_cataratas: .64, c_fin: 1.05, c_palermo: 1.07, c_boca: 1.05, c_mardel: 1.05, c_bariloche: 1.45, tiros: .6, verso: 1.29, traicion: 1.2, esconder: 1.2, calesita: .61, fierros: .7, fierros2: .8, voley: 1.18, voleyplaya: 1.02, voleynoche: 1.07, voleyhielo: .95, calle: 1.1, tutti: 1.9, tenis: 1.9, ribera: 1.05, autopista: .72, jaula: 1.05 };
   function mesa(n) {
     const S = T[n], x = Snd.ctx, out = x.createGain(); out.gain.value = NIV[n] || 1; out.connect(Snd.mg); if (!rev || rev.context !== x) { const L = Math.floor(x.sampleRate * 1.5), b = x.createBuffer(2, L, x.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3.2); } rev = x.createConvolver(); rev.buffer = b; const g = x.createGain(); g.gain.value = .5; rev.connect(g); g.connect(Snd.mg); }
     if (!curva) { curva = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const v = i / 512 - 1; curva[i] = Math.tanh(v * 5.5); } }
