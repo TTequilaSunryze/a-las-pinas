@@ -6532,8 +6532,9 @@ const VVoley = (() => {
 const VERSION = 'p11', MAXPC = 8;
 const NETCFG = {
   signal: 'wss://0.peerjs.com/peerjs',
-  ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }]
-  // Si alguna casa no logra conectar, acá se agrega un servidor TURN.
+  ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }],
+  /* servidor puente (TURN) para las casas que no se pueden conectar directo: { urls: 'turn:…', username: '…', credential: '…' } */
+  turn: []
 };
 const ABC = 'ABCDEFGHJKLMNPRSTUVWXYZ', rid = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => ABC[v % ABC.length]).join('');
 
@@ -6561,7 +6562,7 @@ const Net = {
   },
   beat() { if (this.ws && this.ws.readyState === 1) this.ws.send('{"type":"HEARTBEAT"}'); },
   create() { this.close(); this.host = true; this.pid = 0; this.st = 'opening'; this.tok = rid(8); this.code = rid(4); this.open('alaspinas-' + this.code); this.timer(); },
-  join(code) { this.close(); this.host = false; this.pid = -1; this.st = 'opening'; this.tok = rid(8); this.code = code; this.open('alaspinas-g-' + rid(10)); this.timer(); },
+  join(code, n) { this.close(); this.n = n || 1; this.host = false; this.pid = -1; this.st = 'opening'; this.tok = rid(8); this.code = code; this.open('alaspinas-g-' + rid(10)); this.timer(); },
   send(type, payload, dst) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify({ type, payload, dst })); },
   async sig(m) {
     const by = () => this.links.find(l => l.peer === m.src);
@@ -6575,18 +6576,29 @@ const Net = {
     else if (m.type === 'OFFER' && this.host) {
       // Formato oficial de PeerJS: el servidor corta los mensajes que no lo respetan.
       if (!m.payload || !m.payload.sdp || by() || this.links.length > MAXPC + 4) return;
-      const l = this.add(m.src); l.cid = m.payload.connectionId; l.pc.ondatachannel = e => this.chan(l, e.channel); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); await l.pc.setLocalDescription(await l.pc.createAnswer());
+      const l = this.add(m.src); l.cid = m.payload.connectionId; l.ans = true; l.pc.ondatachannel = e => this.chan(l, e.channel); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); await l.pc.setLocalDescription(await l.pc.createAnswer());
       this.send('ANSWER', { sdp: this.sdp(l), type: 'data', connectionId: l.cid }, l.peer);
-    } else if (m.type === 'ANSWER' && !this.host && by()) { const l = by(); await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); }
-    else if (m.type === 'CANDIDATE' && by() && m.payload && m.payload.candidate) { const l = by(); if (l.pc.remoteDescription) await l.pc.addIceCandidate(m.payload.candidate).catch(() => { }); else l.pend.push(m.payload.candidate); }
+    } else if (m.type === 'ANSWER' && !this.host && by()) { const l = by(); l.ans = true; await l.pc.setRemoteDescription(m.payload.sdp); await this.drain(l); }
+    else if (m.type === 'CANDIDATE' && by() && m.payload && m.payload.candidate) { const l = by(); this.anota(l.rem, m.payload.candidate.candidate); if (l.pc.remoteDescription) await l.pc.addIceCandidate(m.payload.candidate).catch(() => { }); else l.pend.push(m.payload.candidate); }
   },
   sdp(l) { const d = l.pc.localDescription; return { type: d.type, sdp: d.sdp }; },
   async drain(l) { const q = l.pend; l.pend = []; for (const c of q) await l.pc.addIceCandidate(c).catch(() => { }); },
+  /* cuántos caminos ofreció cada PC: h = red de la casa, s = internet, r = servidor puente */
+  anota(o, c) { const k = / typ (host|srflx|prflx|relay)/.exec(c || ''); if (k && / udp /i.test(c)) o[k[1][0]] = (o[k[1][0]] || 0) + 1; },
+  porque(l) {
+    const a = l.loc, b = l.rem, yo = this.host ? 'Alguien quiso entrar y no pudo. ' : '', k = o => 'h' + (o.h || 0) + 's' + (o.s || 0) + 'r' + (o.r || 0), cod = ` (código ${k(a)}-${k(b)})`;
+    if (!l.ans) return 'La sala existe pero no contestó. El que la creó tiene que tener el juego abierto y a la vista.' + cod;
+    if (!a.s && !a.r) return yo + 'Tu internet no deja salir la conexión directa. Suele ser una VPN, el antivirus o el firewall: apagá la VPN y permití el navegador.' + cod;
+    if (!b.s && !b.r) return yo + 'El internet del otro no deja salir la conexión directa. Suele ser una VPN, el antivirus o el firewall de esa PC.' + cod;
+    if (a.s > (a.h || 0)) return yo + 'Tu router no deja que otra casa se conecte directo. Probá con otra red.' + cod;
+    if (b.s > (b.h || 0)) return yo + 'El router del otro no deja que se conecten directo. Que pruebe con otra red.' + cod;
+    return yo + 'Se encontraron, pero las dos redes no se dejan conectar directo. Prueben con otra red en una de las dos PC.' + cod;
+  },
   add(peer) {
-    const l = new Link(peer), pc = l.pc = new RTCPeerConnection({ iceServers: NETCFG.ice }); this.links.push(l);
-    pc.onicecandidate = e => { if (e.candidate) this.send('CANDIDATE', { candidate: e.candidate.toJSON(), type: 'data', connectionId: l.cid }, l.peer); };
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.gone(l); };
-    l.to = setTimeout(() => { if (l.st === 'link') this.gone(l, 'Se encontraron, pero no se pudo abrir la conexión directa. Suele ser el router o la red del celu: prueben con otra red, o que cree la sala otro.'); }, 20000);
+    const l = new Link(peer), pc = l.pc = new RTCPeerConnection({ iceServers: NETCFG.ice.concat(NETCFG.turn) }); this.links.push(l); l.loc = {}; l.rem = {};
+    pc.onicecandidate = e => { if (e.candidate) this.anota(l.loc, e.candidate.candidate); if (e.candidate) this.send('CANDIDATE', { candidate: e.candidate.toJSON(), type: 'data', connectionId: l.cid }, l.peer); };
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') this.gone(l, l.st === 'link' ? this.porque(l) : ''); };
+    l.to = setTimeout(() => { if (l.st === 'link') this.gone(l, this.porque(l)); }, 20000);
     return l;
   },
   chan(l, d) {
@@ -6616,7 +6628,7 @@ const Net = {
   gone(l, why) {
     if (l.st === 'off') return; const was = l.st; l.kill(); if (!this.links.includes(l)) return;
     if (this.host) { this.links = this.links.filter(q => q !== l); if (was === 'on') this.fire('leave', l); else if (why) this.fire('miss', why); }
-    else if (was === 'on') { this.close(); this.fire('lost'); } else this.fail(why || 'No se pudo conectar con la sala. Probá de nuevo.');
+    else if (was === 'on') { this.close(); this.fire('lost'); } else if (why && this.n < 2) this.join(this.code, 2); else this.fail(why || 'No se pudo conectar con la sala. Probá de nuevo.');
   },
   fail(t) { this.close(); this.st = 'err'; this.fire('fail', t); },
   close() { clearInterval(this.pi); clearTimeout(this.re); const { ws, links } = this; this.ws = null; this.links = []; this.st = 'off'; for (const l of links) l.kill(); try { if (ws) ws.close(); } catch (_) { } }
@@ -7288,7 +7300,7 @@ function goOnline(g) {
   App.s = App.sess.s; tune(); show('fight');
 }
 Net.cb.state = st => {
-  if (st === 'link') { $('onMsg').textContent = 'Conectando con la sala…'; return; }
+  if (st === 'link') { $('onMsg').textContent = Net.n > 1 ? 'No se pudo a la primera. Probando otra vez…' : 'Conectando con la sala…'; return; }
   App.sets = {}; App.mode = 'online'; Snd.play('bell');
   if (st === 'room') { App.gm = 'duel'; App.seats = [{ k: 'pc', pid: 0, id: App.last.me || 'rodri', lock: false }]; while (App.seats.length < MAXPC) App.seats.push(free()); tidy(); }
   else App.seats = [{ k: 'pc', pid: Net.pid, id: 'rodri', lock: false }];
@@ -7307,7 +7319,7 @@ Net.cb.leave = l => {
   }
   toast(`Se fue ${tag}.`, 2600); sync(); redraw(); if (App.scr === 'end' || App.scr === 'party') tryGo();
 };
-Net.cb.miss = t => toast(t, 6000);
+Net.cb.miss = t => toast(t, 12000);
 Net.cb.fail = t => { Snd.play('bad'); if (App.scr !== 'online') { home(); show('online'); } $('onMsg').textContent = t; };
 Net.cb.lost = () => { App.sess = null; Snd.play('bad'); home(); toast('Se cerró la sala o se cortó la conexión.'); };
 Net.cb.inp = (b, l) => { if (App.sess) App.sess.recv(l.pid, b, l.rtt); };

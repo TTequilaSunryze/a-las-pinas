@@ -247,7 +247,7 @@ function goOnline(g) {
   App.s = App.sess.s; tune(); show('fight');
 }
 Net.cb.state = st => {
-  if (st === 'link') { $('onMsg').textContent = 'Conectando con la sala…'; return; }
+  if (st === 'link') { $('onMsg').textContent = Net.n > 1 ? 'No se pudo a la primera. Probando otra vez…' : 'Conectando con la sala…'; return; }
   App.sets = {}; App.mode = 'online'; Snd.play('bell');
   if (st === 'room') { App.gm = 'duel'; App.seats = [{ k: 'pc', pid: 0, id: App.last.me || 'rodri', lock: false }]; while (App.seats.length < MAXPC) App.seats.push(free()); tidy(); }
   else App.seats = [{ k: 'pc', pid: Net.pid, id: 'rodri', lock: false }];
@@ -266,7 +266,7 @@ Net.cb.leave = l => {
   }
   toast(`Se fue ${tag}.`, 2600); sync(); redraw(); if (App.scr === 'end' || App.scr === 'party') tryGo();
 };
-Net.cb.miss = t => toast(t, 6000);
+Net.cb.miss = t => toast(t, 12000);
 Net.cb.fail = t => { Snd.play('bad'); if (App.scr !== 'online') { home(); show('online'); } $('onMsg').textContent = t; };
 Net.cb.lost = () => { App.sess = null; Snd.play('bad'); home(); toast('Se cerró la sala o se cortó la conexión.'); };
 Net.cb.inp = (b, l) => { if (App.sess) App.sess.recv(l.pid, b, l.rtt); };

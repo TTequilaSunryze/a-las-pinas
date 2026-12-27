@@ -44,7 +44,8 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen a
 
 Cada PC se conecta directo con la del que creó la sala, y esa reparte los botones: conviene que la cree el que tenga mejor internet, sobre todo si son muchos (con 8 sube cerca de 1 Mbps). Si la cierra, se corta para todos.
 Un servidor público gratuito (PeerJS) solo los presenta.
-Si dos casas no logran conectarse por el router, hace falta agregar un servidor TURN en `src/15_net.js` (`NETCFG`).
+Si la conexión falla, el juego prueba una segunda vez y después dice por qué: versiones distintas, sala cerrada, VPN o firewall, o router. El código del final (`h2s1r0-h2s1r0`) cuenta los caminos que ofreció cada PC: red de la casa, internet y servidor puente.
+Si dos casas no logran conectarse por el router, hace falta agregar un servidor puente (TURN) en `src/15_net.js` (`NETCFG.turn`).
 
 ## Relator, voces y música
 - **Cacho**, el relator, presenta la party y comenta las jugadas en los nueve juegos, con cartel y voz.
