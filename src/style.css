@@ -94,7 +94,7 @@ body.mira #game{cursor:none}.fight.tiros .corner{display:none}#ui.tiros.fin .cor
 #helpC,.panel{scrollbar-color:rgba(255,255,255,.45) transparent;scrollbar-width:thin}#helpC{max-height:29em}
 
 .fight.verso .corner{top:.7em;right:1em;transform:none}#ui.verso #net{top:4.2em;bottom:auto;left:1em;transform:none}#ui.verso.fin .corner{top:auto;bottom:1em;right:1em;transform:none}
-.three.games{grid-template-columns:repeat(7,minmax(0,1fr));gap:.5em}.fight.fierros .corner{top:auto;bottom:.7em;right:auto;left:50%;transform:translateX(-50%)}.fight.fierros.split .corner{bottom:auto;top:50%;transform:translate(-50%,-50%)}#ui.fierros.fin .corner{display:none}#ui.fierros #net{top:3em;bottom:auto;left:50%;transform:translateX(-50%);opacity:.75}#ui.fierros #end{padding-bottom:1.2em}#ui.fierros #end h2{font-size:2.8em}#modes{inset:4% 5%}#cv{touch-action:manipulation}
+.three.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.5em}.fight.traicion .corner{top:.7em;right:1em;transform:none}#ui.traicion #net{top:15.9em;bottom:auto;left:.5em;transform:none;font-size:1em}#ui.traicion.fin .corner{top:auto;bottom:1em;right:1em;transform:none}.fight.fierros .corner{top:auto;bottom:.7em;right:auto;left:50%;transform:translateX(-50%)}.fight.fierros.split .corner{bottom:auto;top:50%;transform:translate(-50%,-50%)}#ui.fierros.fin .corner{display:none}#ui.fierros #net{top:3em;bottom:auto;left:50%;transform:translateX(-50%);opacity:.75}#ui.fierros #end{padding-bottom:1.2em}#ui.fierros #end h2{font-size:2.8em}#modes{inset:4% 5%}#cv{touch-action:manipulation}
 #modes .games b{font-size:.96em}
 #selTop button,#selTop span{white-space:nowrap}#select.sala #selMode{gap:.45em}#select.sala #selMode button{font-size:1.05em;padding:.25em .55em}#select.sala #selTop h2{font-size:1.45em}#select.sala #opts{gap:.45em .8em}#select.sala #opts .gr{gap:.45em}#select.sala #opts button{font-size:1.05em;padding:.2em .55em}
 
@@ -122,9 +122,11 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 #osm{margin-left:auto;opacity:.65;font-size:.72em;max-width:22em;text-align:right}
 
 /* la party y nueve juegos: dos filas de cinco */
-#modes{padding:.7em 1.8em .7em;gap:.45em}#modes .three.games{grid-template-columns:repeat(5,minmax(0,1fr));gap:.55em}#modes .games canvas{aspect-ratio:400/160;object-fit:cover}#modes .games button{padding-bottom:.35em;gap:.1em}#modes .games span{font-size:.86em;line-height:1.08}#modes .games b,#modes #gParty b{font-size:.86em;white-space:nowrap}#modes h2{font-size:1.75em}#modes>.back{margin-top:-2.6em;align-self:flex-end}#modes #gmP{min-height:1.6em}
+#modes{padding:.7em 1.8em .7em;gap:.45em}#modes .three.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.55em}#modes .games canvas{aspect-ratio:400/160;object-fit:cover}#modes .games button{padding-bottom:.35em;gap:.1em}#modes .games span{font-size:.86em;line-height:1.08}#modes .games b,#modes #gParty b{font-size:.8em;white-space:nowrap}#modes h2{font-size:1.75em}#modes>.back{margin-top:-2.6em;align-self:flex-end}#modes #gmP{min-height:1.6em}
 #modes #gParty{min-height:0;padding:0 0 .4em;justify-content:flex-start;gap:.15em;border-color:var(--w);background:linear-gradient(100deg,#c2352b,#a02a86 55%,#5a2fb0)}#modes #gParty canvas{position:static;height:auto;width:100%}#modes #gParty b{color:var(--sun)}#modes #gParty span{width:auto}#modes #gParty[aria-pressed=true]{background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);border-color:var(--ink);outline:.24em solid var(--sun)}
 .fight.voley .corner,.fight.calle .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.voley #net,#ui.calle #net{left:1em;transform:none}#ui.voley.fin .corner,#ui.calle.fin .corner{display:none}
 .corner [hidden]{display:none}
 /* la fila de famosos, para elegir rival: son diez */
 #cards button[hidden]{display:none}#select.fam #cards button{width:6.2em}#select.fam #cards b{font-size:.86em}
+#helpTop #helpGame{gap:.5em;flex-wrap:nowrap}#helpTop #helpGame button{font-size:1em;padding:.25em .5em;white-space:nowrap}
+#select.sala #selMode{gap:.28em}#select.sala #selMode button{font-size:.92em;padding:.25em .42em}#select.sala #selTop{gap:.6em}

@@ -12,7 +12,7 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen a
 - Con más de 4 no sale Clásico, que es de a cuatro.
 - En A la red y A los caños los equipos salen por sorteo y los que ganan suman lo mismo. Si son impares, un famoso completa el equipo.
 
-## Nueve juegos en uno
+## Diez juegos en uno
 - **A volar**: plataformas, poderes y objetos. Cada golpe suma % y cuanto más tenés, más lejos salís volando. Se pierde una vida al salir de la pantalla. Se gana por vidas, por bajas o juntando empanadas.
 - **Clásico**: pelea de frente con barra de vida, combos y remate.
 - **A fondo**: carreras de 8 autos argentinos en 3D, a tres vueltas, con derrapes, turbos y objetos. Hay 8 pistas: Obelisco, Siete Colores, Cataratas, Fin del Mundo, Bosques de Palermo, Caminito, Mar del Plata y Bariloche. Las últimas cuatro siguen calles reales, con sus edificios en su lugar (el Planetario y el Rosedal; la Bombonera y el Transbordador; el Casino, los lobos marinos y el Torreón; el Centro Cívico y la Catedral). **Carrera** es una pista; **Copa Argentina** son cuatro seguidas desde la que elijan, sumando puntos. En **Practicar** se corre contra el reloj y se guarda tu récord.
@@ -22,6 +22,7 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen a
 - **A la red**: vóley al estilo de Just Volleyball. Tres toques por lado: se recibe, se arma y se remata, con salto, bloqueo y tirada al piso. Se apunta con el mouse adónde va la pelota y el saque se carga y se suelta en el verde. Canchas: El Club, La Playa, La Terraza y El Glaciar. En **Practicar** se saca y se juega sin que cuenten los puntos.
 - **A los caños**: fútbol callejero al estilo de FIFA Street 2. Trucos, caños, pases por arriba, paredes contra la reja y tiros de volea y de chilena. Cada truco que sale llena la barra de estilo; llena, entra en modo crack y el próximo gol vale doble. Cada equipo lleva un arquero famoso. Canchas: El Potrero, La Ribera, Bajo la Autopista y La Jaula. En **Practicar** el rival juega tranquilo.
 - **A los fierros**: combate de autos en una arena, al estilo de Twisted Metal. Los mismos seis autos de A fondo, con metralleta, siete armas que se juntan del piso (cañitas, palomas, sifón, helado, miguelitos, brasas y cable pelado) y un especial distinto cada uno. Chocar también saca vida: cuenta la velocidad, el turbo y el peso. El choripán cura y el bidón llena el turbo. Arenas: El Obelisco (rampas, techos y el 60 que pasa sin frenar), El desarmadero, El campo y El puerto; crecen según cuántos juegan. Cuando el reloj llega a cero (entre un minuto y medio y cuatro, según las vidas) los motores se empiezan a fundir, para que no se haga eterno. En **Practicar** hay un rival que no tira.
+- **A traición**: tareas y mentiras en una quinta, al estilo de Among Us. Uno (o dos, si son 8) es el traidor y duerme a los demás de un chancletazo, corta la luz, quema el asado y se escapa por las tapas del sótano. El que encuentra a alguien durmiendo avisa, se juntan a la mesa, hablan y votan: el más votado se va a lavar los platos. Los que duermen siguen de fantasmas y sus tareas valen. Hay 13 tareas con minijuegos. En **Practicar** se elige si te toca pibe o traidor.
 
 ## Modos
 - **Clásico**: 1 vs 1, 2 vs 2 y todos contra todos, con 4 peleando como máximo. Si en la sala hay más gente, el resto mira y **Cambiar quién pelea** los va rotando.
@@ -33,8 +34,9 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 9 o 12 partidas: salen a
 - **A los fierros**: 1 vs 1, por equipos (hasta 4 vs 4) y todos contra todos (de 3 a 8), con 1, 2, 3 o 5 vidas. También contra la compu se puede jugar de a 8.
 - **A la red**: 1 vs 1 y por equipos (2 vs 2, 3 vs 3 o 4 vs 4), a 5, 7, 11 o 15 puntos con dos de diferencia.
 - **A los caños**: 1 vs 1 y por equipos (hasta 4 vs 4), a 2, 3, 5 o 7 goles. Los compañeros que falten los pone la compu, y con E se cambia de jugador.
-- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red y A los caños, que llegan a 8).
-- Los nueve juegos van online, contra la compu o varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
+- **A traición**: todos contra todos, de 4 a 8, con 4, 5 o 6 tareas para cada uno. Ganan los pibes si terminan las tareas o echan a los traidores; gana la traición si quedan tantos traidores como pibes o si se quema el asado. No se puede jugar entre varios en la misma PC, porque se verían los secretos. Online conviene estar hablando por Discord.
+- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red, A los caños y A traición, que llegan a 8).
+- Los diez juegos van online o contra la compu, y todos menos A traición, varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
 
 ## Jugar online
 1. Entren todos a https://ttequilasunryze.github.io/party-con-los-pibes/ con Chrome o Edge.
@@ -48,7 +50,7 @@ Si dos casas no logran conectarse directo por el router, el juego pasa solo por 
 Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewall, o router. El código del final (`h2s1r0-h2s1r0`) cuenta los caminos que ofreció cada PC: red de la casa, internet y TURN. Con una cuenta en un servicio TURN se puede cargar en `src/15_net.js` (`NETCFG.turn`).
 
 ## Relator, voces y música
-- **Cacho**, el relator, presenta la party y comenta las jugadas en los nueve juegos, con cartel y voz.
+- **Cacho**, el relator, presenta la party y comenta las jugadas en los diez juegos, con cartel y voz.
 - Cada personaje tiene su voz, sus gritos y sus frases. Las palabras las dice el lector de voz de la PC: si no tiene voces en español, se escucha un murmullo con el tono de cada uno y la frase se lee en el cartel. Edge suele traer más voces que Chrome.
 - Cada juego tiene su música, y casi cada lugar la suya; en el final se acelera.
 - En la pantalla principal y en la pausa se apagan por separado: **Música**, **Relator** y **Voces**. Queda guardado en esa PC.
@@ -57,7 +59,7 @@ Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewa
 Enchufalo y apretá cualquier botón para que el navegador lo vea. Si algún botón no coincide: **Controles y joystick → Configurar joystick**. Queda guardado en esa PC.
 
 ## Sumar un amigo
-Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los nueve juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
+Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los diez juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
 Si cambian golpes, reglas o personajes, subir también `VERSION` en `src/15_net.js` para que no se crucen versiones distintas.
 
 ## Sumar una carta
@@ -76,6 +78,7 @@ Agregar un renglón en `CARDS` (`src/14_tiros.js`): nombre, dibujo (`ic`, de los
 - Party: `16_party.js` mazo de juegos, puntos y tablero
 - Menú principal: `16_menu.js` terraza, pantalla en vivo y fotos de los juegos
 - A puro verso: `14_verso.js` motor, reglas, manos y compu · `14_verso_vista.js` bar, cartas, botones y caja
+- A traición: `14_traicion.js` motor, mapa y reglas · `14_traicion_ia.js` compu · `14_traicion_tareas.js` minijuegos · `14_traicion_quinta.js` dibujo de la quinta · `14_traicion_vista.js` niebla, votación y marcador · `16_input_traicion.js` controles
 - A los fierros: `14_fierros_arenas.js` arenas, paredes y rampas · `14_fierros.js` motor, armas, choques y especiales · `14_fierros_ia.js` compu · `14_fierros_mundo.js` arenas y armas en 3D · `14_fierros_vista.js` cámara, efectos y marcador (los autos y el dibujo 3D son los de A fondo)
 - `tools/publicar.sh` sube `main` y actualiza la web (rama `gh-pages`); se usa después de cada commit
 - `tools/serve.pl` servidor local; con él, `/tools/dos.html`, `/tools/cuatro.html` y `/tools/ocho.html` prueban el online con dos, cuatro u ocho juegos a la vez
