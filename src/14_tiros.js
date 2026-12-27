@@ -302,8 +302,8 @@ const Tiros = (() => {
       }
     }
     if (p.g && !was && fall > 7) emit(s, 'cae', { i, x: p.x, y: p.y + S.r });
-    /* el borde de la pantalla quema y te devuelve; con el escudo no lastima */
-    const bx = s.hx + 12, by = s.hy + 26; if (Math.abs(p.x) > bx || p.y > by) { const side = Math.abs(p.x) > bx; if (side) { p.vx = p.x > 0 ? -13 : 13; p.vy = Math.min(p.vy, -5); p.x = cl(p.x, -bx, bx); } else { p.vy = -21; p.y = by; p.aj = Math.max(p.aj, S.jp, 1); } if (p.bl <= 0) hurt(s, i, Math.max(26, S.hp * .3), -1, 0, 0, null); emit(s, 'borde', { i, x: p.x, y: p.y }); if (!p.out) p.inv = Math.max(p.inv, 12); }
+    /* el borde de la pantalla te devuelve de un rebote, sin lastimar */
+    const bx = s.hx + 12, by = s.hy + 26; if (Math.abs(p.x) > bx || p.y > by) { const side = Math.abs(p.x) > bx; if (side) { p.vx = p.x > 0 ? -13 : 13; p.vy = Math.min(p.vy, -5); p.x = cl(p.x, -bx, bx); } else { p.vy = -21; p.y = by; p.aj = Math.max(p.aj, S.jp, 1); } emit(s, 'borde', { i, x: p.x, y: p.y }); }
     if (s.ph !== 'fight') return;
     /* escudo */
     if (nw & X && p.bc === 0 && p.si === 0) { p.bc = S.bc; p.be = S.be; p.bt = 26; shield(s, p, i); } else if (p.be > 0 && --p.bt <= 0) { p.be--; p.bt = 26; shield(s, p, i); }

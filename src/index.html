@@ -106,11 +106,21 @@
     </section>
     <section id="pause" class="scr panel small" hidden>
       <h2>Pausa</h2>
-      <nav class="menu"><button class="big" id="bResume">Seguir</button><button id="bPauseHelp">Controles y joystick</button><button class="back" id="bPauseExit">Salir</button></nav>
+      <nav class="menu"><button class="big" id="bResume">Seguir</button><button id="bPauseVol">Volumen</button><button id="bPauseHelp">Controles y joystick</button><button class="back" id="bPauseExit">Salir</button></nav>
+    </section>
+    <section id="vol" class="scr panel small" hidden>
+      <h2>Volumen</h2>
+      <div id="vols">
+        <label for="vMus">Música</label><input type="range" id="vMus" data-vol="mus" min="0" max="100" step="5"><output></output>
+        <label for="vFx">Efectos</label><input type="range" id="vFx" data-vol="fx" min="0" max="100" step="5"><output></output>
+        <label for="vVoz">Voces y relator</label><input type="range" id="vVoz" data-vol="voz" min="0" max="100" step="5"><output></output>
+      </div>
+      <div class="row"><button id="bRel" aria-pressed="true">Relator: sí</button><button id="bVoz" aria-pressed="true">Voces: sí</button></div>
+      <button class="big" id="bVolBack">Listo</button>
     </section>
     <p id="net" hidden></p>
     <div id="toast" role="alert" hidden></div>
-    <div class="corner"><button id="bPause" aria-label="Pausa" hidden>II</button><button id="bMus" aria-pressed="true">Música: sí</button><button id="bRel" aria-pressed="true">Relator: sí</button><button id="bVoz" aria-pressed="true">Voces: sí</button><button id="bSnd" aria-pressed="true">Sonido: sí</button></div>
+    <div class="corner"><button id="bPause" aria-label="Pausa" hidden>II</button><button id="bVol">Volumen</button><button id="bSnd" aria-pressed="true">Sonido: sí</button></div>
   </div>
 </div>
 <!--SCRIPT-->

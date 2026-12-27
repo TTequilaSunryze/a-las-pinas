@@ -225,7 +225,7 @@ const Musica = (() => {
     /* el final del partido: la música se acelera */
     prisa(v) { this.ap = v ? 1.13 : 1; },
     /* cuando alguien habla, la música baja */
-    baja(on) { if (this.mg) this.mg.gain.setTargetAtTime(this.mus ? on ? this.MV * .45 : this.MV : 0, this.ctx.currentTime, on ? .06 : .25); }, MV: .5,
+    baja(on) { if (this.mg) this.mg.gain.setTargetAtTime(this.MV * this.V.mus * this.V.mus * (on ? .45 : 1), this.ctx.currentTime, on ? .06 : .25); }, MV: .5,
     tick() {
       const x = this.ctx; if (this.mot.length && performance.now() - this.motT > 160) for (const m of this.mot) { m.g.gain.setTargetAtTime(0, x.currentTime, .04); m.ng.gain.setTargetAtTime(0, x.currentTime, .04); }
       if (!x || !this.song || !this.mus || this.muted || document.hidden || x.state !== 'running') { this.nt = 0; return; }

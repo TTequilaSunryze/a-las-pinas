@@ -51,7 +51,7 @@ const ROSTER = [
   }
 ];
 /* ===== FAMOSOS =====
-   Personajes inspirados en figuras argentinas, en caricatura. Los usa solo la compu: los amigos juegan con los suyos.
+   Personajes inspirados en figuras argentinas, en caricatura. Los usa la compu en los lugares libres, y también los puede elegir cualquiera.
    look.num: número en la camiseta · fem: pestañas y labios · tie: corbata */
 const FAMOSOS = [
   {
@@ -110,6 +110,6 @@ const ARQUEROS = [
   { id: 'dibu', car: 0, name: 'DIBU', job: 'Arquero', kit: 1, fin: 1, color: '#3fd07a', phrase: 'Mirá que te como.', item: 'pelota', heavy: '@copa', moves: { sN: 'Saque largo', sF: 'Salida', sD: 'Volada', sB: 'Bailecito', su: '¡PENAL ATAJADO!' }, fatal: 'Arco en cero', look: { skin: '#f0bd96', face: 'larga', hair: 'rapado', hairC: '#5a3a22', beard: 'barbacorta', body: 'atleta', height: 'alto', top: 'camisa', topC: '#3fd07a', topC2: '#1f8a4c', bottom: 'short', bottomC: '#1f8a4c', shoesC: '#ffffff', socks: '#3fd07a', gloves: 'arquero', glovesC: '#ffd23a' } },
   { id: 'goyco', car: 3, name: 'GOYCO', job: 'Arquero', kit: 1, fin: 1, color: '#ff9a3c', phrase: 'Los penales son lo mío.', item: 'pelota', heavy: '@copa', moves: { sN: 'Saque largo', sF: 'Salida', sD: 'Volada', sB: 'Descuelgue', su: '¡PENAL ATAJADO!' }, fatal: 'Arco en cero', look: { skin: '#eebb92', face: 'cuadrada', hair: 'mechas', hairC: '#7a5230', body: 'atleta', height: 'alto', top: 'camisa', topC: '#ff9a3c', topC2: '#7a3fd0', bottom: 'short', bottomC: '#17181f', shoesC: '#17181f', socks: '#ff9a3c', gloves: 'arquero', glovesC: '#ffffff' } }
 ];
-const TODOS = ROSTER.concat(FAMOSOS, ARQUEROS);
+const TODOS = ROSTER.concat(FAMOSOS, ARQUEROS); // en este orden salen para elegir: primero los amigos
 for (const F of TODOS) { F.look = Object.assign({}, LOOK0, F.look); F.mark = F.look.num || ''; }
 const byId = id => TODOS.find(f => f.id === id) || null, famosos = () => FAMOSOS.map(f => f.id);

@@ -61,7 +61,7 @@ const VCalle = (() => {
     TX, PC, icono, ex: null, song: c => ['calle', 'ribera', 'autopista', 'jaula'][c],
     reset(F) { this.base(F); this.pk = null; this.orb = false; this.pop = [0, 0]; this.FA = null; this.rep = null; this.on = []; this.pl = []; this.no = 0; },
     /* todos los de la cancha: los que se eligieron, los que completan y los arqueros */
-    fs(s) { if (this.FA && this.FA.length === s.p.length) return this.FA; const L = this.F.slice(), used = new Set(L.map(f => f.id)), R = FAMOSOS.filter(f => !used.has(f.id)); let k = 0; for (let i = s.n; i < s.p.length; i++) { const g = s.p[i].gk, id = !g && this.ex && this.ex[i - s.n]; L.push(id && byId(id) || (g ? ARQUEROS[s.p[i].te] : R[k++ % R.length])); } this.pt = L.map(f => View.port(f)); return this.FA = L; },
+    fs(s) { if (this.FA && this.FA.length === s.p.length) return this.FA; const L = this.F.slice(), used = new Set(L.map(f => f.id)), R = FAMOSOS.filter(f => !used.has(f.id)); let k = 0; for (let i = s.n; i < s.p.length; i++) { const g = s.p[i].gk, id = !g && this.ex && this.ex[i - s.n]; L.push(id && byId(id) || (g && !used.has(ARQUEROS[s.p[i].te].id) ? ARQUEROS[s.p[i].te] : R[k++ % R.length])); } this.pt = L.map(f => View.port(f)); return this.FA = L; },
     tc(s, te) { const p = s.p.find(q => q.te === te); return p && this.cols[p.i] || ['#ff8a2a', '#3aa0e8'][te]; },
     /* quién maneja a ese jugador */
     quien(s, i) { return s.c.indexOf(i); },
