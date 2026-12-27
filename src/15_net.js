@@ -1,7 +1,7 @@
 /* ===== ONLINE: sala de hasta 8 casas (WebRTC directo) + rollback =====
    El que crea la sala es el centro: cada amigo se conecta directo con su PC y ella reparte los botones.
    El servidor público de PeerJS solo los presenta; la pelea no pasa por ahí. */
-const VERSION = 'p9', MAXPC = 8;
+const VERSION = 'p10', MAXPC = 8;
 const NETCFG = {
   signal: 'wss://0.peerjs.com/peerjs',
   ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }]
@@ -95,8 +95,8 @@ const Net = {
 };
 
 /* Todos los juegos hablan el mismo idioma: crear, avanzar un cuadro, copiar, controlar y compu. bits: qué parte de los 16 bits usa cada cuadro */
-const ENG = { pinas: { make: (F, te, rot) => newMatch(F, te, rot), step, clone: cloneS, hash: hashS, ai: aiInput }, volar: { make: Volar.make, step: Volar.step, clone: Volar.clone, hash: Volar.hash, ai: aiVolar }, fondo: { make: Fondo.make, step: Fondo.step, clone: Fondo.clone, hash: Fondo.hash, ai: Fondo.drive }, tiros: { make: Tiros.make, step: Tiros.step, clone: Tiros.clone, hash: Tiros.hash, ai: Tiros.ai, bits: 65535 }, pelotas: { make: Pelotas.make, step: Pelotas.step, clone: Pelotas.clone, hash: Pelotas.hash, ai: Pelotas.ai }, verso: { make: Verso.make, step: Verso.step, clone: Verso.clone, hash: Verso.hash, ai: Verso.ai } };
-const CRIT = { vreparte: 1, vsube: 1, vturno: 1, vpasa: 1, vido: 1, vsubo: 1, vmesa: 1, vcara: 1, vapura: 1, vmuestra: 1, vgana: 1, vroba: 1, vabre: 1, velige: 1, vpuerta: 1, vcaja: 1, vpina: 1, vzafa: 1, vfuera: 1, pgol: 1, pasa: 1, pfuera: 1, patapum: 1, kcnt: 1, kgo: 1, klap: 1, kfin: 1, over: 1, sudden: 1, hold: 1, beep: 1, elige: 1, carta: 1, punto: 1, apuren: 1, round: 1, fight: 1, ko: 1, time: 1, out: 1, finish: 1, fatal: 1, match: 1, winpose: 1, remate: 1 }, MAXP = 9;
+const ENG = { pinas: { make: (F, te, rot) => newMatch(F, te, rot), step, clone: cloneS, hash: hashS, ai: aiInput }, volar: { make: Volar.make, step: Volar.step, clone: Volar.clone, hash: Volar.hash, ai: aiVolar }, fondo: { make: Fondo.make, step: Fondo.step, clone: Fondo.clone, hash: Fondo.hash, ai: Fondo.drive }, tiros: { make: Tiros.make, step: Tiros.step, clone: Tiros.clone, hash: Tiros.hash, ai: Tiros.ai, bits: 65535 }, pelotas: { make: Pelotas.make, step: Pelotas.step, clone: Pelotas.clone, hash: Pelotas.hash, ai: Pelotas.ai }, verso: { make: Verso.make, step: Verso.step, clone: Verso.clone, hash: Verso.hash, ai: Verso.ai }, fierros: { make: Fierros.make, step: Fierros.step, clone: Fierros.clone, hash: Fierros.hash, ai: Fierros.ai } };
+const CRIT = { fbaja: 1, vreparte: 1, vsube: 1, vturno: 1, vpasa: 1, vido: 1, vsubo: 1, vmesa: 1, vcara: 1, vapura: 1, vmuestra: 1, vgana: 1, vroba: 1, vabre: 1, velige: 1, vpuerta: 1, vcaja: 1, vpina: 1, vzafa: 1, vfuera: 1, pgol: 1, pasa: 1, pfuera: 1, patapum: 1, kcnt: 1, kgo: 1, klap: 1, kfin: 1, over: 1, sudden: 1, hold: 1, beep: 1, elige: 1, carta: 1, punto: 1, apuren: 1, round: 1, fight: 1, ko: 1, time: 1, out: 1, finish: 1, fatal: 1, match: 1, winpose: 1, remate: 1 }, MAXP = 9;
 /* Rollback: tu PC no espera a las otras; si adivinó mal un botón, rebobina y recalcula en el mismo cuadro.
    F = luchadores, te = equipos, rot = sorteo de lugares, own = lugares que maneja esta PC (los suyos y, en la que creó la sala, los de la compu),
    peers = [{ pid, own }] con quién habla. La que creó la sala reenvía a cada una los botones de las demás. */

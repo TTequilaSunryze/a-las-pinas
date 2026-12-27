@@ -72,6 +72,14 @@ const Snd = {
       case 'ui': T(.06, 520, 700, .12, 'square'); break;
       case 'ok': T(.08, 520, 540, .13, 'square'); this.tone(t + .08, .14, 780, 800, .13, 'square'); break;
       case 'bad': T(.2, 220, 120, .16, 'square'); break;
+      /* A LOS FIERROS */
+      case 'metra': N(.05, 4200, 700, pw ? .3 : .16, 'bandpass'); T(.05, 210, 80, pw ? .3 : .14, 'square'); break;
+      case 'misil': N(.5, 900, 3600, .34, 'bandpass'); T(.22, 260, 720, .12, 'sawtooth'); break;
+      case 'boom': { const g = .55 + (pw || 0) * .22; T(.3 + (pw || 0) * .16, 150 - (pw || 0) * 25, 28, g); N(.28 + (pw || 0) * .2, 3200, 70, g); if (pw > 1) this.noise(t + .08, .7, 700, 50, .5); break; }
+      case 'fuego': N(.7, 500, 2400, .4, 'bandpass'); N(.5, 300, 90, .4); break;
+      case 'ficha': T(.05, 1500, 1520, .09, 'square'); this.tone(t + .06, .09, 2000, 2010, .08, 'square'); break;
+      case 'trueno': N(.08, 9000, 3000, .8, 'highpass'); this.noise(t + .05, 1.5, 900, 40, .9); T(1.1, 80, 26, .8); break;
+      case 'muu': { const o = x.createOscillator(), a = x.createGain(), l = x.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t); o.frequency.linearRampToValueAtTime(205, t + .16); o.frequency.linearRampToValueAtTime(128, t + .75); l.type = 'lowpass'; l.frequency.setValueAtTime(380, t); l.frequency.linearRampToValueAtTime(1000, t + .25); l.frequency.linearRampToValueAtTime(420, t + .75); a.gain.setValueAtTime(.001, t); a.gain.linearRampToValueAtTime(.3, t + .1); a.gain.setValueAtTime(.3, t + .5); a.gain.exponentialRampToValueAtTime(.001, t + .8); o.connect(l); l.connect(a); a.connect(this.out); o.start(t); o.stop(t + .82); break; }
       case 'bell': for (const d of [0, .22]) { this.tone(t + d, .7, 1250, 1240, .3, 'triangle'); this.tone(t + d, .5, 2790, 2780, .12); } break;
     }
   },
@@ -94,6 +102,8 @@ const Snd = {
     tiros: { bpm: 122, root: 40, k: 'x...x...x..x..x.', s: '....x.......x..x', h: '..x...x...x...xx', b: '0.0...0.3...0.5.0.0...0.7...6.5.', l: '....c...a.7.........f...e.c.a...', lt: 'square' },
     verso: { bpm: 92, root: 45, k: 'x.....x...x.....', s: '....x.......x..x', h: 'x..xx..xx..xx..x', b: '0...7...3...a...5...c...7...2.7.', l: '....c...f.e.c.......8...b.8.7...', lt: 'triangle' },
     calesita: { bpm: 136, root: 43, k: 'x.......x.......', s: '....x.......x...', h: '..x...x...x...x.', b: '0...7...0...4...5...c...7...2...', l: 'c.g.j.g.h.e.c.e.c.f.h.f.g.e.b.7.', lt: 'triangle' },
+    fierros: { bpm: 152, root: 40, k: 'x..xx...x..xx.x.', s: '....x.......x..x', h: 'x.x.x.x.x.x.x.x.', b: '0.00.0.3.0.5.0.60.00.0.3.0.a.7.5', l: 'c...c.f.e.c.....c...f.h.i.h.f.e.', lt: 'sawtooth' },
+    fierros2: { bpm: 144, root: 38, k: 'x...x..xx...x..x', s: '....x..x....x...', h: 'xxx.xxx.xxx.xxx.', b: '0.0.0.7.0.0.0.a.3.3.3.a.5.5.6.7.', l: '7.a.c...a.7.5...3.5.7...a.7.6.5.', lt: 'square' },
     subte: { bpm: 126, root: 41, k: 'x...x...x...x...', s: '....x.......x...', h: '..x...x...x...x.', b: '0.0.0.3.0.0.0.5.0.0.0.3.7.5.3.2.', l: 'c.....a.....7...5.....7.....3...', lt: 'square' }
   },
   /* motores: uno por cada jugador que se ve en esta PC. L: [{ v: velocidad 0–1, d: derrapa, o: afuera, b: turbo }] */

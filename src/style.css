@@ -94,7 +94,7 @@ body.mira #game{cursor:none}.fight.tiros .corner{display:none}#ui.tiros.fin .cor
 #helpC,.panel{scrollbar-color:rgba(255,255,255,.45) transparent;scrollbar-width:thin}#helpC{max-height:29em}
 
 .fight.verso .corner{top:.7em;right:1em;transform:none}#ui.verso #net{top:4.2em;bottom:auto;left:1em;transform:none}#ui.verso.fin .corner{top:auto;bottom:1em;right:1em;transform:none}
-.three.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.55em}#modes{inset:4% 5%}#cv{touch-action:manipulation}
+.three.games{grid-template-columns:repeat(7,minmax(0,1fr));gap:.5em}.fight.fierros .corner{top:auto;bottom:.7em;right:auto;left:50%;transform:translateX(-50%)}.fight.fierros.split .corner{bottom:auto;top:50%;transform:translate(-50%,-50%)}#ui.fierros.fin .corner{display:none}#ui.fierros #net{top:3em;bottom:auto;left:50%;transform:translateX(-50%);opacity:.75}#ui.fierros #end{padding-bottom:1.2em}#ui.fierros #end h2{font-size:2.8em}#modes{inset:4% 5%}#cv{touch-action:manipulation}
 #modes .games b{font-size:.96em}
 #selTop button,#selTop span{white-space:nowrap}#select.sala #selMode{gap:.45em}#select.sala #selMode button{font-size:1.05em;padding:.25em .55em}#select.sala #selTop h2{font-size:1.45em}#select.sala #opts{gap:.45em .8em}#select.sala #opts .gr{gap:.45em}#select.sala #opts button{font-size:1.05em;padding:.2em .55em}
 
@@ -108,7 +108,7 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 .fiesta b{font-size:1.4em;font-weight:400;line-height:1;text-shadow:.05em .07em 0 var(--ink)}.fiesta span{font:700 .8em "Barlow Condensed",Arial,sans-serif}
 #con{inset:17% 12%}#con p{max-width:38em}
 #modes{inset:2.5% 4%;padding:.8em 1.8em;gap:.5em}
-#modes .games button{padding:0 0 .6em;overflow:hidden;gap:.25em;min-height:0}#modes .games canvas{display:block;width:100%;height:auto;background:#2a2740}#modes .games b{padding:.2em .6em 0;font-size:1em}#modes .games span{padding:0 .7em;font-size:.84em;line-height:1.12}
+#modes .games button{padding:0 0 .6em;overflow:hidden;gap:.25em;min-height:0}#modes .games canvas{display:block;width:100%;height:auto;background:#2a2740}#modes .games b{padding:.2em .5em 0;font-size:.95em}#modes .games span{padding:0 .6em;font-size:.84em;line-height:1.12}
 #gParty{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.15em;text-align:left;min-height:4.9em;padding:.4em 1.1em;overflow:hidden;background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);border-color:var(--ink)}#gParty b{font:400 1.75em/1 "Bowlby One",Impact,sans-serif;text-shadow:.05em .07em 0 var(--ink)}#gParty span{width:19em;line-height:1.1;font-size:.95em}#gParty canvas{position:absolute;right:0;bottom:0;height:100%;width:auto}
 #gParty[aria-pressed=true]{outline:.18em solid var(--w)}#gParty[aria-pressed=true]:focus-visible,.pad #gParty:focus{outline:.24em solid var(--cel)}
 #modes #gmParty button{min-height:4.6em;padding:.65em .9em;gap:.3em}#modes #gmParty b{font-size:1.18em}

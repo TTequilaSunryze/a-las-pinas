@@ -96,6 +96,17 @@ Dev.pelota = function (d, i, s) {
   }
   return r | (a & 15);
 };
+/* A LOS FIERROS: volante, pedales y armas. Con el teclado WASD también valen los clics y la rueda del mouse */
+Dev.fierro = function (d) {
+  const g = Pad.list(), K = Fierros.K; let r = 0, w = 0; for (const k of d ? [d] : this.ids) {
+    const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), pad = k[0] === 'g', k0 = k === 'k0', q = pad && g[+k[1]], has = m => (v & m) !== 0, te = (...L) => k0 && L.some(c => keys.has(c)); if (!v && !q && !k0) continue; const on = (P, T, U, b) => { if (pad ? has(P) : has(k0 ? T : U)) r |= b; };
+    on(B.SU, B.U, B.U, K.A); on(B.BL, B.D, B.D, K.B); on(B.TH, B.LK, B.LK, K.F); on(B.SP, B.HK, B.HK, K.W); on(B.HK, B.BL, B.BL, K.E); on(B.HP, B.LP | B.TG, B.LP | B.TG, K.N); on(B.LK, B.SP | B.SU, B.SP | B.SU, K.T); on(B.LP, 0, B.TH, K.D); on(B.TG, B.HP, B.HP, K.V); on(B.TA, B.TA | B.TH, 0, K.H);
+    if (te('Space')) r |= K.D; if (te('ShiftLeft', 'ShiftRight')) r |= K.T; if (te('KeyE', 'KeyF')) r |= K.E; if (te('KeyR')) r |= K.V; if (k0) { const b = Ptr.b | Ptr.tap; Ptr.tap = 0; if (b & 1) r |= K.F; if (b & 2) r |= K.W; if (Ptr.w && !this.rue) { r |= K.N; Ptr.w--; this.rue = 1; } else this.rue = 0; }
+    let x = has(B.R) ? 1 : has(B.L) ? -1 : 0; if (q) { const a = q.axes[0] || 0, m = Math.abs(a); if (m > .16) x = Math.sign(a) * Math.min(1, Math.pow((m - .16) / .74, 1.25)); else if (!this.btn4(q)) x = 0; } if (x) w = x;
+  }
+  return r | Fondo.wheel(w);
+};
+addEventListener('wheel', e => { if (e.deltaY) Ptr.w = Math.min(2, (Ptr.w || 0) + 1); }, { passive: true });
 /* A PURO VERSO: ← → elige, aceptar confirma, ↑ ↓ y burlarse son las caras. Con el mouse o el dedo se toca directo */
 Dev.verso = function (d, i, s) {
   const K = Verso; let r = 0; for (const k of d ? [d] : this.ids) { const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), has = m => (v & m) !== 0; if (!v) continue; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK | B.LP)) r |= K.OK; if (has(B.BL)) r |= K.M; const g = has(B.U) ? 1 : has(B.D) ? 2 : has(B.TA | B.TH) ? 3 : 0; if (g) r = r & ~(3 << K.CARA) | g << K.CARA; }

@@ -3,23 +3,24 @@
    App.party: n (cuántas van) · L (juegos: [juego, lugar, regla]) · P (quiénes juegan) · tot (puntos) · got y pl (lo que sumó y en qué puesto salió cada uno en la última)
    Online la lleva quien creó la sala y viaja dentro de los mensajes de la sala. */
 const Party = (() => {
-  const PT = [10, 7, 5, 4, 3, 2, 1, 0], NG = [4, 6, 10], eo = k => 1 - Math.pow(1 - k, 3);
+  const PT = [10, 7, 5, 4, 3, 2, 1, 0], NG = [4, 7, 10], eo = k => 1 - Math.pow(1 - k, 3);
   const G = {
     volar: { c: '#3aa0e8', t: r => ['Dos vidas cada uno. La perdés si te sacan de la pantalla.', 'Gana el que más veces saca a los demás.', 'Juntá empanadas y aguantalas diez segundos.'][r], k: [['A D', 'moverse'], ['W', 'saltar'], ['U', 'golpe'], ['I', 'fuerte'], ['O', 'poder'], ['L', 'escudo']], j: [['Palanca', 'moverse'], ['LK', 'saltar'], ['LP', 'golpe'], ['HP', 'fuerte'], ['SP', 'poder'], ['BL', 'escudo']] },
     pinas: { c: '#e5452e', t: () => 'Todos a la vez. Gana el que se lleva dos rondas.', k: [['A D', 'moverse'], ['U I', 'piñas'], ['J K', 'patadas'], ['L', 'cubrirse'], ['O', 'especial'], ['P', 'súper']], j: [['Palanca', 'moverse'], ['LP', 'piña'], ['LK', 'patada'], ['BL', 'cubrirse'], ['SP', 'especial'], ['SU', 'súper']] },
     fondo: { c: '#3fae5a', t: () => 'Tres vueltas con 8 autos. Puntúan ustedes, según cómo llegan.', k: [['W', 'acelerar'], ['A D', 'doblar'], ['Espacio', 'derrapar'], ['O', 'usar objeto'], ['S', 'frenar']], j: [['LK', 'acelerar'], ['Palanca', 'doblar'], ['SP', 'derrapar'], ['LP', 'usar objeto'], ['HK', 'frenar']] },
     tiros: { c: '#c39bff', t: (r, n) => `Gana el que llega a ${n > 2 ? 2 : 3} rondas. El que pierde elige una carta.`, k: [['A D', 'moverse'], ['W', 'saltar'], ['Mouse', 'apuntar'], ['Clic', 'tirar'], ['Clic derecho', 'escudo']], j: [['Palanca', 'moverse'], ['Palanca derecha', 'apuntar'], ['LK', 'saltar'], ['SU', 'tirar'], ['BL', 'escudo']] },
     pelotas: { c: '#ff9a3c', t: (r, n) => `Cuidá tu arco: aguanta ${n > 4 ? 5 : 10} goles.`, k: [['A D', 'moverse'], ['Espacio', 'patear'], ['L', 'acelerar']], j: [['Palanca', 'moverse'], ['LK', 'patear'], ['SU', 'acelerar']] },
-    verso: { c: '#ff4f9a', t: (r, n) => 'Una sola vida. Apostá piñas, mentí, y que no te toque la puerta.', k: [['A D', 'elegir'], ['Espacio', 'aceptar'], ['Q', 'qué le gana a qué'], ['Mouse', 'también anda']], j: [['Palanca', 'elegir'], ['LK', 'aceptar']] }
+    verso: { c: '#ff4f9a', t: (r, n) => 'Una sola vida. Apostá piñas, mentí, y que no te toque la puerta.', k: [['A D', 'elegir'], ['Espacio', 'aceptar'], ['Q', 'qué le gana a qué'], ['Mouse', 'también anda']], j: [['Palanca', 'elegir'], ['LK', 'aceptar']] },
+    fierros: { c: '#ff6a3a', t: (r, n) => `Autos armados. ${n > 4 ? 'Una sola vida' : 'Dos vidas'} cada uno: gana el último que queda.`, k: [['W S', 'manejar'], ['A D', 'doblar'], ['J', 'metralleta'], ['K', 'arma'], ['L', 'especial'], ['Shift', 'turbo']], j: [['SU', 'acelerar'], ['TH', 'metralleta'], ['SP', 'arma'], ['HK', 'especial'], ['LK', 'turbo'], ['HP', 'cambiar']] }
   };
-  /* qué juegos entran: Clásico es de a cuatro, y dos necesitan el dibujo en 3D */
-  const quedan = n => Object.keys(GAMES).filter(k => (k !== 'pinas' || n < 5) && ((k !== 'fondo' && k !== 'pelotas') || G3.init()));
-  const lugar = ([g, a]) => g === 'fondo' ? Pistas.D[a].name : g === 'pelotas' ? Pelotas.CN[a] : g === 'volar' || g === 'pinas' ? STAGES[a].name : '';
+  /* qué juegos entran: Clásico es de a cuatro, y tres necesitan el dibujo en 3D */
+  const quedan = n => Object.keys(GAMES).filter(k => (k !== 'pinas' || n < 5) && ((k !== 'fondo' && k !== 'pelotas' && k !== 'fierros') || G3.init()));
+  const lugar = ([g, a]) => g === 'fondo' ? Pistas.D[a].name : g === 'pelotas' ? Pelotas.CN[a] : g === 'fierros' ? Fierros.CN[a] : g === 'volar' || g === 'pinas' ? STAGES[a].name : '';
   /* el mazo: antes de repetir un juego salen todos, y nunca dos iguales seguidos */
-  function mazo(n, len) { const K = quedan(n), L = [], tk = mix8(Pistas.D.map((_, i) => i)), cn = mix8([0, 1, 2, 3]); while (L.length < len) { let q = mix8(K); while (L.length && q[0] === L[L.length - 1][0]) q = mix8(K); for (const g of q) if (L.length < len) L.push([g, g === 'fondo' ? tk[L.filter(x => x[0] === g).length % tk.length] : g === 'pelotas' ? cn[L.filter(x => x[0] === g).length % 4] : Math.random() * STAGES.length | 0, g === 'volar' ? [0, 0, 1, 2][Math.random() * 4 | 0] : 0]); } return L; }
+  function mazo(n, len) { const K = quedan(n), L = [], tk = mix8(Pistas.D.map((_, i) => i)), cn = mix8([0, 1, 2, 3]), fa = mix8([0, 1, 2, 3]); while (L.length < len) { let q = mix8(K); while (L.length && q[0] === L[L.length - 1][0]) q = mix8(K); for (const g of q) if (L.length < len) L.push([g, g === 'fondo' ? tk[L.filter(x => x[0] === g).length % tk.length] : g === 'pelotas' || g === 'fierros' ? (g === 'fierros' ? fa : cn)[L.filter(x => x[0] === g).length % 4] : Math.random() * STAGES.length | 0, g === 'volar' ? [0, 0, 1, 2][Math.random() * 4 | 0] : 0]); } return L; }
   /* el puesto de cada uno al terminar, desde 0. Los que empatan en todo comparten */
   function puestos(g, s) {
-    const W = p => p.te === s.w ? 1 : 0, K = s.p.map((p, i) => g === 'fondo' ? [-p.rk] : g === 'pelotas' ? [-(p.pl || 9)] : g === 'verso' ? [W(p), p.out || 1e9] : g === 'tiros' ? [W(p), s.win[p.te], p.kl] : g === 'volar' ? [W(p), p.of || 1e9, s.ru === 'bajas' ? p.sc : s.ru === 'empanadas' ? p.em : p.vl || p.li * 1000 - (p.out ? 0 : p.pc)] : s.p.length > 2 ? [W(p), s.win[p.te], s.sc[i]] : [W(p)]);
+    const W = p => p.te === s.w ? 1 : 0, K = s.p.map((p, i) => g === 'fondo' ? [-p.rk] : g === 'pelotas' || g === 'fierros' ? [-(p.pl || 9)] : g === 'verso' ? [W(p), p.out || 1e9] : g === 'tiros' ? [W(p), s.win[p.te], p.kl] : g === 'volar' ? [W(p), p.of || 1e9, s.ru === 'bajas' ? p.sc : s.ru === 'empanadas' ? p.em : p.vl || p.li * 1000 - (p.out ? 0 : p.pc)] : s.p.length > 2 ? [W(p), s.win[p.te], s.sc[i]] : [W(p)]);
     const mas = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; }; return K.map(k => K.filter(q => mas(q, k)).length);
   }
   const vale = (pl, n, doble) => (n === 2 ? [10, 4][pl] : PT[pl]) * (doble ? 2 : 1);
@@ -43,14 +44,14 @@ const Party = (() => {
     /* lo que llega de la sala se revisa antes de usarlo */
     read(m) {
       const nums = a => Array.isArray(a) && a.length === m.P.length && a.every(v => Number.isFinite(v) && v >= 0 && v < 1e4); if (!m || typeof m !== 'object' || !Array.isArray(m.P) || m.P.length < 2 || m.P.length > MAXPC || !m.P.every(q => Array.isArray(q) && byId(q[1])) || !Array.isArray(m.L) || !m.L.length || m.L.length > 12 || !nums(m.tot) || !nums(m.got) || !nums(m.pl)) return null;
-      if (!m.L.every(([g, a, r]) => GAMES[g] && Number.isInteger(a) && a >= 0 && a < (g === 'fondo' ? Pistas.n : g === 'pelotas' ? 4 : 3) && [0, 1, 2].includes(r))) return null;
+      if (!m.L.every(([g, a, r]) => GAMES[g] && Number.isInteger(a) && a >= 0 && a < (g === 'fondo' ? Pistas.n : g === 'pelotas' || g === 'fierros' ? 4 : 3) && [0, 1, 2].includes(r))) return null;
       return { id: m.id | 0, n: clamp(m.n | 0, 0, m.L.length), L: m.L.map(x => x.slice(0, 3)), tot: m.tot.slice(), got: m.got.slice(), pl: m.pl.map(v => v | 0), P: m.P.map(([pid, id, car]) => Object.assign({ k: pid < 0 ? 'cpu' : 'pc', id }, pid < 0 ? {} : { pid: pid | 0 }, Fondo.CARS[car] ? { car } : {})) };
     },
     /* la partida que sigue. who: qué jugador de la party maneja cada lugar (en las carreras van primero las personas) */
     arma() {
       const p = App.party, [g, a, r] = p.L[p.n], n = p.P.length, all = p.P.map((_, i) => i), hum = all.filter(i => human(p.P[i])), who = g === 'fondo' ? hum.concat(all.filter(i => !hum.includes(i))) : all, sd = Math.random() * 1e9 | 0; let op;
       if (g === 'fondo') { const dr = who.map(i => p.P[i].id), cars = who.map(i => carOf(p.P[i])), pool = mix8(ROSTER.map(f => f.id).filter(id => !dr.includes(id))).concat(mix8(ROSTER.map(f => f.id))), cp = mix8([0, 1, 2, 3, 4, 5]).concat(mix8([0, 1, 2, 3, 4, 5])); while (dr.length < 8) { dr.push(pool.shift()); cars.push(cp.shift()); } op = { tk: a, lv: App.lv, it: 1, sd, tr: 0, dr, cars, cpu: dr.map((_, i) => i < hum.length ? 0 : 1) }; }
-      else op = g === 'verso' ? { li: 1, sd, tr: 0, hu: hum.reduce((m, i) => m | 1 << i, 0) } : g === 'pelotas' ? { li: n > 4 ? 5 : 10, cn: a, sd, tr: 0 } : g === 'tiros' ? { nr: n > 2 ? 2 : 3, sd, sq: App.mode === 'local' && hum.length > 1 ? 1 : 0, tr: 0 } : { st: a, ru: ['vidas', 'bajas', 'empanadas'][r], li: 2, it: 1, sd, tr: 0 };
+      else op = g === 'fierros' ? { li: n > 4 ? 1 : 2, cn: a, cars: carros(p.P), sd, tr: 0 } : g === 'verso' ? { li: 1, sd, tr: 0, hu: hum.reduce((m, i) => m | 1 << i, 0) } : g === 'pelotas' ? { li: n > 4 ? 5 : 10, cn: a, sd, tr: 0 } : g === 'tiros' ? { nr: n > 2 ? 2 : 3, sd, sq: App.mode === 'local' && hum.length > 1 ? 1 : 0, tr: 0 } : { st: a, ru: ['vidas', 'bajas', 'empanadas'][r], li: 2, it: 1, sd, tr: 0 };
       return { game: g, op, gm: g !== 'fondo' && n === 2 ? 'duel' : 'ffa', stage: g === 'volar' || g === 'pinas' ? a : App.stage, rot: Math.random() * (g === 'fondo' ? 8 : n) | 0, who, seats: (g === 'fondo' ? hum : all).map(i => p.P[i]) };
     },
     /* arranca la que sigue, sin sala */
@@ -135,6 +136,7 @@ const Party = (() => {
     else if (g === 'fondo') { O(0, 0, 8); c.stroke(); O(0, 0, 2.3); c.fill(); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + .52; L([0, 0], [Math.cos(a) * 7.6, Math.sin(a) * 7.6]); c.stroke(); } }
     else if (g === 'tiros') { O(0, 0, 6); c.stroke(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { L([a * 4, b * 4], [a * 9.4, b * 9.4]); c.stroke(); } }
     else if (g === 'pelotas') { O(0, 0, 8); c.stroke(); c.beginPath(); for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - HALF_PI; c.lineTo(Math.cos(a) * 3.4, Math.sin(a) * 3.4); } c.closePath(); c.fill(); for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - HALF_PI; L([Math.cos(a) * 3.4, Math.sin(a) * 3.4], [Math.cos(a) * 7.6, Math.sin(a) * 7.6]); c.stroke(); } }
+    else if (g === 'fierros') { c.beginPath(); c.roundRect(-9, -1, 18, 7, 2); c.fill(); L([-5, -1], [-3, -6], [4, -6], [6, -1]); c.closePath(); c.fill(); for (const a of [-5, 5]) { O(a, 6.6, 2.7); c.fill(); } c.lineWidth = 1.8; for (const y of [-8.6, -4.6, -.4]) { L([-9.6, y * .7 - 3], [-6.6, y * .4 - 2]); } L([6.4, -4.4], [10, -5.6]); c.stroke(); }
     else if (g === 'party') { L([-8, 8.6], [-3.6, -3], [4, 4.6]); c.closePath(); c.fill(); for (const [a, b] of [[1.6, -7.4], [7.4, -6], [8, .6], [3.4, -2.4]]) { O(a, b, 1.5); c.fill(); } }
     else { c.beginPath(); c.moveTo(0, -8.6); c.bezierCurveTo(2, -4, 8, -2.4, 8, 2.2); c.bezierCurveTo(8, 6, 3, 6.4, 1.2, 3.4); c.lineTo(3, 8.8); c.lineTo(-3, 8.8); c.lineTo(-1.2, 3.4); c.bezierCurveTo(-3, 6.4, -8, 6, -8, 2.2); c.bezierCurveTo(-8, -2.4, -2, -4, 0, -8.6); c.fill(); }
     c.restore();
