@@ -24,6 +24,8 @@ const Snd = {
       case 'quake': T(.5, 90, 28, 1); N(.4, 600, 60, .8); break;
       case 'ko': T(.9, 160, 26, 1); N(.9, 6000, 90, .9); this.cheer(1); break;
       case 'cheer': this.cheer(.7); break;
+      case 'agua': N(.13, 2600, 900, .28 * (pw || 1), 'bandpass'); T(.09, 620, 240, .1 * (pw || 1), 'sine'); break;
+      case 'silbo': { const v = .2 * (pw === undefined ? 1 : pw); T(.16, 1250, 1900, v, 'sine'); this.tone(t + .2, .3, 1900, 1180, v, 'sine'); break; }
       case 'whistle': T(1, 1700, 380, .22, 'sine'); break;
       case 'moon': T(.5, 500, 60, .7, 'triangle'); N(.3, 900, 100, .6); break;
       case 'dj': T(.14, 330, 760, .12, 'triangle'); N(.1, 1500, 3500, .08, 'bandpass'); break;

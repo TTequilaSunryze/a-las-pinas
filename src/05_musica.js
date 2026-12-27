@@ -122,6 +122,9 @@ const Musica = (() => {
     traicion: { bpm: 88, dr: 'noir', bs: ['walk', 'contra'], cp: ['epi', 'rhodes'], pd: 'cuerdas', ar: ['diez', 'campana'], ld: 'silbo', l2: 'bando', oc: 0, fo: 'iAABxaB',
       A: ['Am Dm F E7', 'E4 -2 F2 E2 D2 C4|D4 -2 E2 F4 D4|C2 F2 A4 G2 F2 C4|E4 g#4 b8'],
       B: ['F G Am Am Dm Am E7 E7', 'A4 F2 C2 A8|B4 G2 D2 B8|C\'4 B2 A2 E8|A2 G2 E2 C2 a8|F4 D2 F2 A8|E4 C2 E2 A8|G#4 E4 D4 b4|e8 E8'] },
+    esconder: { bpm: 112, dr: 'noir', bs: ['walk', 'contra'], cp: ['off', 'tubos'], ar: ['diez', 'campana'], ld: 'tubos', l2: 'silbo', oc: 0, fo: 'iAABaBx',
+      A: ['Dm Dm A7 Dm', 'D2 -2 F2 -2 A2 -2 G#2 A2|D2 -2 F2 -2 A4 -4|C#2 -2 E2 -2 G2 -2 F#2 G2|F2 E2 D2 C#2 D4 -4'],
+      B: ['Gm Dm A7 Dm Gm Dm E7 A7', 'B2 A2 G2 A2 B4 -4|A2 G2 F2 G2 A4 -4|G2 F2 E2 F2 G4 E4|F2 -2 A2 -2 D\'4 -4|B4 -2 G2 B2 D\'2 B4|A4 -2 F2 A2 D\'2 A4|G#2 B2 E2 G#2 B4 -4|A2 G2 E2 C#2 a4 -4'] },
     calesita: { bpm: 134, dr: 'polka', bs: ['polka', 'bajo'], cp: ['off', 'tubos'], ar: ['bell', 'campana'], ld: 'tubos', l2: 'tubos', oc: 0, fo: 'iAABaBx',
       A: ['C G7 G7 C', 'G2 E2 C2 E2 G2 C\'2 G4|F2 D2 b2 D2 F2 A2 G4|F2 E2 D2 E2 F2 G2 A2 B2|C\'4 G4 E4 C4'],
       B: ['F C G7 C F C D7 G7', 'A2 C\'2 A2 F2 C4 F4|G2 C\'2 G2 E2 C4 E4|F2 A2 G2 F2 D4 b4|E4 G4 C\'4 -4|A2 C\'2 A2 F2 C4 F4|G2 C\'2 G2 E2 C4 E4|F#2 A2 F#2 D2 A4 F#4|G4 F4 D4 b4'] },
@@ -165,7 +168,7 @@ const Musica = (() => {
   /* ---------- mesa de mezcla ---------- */
   let M = null, rev = null, curva = null;
   /* para que todos los temas suenen igual de fuerte: medido con parlantes chicos */
-  const NIV = { menu: 1.27, party: 1.48, ganaste: .94, canchita: .79, terraza: 1.31, subte: 1.44, volar: 1.22, c_obelisco: 1.24, c_colores: .66, c_cataratas: .64, c_fin: 1.05, c_palermo: 1.07, c_boca: 1.05, c_mardel: 1.05, c_bariloche: 1.45, tiros: .6, verso: 1.29, traicion: 1.2, calesita: .61, fierros: .7, fierros2: .8, voley: 1.18, voleyplaya: 1.02, voleynoche: 1.07, voleyhielo: .95, calle: 1.1, ribera: 1.05, autopista: .72, jaula: 1.05 };
+  const NIV = { menu: 1.27, party: 1.48, ganaste: .94, canchita: .79, terraza: 1.31, subte: 1.44, volar: 1.22, c_obelisco: 1.24, c_colores: .66, c_cataratas: .64, c_fin: 1.05, c_palermo: 1.07, c_boca: 1.05, c_mardel: 1.05, c_bariloche: 1.45, tiros: .6, verso: 1.29, traicion: 1.2, esconder: 1.2, calesita: .61, fierros: .7, fierros2: .8, voley: 1.18, voleyplaya: 1.02, voleynoche: 1.07, voleyhielo: .95, calle: 1.1, ribera: 1.05, autopista: .72, jaula: 1.05 };
   function mesa(n) {
     const S = T[n], x = Snd.ctx, out = x.createGain(); out.gain.value = NIV[n] || 1; out.connect(Snd.mg); if (!rev || rev.context !== x) { const L = Math.floor(x.sampleRate * 1.5), b = x.createBuffer(2, L, x.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3.2); } rev = x.createConvolver(); rev.buffer = b; const g = x.createGain(); g.gain.value = .5; rev.connect(g); g.connect(Snd.mg); }
     if (!curva) { curva = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const v = i / 512 - 1; curva[i] = Math.tanh(v * 5.5); } }
