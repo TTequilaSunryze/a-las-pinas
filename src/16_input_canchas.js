@@ -20,11 +20,11 @@ Dev.voley = function (d, i, s) {
   return r | Math.round((clamp(a[0], -1, 1) + 1) * 7.5) << 8 | 1 + Math.round(clamp(a[1], 0, 1) * 14) << 12;
 };
 
-/* A LOS CAÑOS: pase o quitar, patear o barrer, por arriba, truco, cambiar de jugador y correr */
+/* A LOS CAÑOS: pase o quitar, patear o barrer, truco, poder y cambiar de jugador. Se corre siempre */
 Dev.calle = function (d) {
   const K = Calle, P = Pad.list(); let r = 0, mv = null; for (const k of d ? [d] : this.ids) {
     const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), pad = k[0] === 'g', k0 = k === 'k0', q = pad && P[+k[1]]; if (!v && !q && !k0) continue; const te = (...L) => k0 && L.some(c => this.on.has(c)), on = (p, t, b) => { if (v & (pad ? p : t)) r |= b; };
-    on(B.LK, B.LK, K.PA); on(B.LP, B.HK, K.TI); on(B.HK, k0 ? B.SP : B.TH, K.GL); on(B.SP | B.TH, B.BL, K.TR); on(B.HP, B.TG | (k0 ? 0 : B.LP), K.CA); on(B.SU | B.BL, k0 ? B.SU : B.SP, K.SP); if (te('Space')) r |= K.GL; if (te('KeyE')) r |= K.CA; if (te('ShiftLeft', 'ShiftRight')) r |= K.SP; const m = this.palanca(v, q); if (m) mv = m;
+    on(B.LK, B.LK, K.PA); on(B.LP, B.HK, K.TI); on(B.HK, k0 ? B.SP : B.TH, K.PO); on(B.SP | B.TH, B.BL, K.TR); on(B.HP, B.TG | (k0 ? 0 : B.LP), K.CA); if (te('Space')) r |= K.PO; if (te('KeyE')) r |= K.CA; const m = this.palanca(v, q); if (m) mv = m;
   }
-  return r | rumbo(mv && VCalle.gira(mv[0], mv[1]), 16);
+  return r | K.SP | rumbo(mv && VCalle.gira(mv[0], mv[1]), 16);
 };
