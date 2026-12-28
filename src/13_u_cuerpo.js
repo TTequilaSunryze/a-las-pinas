@@ -21,7 +21,8 @@ const Cuerpo = (() => {
       if (L.top === 'vestido') for (let i = 0; i < 9; i++) { const a = i * 2.4; g.ball(Math.sin(a) * .245, .08 + (i * 5 % 9) * .03, Math.cos(a) * .18, .026, .026, .026, L.topC2, 0, 4, 3); }
       if (L.top === 'delantal') g.box(0, -.16, .165, .3, .44, .03, c);
       if (L.extra === 'cadena' || L.gold || L.extra === 'perlas' || R.bare) for (let i = 0; i < 9; i++) { const a = -1.3 + i * .325; g.ball(Math.sin(a) * .13, .4 - Math.cos(a) * .1, .06 + Math.cos(a) * .13, .021, .021, .021, L.extra === 'perlas' ? '#ffffff' : L.gold || R.bare ? '#ffc93a' : '#d8dde6', 0, 4, 3); }
-      if (L.extra === 'silbato') g.ball(0, .2, .22, .035, .03, .04, '#e5352b', 0, 5, 4); if (L.cord) for (const s of [-1, 1]) g.box(s * .03, -.06, .17, .02, .1, .02, L.cord);
+      if (L.raya) for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * TAU; if (Math.cos(a) > .84) continue; const u = [Math.sin(a) * .222, .05, Math.cos(a) * .19], v = [Math.sin(a) * .282, .36, Math.cos(a) * .225]; g.poly([[u[0] - Math.cos(a) * .006, u[1], u[2] + Math.sin(a) * .006], [u[0] + Math.cos(a) * .006, u[1], u[2] - Math.sin(a) * .006], [v[0] + Math.cos(a) * .006, v[1], v[2] - Math.sin(a) * .006], [v[0] - Math.cos(a) * .006, v[1], v[2] + Math.sin(a) * .006]], L.raya, [Math.sin(a), 0, Math.cos(a)]); }
+      if (L.extra === 'clavel') g.ball(-.13, .27, .2, .045, .045, .03, '#e5352b', 0, 7, 5); if (L.extra === 'silbato') g.ball(0, .2, .22, .035, .03, .04, '#e5352b', 0, 5, 4); if (L.cord) for (const s of [-1, 1]) g.box(s * .03, -.06, .17, .02, .1, .02, L.cord);
       if (L.extra === 'keytar') g.at(0, .2, -.24, 0, .62, q => { q.box(-.1, -.1, 0, .66, .22, .08, '#e5352b'); q.box(-.1, -.14, -.05, .56, .1, .03, '#ffffff'); q.box(.38, -.06, 0, .34, .1, .06, '#2d2c37'); }, 0, .85);
     },
     /* la pechera del equipo: se pinta del color que le toque */

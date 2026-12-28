@@ -122,6 +122,18 @@ Dev.tejo = function (d) {
   const K = Tejo.K; let r = 0; for (const k of d ? [d] : this.ids) { const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), has = m => (v & m) !== 0; if (!v) continue; if (has(B.U)) r |= K.U; if (has(B.D)) r |= K.D; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK | B.LP)) r |= K.OK; if (has(B.BL)) r |= K.IZ; if (has(B.TH)) r |= K.DE; }
   if (!d || d === 'k0') { const te = c => this.on.has(c); if (te('KeyQ')) r |= K.IZ; if (te('KeyE')) r |= K.DE; } return r;
 };
-const taps0 = { q: 0 }; addEventListener('keydown', e => { if (e.code === 'KeyQ' && !e.repeat) taps0.q = 1; });
+const taps0 = { q: 0, t: 0 }; addEventListener('keydown', e => { if (e.code === 'KeyQ' && !e.repeat) taps0.q = 1; if (e.code === 'Tab' && App.scr === 'fight' && App.run && App.run.game === 'truco') { e.preventDefault(); if (!e.repeat) taps0.t = 1; } });
+/* AL TRUCO: cada cosa tiene su tecla, o se elige con ← → y aceptar. Con el mouse se toca directo */
+Dev.truco = function (d, i, s) {
+  const K = Truco, A = K.AC; let r = 0, a = 0; for (const k of d ? [d] : this.ids) {
+    const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), pad = k[0] === 'g', has = m => (v & m) !== 0; if (!v) continue; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK) || !pad && has(B.LP)) r |= K.OK; if (pad ? has(B.BL | B.TH) : has(B.BL)) r |= K.M;
+    if (pad) { if (has(B.HP)) a = A.ENV; else if (has(B.LP)) a = A.TRU; else if (has(B.HK)) a = A.NO; }
+  }
+  if (!d || d === 'k0') {
+    const T = { Digit1: 1, Digit2: 2, Digit3: 3, KeyE: A.ENV, KeyR: A.REAL, KeyF: A.FALTA, KeyT: A.TRU, KeyQ: A.SI, KeyN: A.NO, KeyM: A.MAZO, KeyZ: A.SENA }; for (const c in T) if (this.on.has(c)) { a = T[c]; break; } if (this.on.has('Space')) r |= K.OK; if (taps0.t) { taps0.t = 0; VTruco.guia = !VTruco.guia; }
+    const b = Ptr.tap; Ptr.tap = 0; if (b & 1) a = VTruco.at(Ptr.x, Ptr.y, s, i) || a;
+  }
+  return r | a;
+};
 const rd0 = D => ((D.cur.k0 || 0) & ~(D.mask.k0 || 0)) | ((D.cur.k1 || 0) & ~(D.mask.k1 || 0)); // uno solo: vale cualquier parte del teclado
 Pad.load();

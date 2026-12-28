@@ -2,7 +2,9 @@
    Vóley de 1 contra 1 hasta 4 contra 4: recibir, armar, saltar y rematar, con tres toques por lado.
    Medidas: x a lo ancho, z a lo largo, y para arriba. La red está en z = 0. El equipo 0 juega en z < 0 y el 1 en z > 0.
    Solo usa + - * / y raíz: da lo mismo en todas las PCs.
-   Botones de cada cuadro (16 bits): 4 de dirección (0 quieto, 1 a 8) · golpe · armar · saltar · tirarse o bloquear · 4 de puntería a lo ancho · 4 de puntería a lo largo */
+   Botones de cada cuadro (16 bits): 4 de dirección (0 quieto, 1 a 8) · golpe · armar · saltar · tirarse o bloquear · 4 de puntería a lo ancho · 4 de puntería a lo largo
+   Golpe y armar juntos es "jugala" (sm 1), y armar con tirarse, "jugala suave" (sm 2): el jugador va solo a la pelota y hace lo que toque
+   (recibir, armar, saltar y rematar, o bloquear). Así juegan las personas; la compu usa los botones sueltos. Sin puntería (0) busca el hueco. */
 const Voley = (() => {
   const H = 16, S = 32, J = 64, D = 128, NH = 2.5, R = .3, GB = .0062, GP = .0088, HB = [2.35, 2.1];
   const CN = ['El Club', 'La Playa', 'La Terraza', 'El Glaciar'], LI = [5, 7, 11, 15];
@@ -17,11 +19,11 @@ const Voley = (() => {
   /* op: li a cuántos puntos · cn cancha · sd semilla · tr práctica · dm demo */
   function make(F, te, rot, op) {
     op = op || {}; const n = F.length, m = n >> 1, [W, L] = DIM(m), s = { f: 0, t: 0, ph: 'intro', n, m, W, L, cn: op.cn | 0, to: op.li || 7, tr: op.tr ? 1 : 0, dm: op.dm ? 1 : 0, rg: (op.sd | 0) ^ 0x2f6e2b1, pts: [0, 0], sv: op.tr ? 0 : rot & 1, ro: [0, 0], w: -1, ra: 0, mk: 0, p: [], b: { x: 0, y: 1, z: 0, vx: 0, vy: 0, vz: 0, on: 0, lt: 0, lp: -1, n: 0, hot: 0, o: 0 }, ev: [] };
-    const c = [0, 0]; for (let i = 0; i < n; i++) s.p.push({ i, te: te[i], o: c[te[i]]++, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, d: te[i] ? 4 : 0, ac: 0, at: 0, hi: 0, jh: 0, ch: -1, pi: 0, ax: 0, az: .6, q: 0, pt: 0, rm: 0, bl: 0, ace: 0, rc: 0 });
+    const c = [0, 0]; for (let i = 0; i < n; i++) s.p.push({ i, te: te[i], o: c[te[i]]++, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, d: te[i] ? 4 : 0, ac: 0, at: 0, hi: 0, jh: 0, ch: -1, pi: 0, ax: 0, az: .6, q: 0, pt: 0, rm: 0, bl: 0, ace: 0, rc: 0, sm: 0, sT: 0, pz: 0, au: 0 });
     for (const p of s.p) { const [x, z] = base(s, p); p.x = x; p.z = z; } return s;
   }
   const clone = s => { const c = Object.assign({}, s); c.p = s.p.map(p => Object.assign({}, p)); c.b = Object.assign({}, s.b); c.pts = s.pts.slice(); c.ro = s.ro.slice(); c.ev = []; return c; };
-  const hash = s => { let h = 2166136261; const a = v => { h = Math.imul(h ^ (v | 0), 16777619); }, d = v => a(Math.round(v * 1e4)); a(s.f); a(s.rg); a(s.t); a(s.w); a(s.pts[0]); a(s.pts[1]); a(s.sv); for (const p of s.p) { d(p.x); d(p.y); d(p.z); d(p.vx); d(p.vz); a(p.ac); a(p.at); a(p.pt); } const b = s.b; d(b.x); d(b.y); d(b.z); d(b.vx); d(b.vy); d(b.vz); a(b.n); a(b.lp); a(b.on); return h >>> 0; };
+  const hash = s => { let h = 2166136261; const a = v => { h = Math.imul(h ^ (v | 0), 16777619); }, d = v => a(Math.round(v * 1e4)); a(s.f); a(s.rg); a(s.t); a(s.w); a(s.pts[0]); a(s.pts[1]); a(s.sv); for (const p of s.p) { d(p.x); d(p.y); d(p.z); d(p.vx); d(p.vz); a(p.ac); a(p.at); a(p.pt); a(p.sm); a(p.sT); } const b = s.b; d(b.x); d(b.y); d(b.z); d(b.vx); d(b.vy); d(b.vz); a(b.n); a(b.lp); a(b.on); return h >>> 0; };
   const server = s => s.p.find(p => p.te === s.sv && p.o === s.ro[s.sv] % s.m);
 
   /* ---------- la pelota ---------- */
@@ -34,7 +36,7 @@ const Voley = (() => {
   /* cuándo y dónde baja hasta la altura h */
   function cae(b, h) { const v = b.vy + GB / 2, q = v * v + 2 * GB * (b.y - h); if (q < 0) return null; const t = (v + Math.sqrt(q)) / GB; return t < 0 ? null : [t, b.x + b.vx * t, b.z + b.vz * t]; }
   const puede = (s, p) => { const b = s.b; return b.on && s.ph === 'juego' && b.n < 3 && (s.m === 1 || b.lp !== p.i) && (b.z * sg(p.te) > -.35) && !(p.hi > 0); };
-  function toca(s, p, k, q) { const b = s.b; b.n++; b.lp = p.i; b.lt = p.te; b.hot = 0; b.o = 0; p.hi = 14; p.q = q; s.ra++; emit(s, k, { i: p.i, q: Math.round(q * 100), n: b.n, x: b.x, y: b.y, z: b.z }); }
+  function toca(s, p, k, q) { const b = s.b; p.sm = p.sT = 0; b.n++; b.lp = p.i; b.lt = p.te; b.hot = 0; b.o = 0; p.hi = 14; p.q = q; s.ra++; emit(s, k, { i: p.i, q: Math.round(q * 100), n: b.n, x: b.x, y: b.y, z: b.z }); }
 
   function recibe(s, p, dist, low) {
     const b = s.b, w = sg(p.te), v = Math.sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz), last = b.n >= 2, ax = p.ax, az = p.az; let q = cl(1.05 - dist * .42 - (v > .3 ? (v - .3) * 2.1 : 0) - (low ? .18 : 0), 0, 1); const er = (1 - q) * 2.1; toca(s, p, 'vrecibe', q); if (p.rc !== undefined && v > .3) p.rc++;
@@ -49,6 +51,24 @@ const Voley = (() => {
   function remata(s, p, dist, soft) {
     const b = s.b, w = sg(p.te), q = cl(1.12 - dist * .85, .15, 1); b.z = w * Math.max(.12, b.z * w); if (soft) { toca(s, p, 'vtoque', q); pasa(b, p.ax * s.W * .85, -w * (.16 + p.az * .3) * s.L, .15); return; }
     toca(s, p, 'vremata', q); const V = .37 + .15 * q, k = pasa(b, cl(p.ax * .94 + rf(s) * (1 - q) * .22, -1.15, 1.15) * s.W, -w * cl(.24 + p.az * .7 + rf(s) * (1 - q) * .15, .15, 1.12) * s.L, V, 11); p.rm++; const r = Math.sqrt(b.vx * b.vx + b.vz * b.vz); b.hot = r > .3 ? 2 : 1; if (k > 90) b.hot = 1; s.ev[s.ev.length - 1].v = Math.round(r * 100);
+  }
+  /* el hueco más grande del otro lado: [a lo ancho, a lo largo] */
+  function hueco(s, p) { const w = sg(p.te), E = s.p.filter(q => q.te !== p.te); let m = -1, o = [0, .6]; for (const x of [-.82, 0, .82]) for (const z of [.12, .55, .92]) { let d = 99; for (const q of E) d = Math.min(d, len(q.x - x * s.W, q.z + w * (.24 + z * .7) * s.L)); if (d > m + .01) { m = d; o = [x, z]; } } return o; }
+  /* "jugala": decide qué hacer con la pelota y a dónde ir. Devuelve el punto al que corre, o nada si se mueve con las flechas */
+  function juega(s, p, libre, air, dv) {
+    const b = s.b, w = sg(p.te), F = b.on ? cae(b, 1) : null, dx = b.x - p.x, dz = b.z - p.z, h = len(dx, dz), by = b.y - p.y, va = (k, a) => { if (p.au && a) [p.ax, p.az] = hueco(s, p); else if (!a) p.ax = p.au ? 0 : p.ax * .4; p.ac = k; p.at = 0; };
+    if (F && b.n < 3 && F[2] * w > -.1 && (b.z * w > -.35 || b.vz * w > 0) && (s.m === 1 || b.lp !== p.i)) {
+      const A = air || b.n === 2 ? cae(b, 3.15) : null;
+      if (air) { const q = Math.sqrt(dx * dx + (dz + w * .2) * (dz + w * .2) + (by - 2.05) * (by - 2.05)); if (!p.ac && b.z * w > -.3 && (q < .62 || q < 1.02 && by < 2.1)) va(p.sm === 2 ? 4 : 3, 1); return A ? [A[1], A[2] + w * .32] : null; }
+      if (A && A[0] > 0 && A[2] * w < 3.6) { const x = A[1], z = A[2] + w * .32, ds = len(x - p.x, z - p.z); if (ds < A[0] * .115 + .6) { if (libre && A[0] <= 15 && ds < .9) { p.ac = 0; p.at = 0; p.vy = .122; p.jh = 9; p.y = .001; emit(s, 'vsalta', { i: p.i }); } return [x, z]; } }
+      if (b.n === 1 && !b.hot && b.vy < .3) { const G = cae(b, 2.1); if (G) { if (libre && h < .95 && b.y < 2.7 && b.y > 1.2 && b.vy < 0) { let m = null; for (const q of s.p) if (q.te === p.te && q !== p && (!m || q.z * w < m.z * w)) m = q; va(2, 0); if (m) p.ax = cl(m.x / (s.W * .82) + p.ax * .5, -.9, .9); } return [G[1], G[2] + w * .1]; } }
+      if (libre) { if (h < 1.15 && b.y < 1.9 && (b.vy < 0 || b.y < 1)) va(1, b.n === 2); else { const Q = cae(b, .5), m = Q ? len(Q[1] - p.x, Q[2] - p.z) : 0; if (Q && Q[0] < 15 && m > 1.15 && m < 3.1 && b.y < 2.2) { if (p.au) [p.ax, p.az] = b.n === 2 ? hueco(s, p) : [0, .6]; p.ac = 6; p.at = 0; p.vx = (Q[1] - p.x) / m * .215; p.vz = (Q[2] - p.z) / m * .215; emit(s, 'vtira', { i: p.i }); } } }
+      return [F[1], F[2] + w * .1];
+    }
+    if (!air && b.on && b.z * w < .2 && p.z * w < 2.5 && b.n) { /* cerca de la red y la tienen ellos: bloqueo a tiempo */
+      const A = cae(b, 3.1), at = s.p.find(q => q.te !== p.te && q.y > .2 && q.z * w > -2.8 && len(q.x - b.x, q.z - b.z) < 1.8); if (at && libre && Math.abs(p.x - b.x) < 1.2 && p.z * w < 1.7 && b.y - at.y < 2.9) { p.vy = .122; p.jh = 9; p.ac = 5; p.at = 0; p.y = .001; emit(s, 'vsalta', { i: p.i }); }
+      return dv ? null : [cl(A ? A[1] : b.x, -s.W, s.W), w * .62];
+    } return null;
   }
   /* saque: pw 0 a 1. De .7 a .9 sale fuerte y adentro; si te pasás, se va larga */
   function saca(s, p, pw) {
@@ -74,20 +94,21 @@ const Voley = (() => {
     else if (s.ph === 'end' && s.t === 150) emit(s, 'match', { i: s.w });
     const sv = s.ph === 'saque' ? server(s) : null;
     for (const p of s.p) {
-      const v = I[p.i] | 0, pr = v & ~p.pi, w = sg(p.te), d = v & 15, dv = d >= 1 && d <= 8 ? D8[d - 1] : null; p.pi = v; if (v >> 8) { p.ax = ((v >> 8 & 15) - 7.5) / 7.5; p.az = (v >> 12 & 15) / 15; }
+      let v = I[p.i] | 0; const jz = v & S ? v & H ? 1 : v & D ? 2 : 0 : 0, nz = jz && !p.pz, bh = jz || v & H; p.pz = jz; if (jz) v &= ~(H | S | D); const pr = v & ~p.pi, w = sg(p.te), d = v & 15; let dv = d >= 1 && d <= 8 ? D8[d - 1] : null, sg0 = null; p.pi = v; if (v >> 8) { p.ax = ((v >> 8 & 15) - 7.5) / 7.5; p.az = (v >> 12 & 15) / 15; p.au = 0; } else p.au = 1;
+      if (nz) { p.sm = jz; p.sT = 130; } else if (p.sT > 0 && !(jz && p.sT < 8) && !--p.sT) p.sm = 0; if (s.ph === 'punto' || s.ph === 'end' || sv === p) p.sm = p.sT = 0;
       if (p.hi > 0) p.hi--; if (p.ac) p.at++; const air = p.y > 0 || p.vy > 0, can = s.ph === 'juego' || s.ph === 'saque' || s.ph === 'intro';
       /* saque */
       if (sv === p) {
         const zz = w * (s.L + .75); p.z += cl(zz - p.z, -.16, .16); p.d = p.te ? 4 : 0; const sx = dv ? dv[0] * .07 : 0; p.vx = sx; p.vz = 0; if (p.ch < 0) p.x = cl(p.x + sx, -s.W * .85, s.W * .85); if (s.t < 24 || Math.abs(zz - p.z) > .3) { p.ch = -1; continue; }
-        if (p.ch < 0) { if (pr & H || s.t > 480) { p.ch = 0; } } else { p.ch++; const u = p.ch % 110, pw = u < 55 ? u / 55 : (110 - u) / 55; if (!(v & H) && s.t <= 480 || p.ch > 220 || (s.t > 480 && p.ch > 40)) saca(s, p, pw); } continue;
+        if (p.ch < 0) { if (pr & H || nz || s.t > 480) { p.ch = 0; } } else { p.ch++; const u = p.ch % 110, pw = u < 55 ? u / 55 : (110 - u) / 55; if (p.au) [p.ax, p.az] = hueco(s, p); if (!bh && s.t <= 480 || p.ch > 220 || (s.t > 480 && p.ch > 40)) saca(s, p, pw); } continue;
       }
       /* moverse */
-      let sp = s.m === 1 ? .118 : .108; if (p.ac === 1 || p.ac === 2) sp *= .5; if (p.ac === 7) sp = 0; if (s.ph === 'punto' || s.ph === 'end') sp *= .6;
+      let sp = s.m === 1 ? .118 : .108; if (p.sm && s.ph === 'juego') { sg0 = juega(s, p, p.ac === 0 || (p.ac === 1 || p.ac === 2) && p.at > 15, air, dv); if (sg0) { const x = sg0[0] - p.x, z = sg0[1] - p.z, q = len(x, z); dv = q > .1 ? [x / q, z / q] : null; sp *= q < .35 ? .6 : 1.08; } } if (p.ac === 1 || p.ac === 2) sp *= .5; if (p.ac === 7) sp = 0; if (s.ph === 'punto' || s.ph === 'end') sp *= .6;
       if (air) { if (dv) { p.vx = cl(p.vx + dv[0] * .004, -.09, .09); p.vz = cl(p.vz + dv[1] * .004, -.09, .09); } }
-      else if (p.ac === 6) { p.vx *= .95; p.vz *= .95; } else { const tx = dv ? dv[0] * sp : 0, tz = dv ? dv[1] * sp : 0, k = .2; p.vx += (tx - p.vx) * k; p.vz += (tz - p.vz) * k; if (dv && !p.ac) p.d = d - 1; }
+      else if (p.ac === 6) { p.vx *= .95; p.vz *= .95; } else { const tx = dv ? dv[0] * sp : 0, tz = dv ? dv[1] * sp : 0, k = .2; p.vx += (tx - p.vx) * k; p.vz += (tz - p.vz) * k; if (dv && d && !p.ac) p.d = d - 1; }
       if (sv && dv === null && s.t < 100 && !air) { const [x, z] = base(s, p), dx = x - p.x, dz = z - p.z, q = len(dx, dz); if (q > .15) { p.vx = dx / q * .09; p.vz = dz / q * .09; } }
       p.x = cl(p.x + p.vx, -s.W - 3, s.W + 3); p.z += p.vz; { const a = p.z * w, lo = p.ac === 5 ? .32 : .42, hi = s.L + 3.6; if (a < lo) { p.z = w * lo; p.vz = 0; } else if (a > hi) p.z = w * hi; }
-      if (air) { if (v & J && p.jh > 0) { p.vy += .0036; p.jh--; } else p.jh = 0; p.y += p.vy; p.vy -= GP; if (p.y <= 0) { p.y = 0; p.vy = 0; if (p.ac && p.ac < 6) { p.ac = 0; p.at = 0; } emit(s, 'vpiso', { i: p.i }); } }
+      if (air) { if ((v & J || p.sm) && p.jh > 0) { p.vy += .0036; p.jh--; } else p.jh = 0; p.y += p.vy; p.vy -= GP; if (p.y <= 0) { p.y = 0; p.vy = 0; if (p.ac && p.ac < 6) { p.ac = 0; p.at = 0; } emit(s, 'vpiso', { i: p.i }); } }
       for (const q of s.p) if (q.i > p.i && q.te === p.te) { const dx = q.x - p.x, dz = q.z - p.z, m = len(dx, dz); if (m < .75 && m > 1e-6) { const k = (.75 - m) * .25; p.x -= dx / m * k; p.z -= dz / m * k; q.x += dx / m * k; q.z += dz / m * k; } }
       /* acciones */
       if (p.ac === 1 && p.at > 24 || p.ac === 2 && p.at > 24 || (p.ac === 3 || p.ac === 4) && p.at > 26 || p.ac === 8 && p.at > 34 || p.ac === 7 && p.at > 26) { p.ac = 0; p.at = 0; } if (p.ac === 6 && p.at > 20) { p.ac = 7; p.at = 0; p.vx *= .3; p.vz *= .3; }
@@ -96,7 +117,7 @@ const Voley = (() => {
           const red = p.z * w < 1.7 && b.on && b.z * w < .2 && s.ph === 'juego';
           if (pr & J || (pr & D && red)) { p.vy = .122; p.jh = 9; p.ac = pr & D ? 5 : 0; p.at = 0; p.y = .001; emit(s, 'vsalta', { i: p.i }); }
           else if (pr & H) { p.ac = 1; p.at = 0; } else if (pr & S) { p.ac = 2; p.at = 0; }
-          else if (pr & D && s.ph === 'juego') { let dx = dv ? dv[0] : 0, dz = dv ? dv[1] : 0; if (!dv) { const c = cae(b, .5) || [0, b.x, b.z]; dx = c[1] - p.x; dz = c[2] - p.z; const m = len(dx, dz) || 1; dx /= m; dz /= m; } p.ac = 6; p.at = 0; p.vx = dx * .215; p.vz = dz * .215; if (dv) p.d = d - 1; emit(s, 'vtira', { i: p.i }); }
+          else if (pr & D && s.ph === 'juego') { let dx = dv ? dv[0] : 0, dz = dv ? dv[1] : 0; if (!dv) { const c = cae(b, .5) || [0, b.x, b.z]; dx = c[1] - p.x; dz = c[2] - p.z; const m = len(dx, dz) || 1; dx /= m; dz /= m; } p.ac = 6; p.at = 0; p.vx = dx * .215; p.vz = dz * .215; if (d) p.d = d - 1; emit(s, 'vtira', { i: p.i }); }
         } else if (pr & H) { p.ac = 3; p.at = 0; } else if (pr & S) { p.ac = 4; p.at = 0; } else if (pr & D) { p.ac = 5; p.at = 0; }
       }
       /* contacto */
@@ -142,7 +163,7 @@ const Voley = (() => {
     else {
       const T = s.p.filter(q => q.te === p.te), F0 = cae(b, 1.1), mia = F0 && F0[2] * w > -.1, out = F0 && (Math.abs(F0[1]) > s.W + .5 || Math.abs(F0[2]) > s.L + .5) && b.lt !== p.te && b.n === 0;
       if (mia && F0 && b.n < 3) {
-        const L = T.filter(q => (s.m === 1 || q.i !== b.lp) && q.ac !== 7), me = L.length && L.reduce((a, q) => len(q.x - F0[1], q.z - F0[2]) < len(a.x - F0[1], a.z - F0[2]) - .01 ? q : a, L[0]) === p, fr = T.filter(q => q !== p).sort((a, q) => Math.abs(a.z) - Math.abs(q.z))[0];
+        const L = T.filter(q => (s.m === 1 || q.i !== b.lp) && q.ac !== 7), me = !L.some(q => q !== p && q.sm && len(q.x - F0[1], q.z - F0[2]) < F0[0] * .11 + 1.5) && L.length && L.reduce((a, q) => len(q.x - F0[1], q.z - F0[2]) < len(a.x - F0[1], a.z - F0[2]) - .01 ? q : a, L[0]) === p, fr = T.filter(q => q !== p).sort((a, q) => Math.abs(a.z) - Math.abs(q.z))[0];
         if (me && !(out && M.go < C.ap)) {
           const ex = M.ex, ez = M.ez, A = b.n >= 1 && M.rm ? cae(b, 3.15) : null; let done = false;
           if (A && A[0] > 0 && Math.abs(A[2]) < 3.6 && (b.n === 2 || b.hot === 0 && b.n === 1 && s.m === 1 && Math.abs(A[2]) < 2 && M.go < .5 || b.n === 1 && Math.abs(A[2]) < 1.5 && M.go < .22)) { /* remate */

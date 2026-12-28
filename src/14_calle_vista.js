@@ -61,7 +61,7 @@ const VCalle = (() => {
     TX, PC, icono, ex: null, song: c => ['calle', 'ribera', 'autopista', 'jaula'][c],
     reset(F) { this.base(F); this.pk = null; this.orb = false; this.pop = [0, 0]; this.FA = null; this.rep = null; this.on = []; this.pl = []; this.no = 0; },
     /* todos los de la cancha: los que se eligieron, los que completan y los arqueros */
-    fs(s) { if (this.FA && this.FA.length === s.p.length) return this.FA; const L = this.F.slice(), used = new Set(L.map(f => f.id)), R = FAMOSOS.filter(f => !used.has(f.id)); let k = 0; for (let i = s.n; i < s.p.length; i++) { const g = s.p[i].gk, id = !g && this.ex && this.ex[i - s.n]; L.push(id && byId(id) || (g && !used.has(ARQUEROS[s.p[i].te].id) ? ARQUEROS[s.p[i].te] : R[k++ % R.length])); } this.pt = L.map(f => View.port(f)); return this.FA = L; },
+    fs(s) { if (this.FA && this.FA.length === s.p.length) return this.FA; const L = this.F.slice(), used = new Set(L.map(f => f.id)), R = FAMOSOS.filter(f => !used.has(f.id)); let k = 0; for (let i = s.n; i < s.p.length; i++) { const g = s.p[i].gk; L.push(g && !used.has(ARQUEROS[s.p[i].te].id) ? ARQUEROS[s.p[i].te] : R[k++ % R.length]); } this.pt = L.map(f => View.port(f)); return this.FA = L; },
     tc(s, te) { const p = s.p.find(q => q.te === te); return p && this.cols[p.i] || ['#ff8a2a', '#3aa0e8'][te]; },
     /* quién maneja a ese jugador */
     quien(s, i) { return s.c.indexOf(i); },
@@ -165,7 +165,7 @@ const VCalle = (() => {
       if (!ini) return ''; if (s.ow < 0) return s.b.y > 1 ? `Pelota en el aire: ${T[1]} para la volea` : 'Andá a buscar la pelota'; return s.p[s.ow].te === p.te ? '' : `Ponete adelante y apretá ${T[0]} dos veces para sacársela · ${T[1]} barrida · ${T[4]} cambia`;
     },
     pick(c, cn, dark) {
-      if (!G.init()) return false; if (!this.pk || this.pk.cn !== cn) { const F = [ROSTER[cn], FAMOSOS[cn], ROSTER[(cn + 3) % ROSTER.length], FAMOSOS[cn + 4]]; this.reset(F); this.ex = null; this.cols = ['#ff8a2a', '#ff8a2a', '#3aa0e8', '#3aa0e8']; this.me = -1; this.tags = []; this.pk = { cn, s: K.make(F, [0, 0, 1, 1], 0, { li: 99, cn, sd: Math.random() * 1e9 | 0, dm: 1, lv: 2 }) }; }
+      if (!G.init()) return false; if (!this.pk || this.pk.cn !== cn) { const F = [ROSTER[cn], FAMOSOS[cn], ROSTER[(cn + 3) % ROSTER.length], FAMOSOS[cn + 4]]; this.reset(F); this.cols = ['#ff8a2a', '#ff8a2a', '#3aa0e8', '#3aa0e8']; this.me = -1; this.tags = []; this.pk = { cn, s: K.make(F, [0, 0, 1, 1], 0, { li: 99, cn, sd: Math.random() * 1e9 | 0, dm: 1, lv: 2 }) }; }
       const { s } = this.pk; K.step(s, [0, 1, 2, 3].map(i => K.ai(s, i, 2))); this.orb = true; for (const e of s.ev) this.event(e, s, true); this.tick(s); this.world(c, s); c.fillStyle = `rgba(8,12,26,${dark})`; c.fillRect(0, 0, VW, VH); return true;
     }
   });

@@ -1,5 +1,5 @@
 /* ===== A LOS CAÑOS: MOTOR DE FÚTBOL CALLEJERO (determinista) =====
-   Fútbol en una canchita con paredes: la pelota nunca se va. De 3 a 4 jugadores por lado más el arquero.
+   Fútbol en una canchita con paredes: la pelota nunca se va. Los que eligieron, de 1 a 4 por lado, más el arquero: si son dos contra dos, son dos contra dos.
    x es el largo (el equipo 0 patea hacia +x), z el ancho, y para arriba.
    Para sacar la pelota hacen falta dos toques (o una barrida), y el que la acaba de recibir está protegido un ratito. El arquero ataja según de qué tan lejos le patean.
    Cada personaje tiene un poder: la barra se llena sola, y más rápido con pases, caños y quites.
@@ -11,16 +11,16 @@ const Calle = (() => {
   const D16 = [[0, 1], [.382683, .92388], [.707107, .707107], [.92388, .382683], [1, 0], [.92388, -.382683], [.707107, -.707107], [.382683, -.92388], [0, -1], [-.382683, -.92388], [-.707107, -.707107], [-.92388, -.382683], [-1, 0], [-.92388, .382683], [-.707107, .707107], [-.382683, .92388]];
   /* poderes: fuego, turbo, imán, terremoto, muralla, gigante y esfumarse */
   const PWN = ['Tiro de fuego', 'Turbo', 'Imán', 'Terremoto', 'Muralla', 'Gigante', 'Esfumarse'], PWX = ['Un tiro que voltea a todos y casi no se ataja.', 'Corrés como loco y no te la pueden sacar.', 'La pelota viene a tus pies.', 'Los rivales que tenés cerca se caen.', 'Un muro de hielo tapa tu arco.', 'Crecés y te los llevás puestos.', 'Desaparecés y aparecés más adelante.'];
-  const PWP = { gasti: 4, gus: 6, lucho: 2, mauro: 3, rodri: 0, axel: 1, facundo: 5, lio: 6, diego: 0, susana: 3, mirtha: 4, guille: 1, ricardo: 5, manu: 2, charly: 3, marcelo: 1, gaby: 5 }, poderDe = f => { const k = f && PWP[f.id]; return k === undefined ? 0 : k; }, MX = 1.9, MZ = 2.6;
+  const PWP = { gasti: 4, gus: 6, lucho: 2, mauro: 3, rodri: 0, axel: 1, facundo: 5, lio: 6, diego: 0, susana: 3, mirtha: 4, guille: 1, ricardo: 5, manu: 2, charly: 3, marcelo: 1, gaby: 5, chiqui: 4 }, poderDe = f => { const k = f && PWP[f.id]; return k === undefined ? 0 : k; }, MX = 1.9, MZ = 2.6;
   const cl = (v, a, b) => v < a ? a : v > b ? b : v, len = (x, z) => Math.sqrt(x * x + z * z), dr = te => te ? -1 : 1, emit = (s, k, o) => s.ev.push(Object.assign({ k }, o));
   const rnd = (s, n) => { s.rg = (Math.imul(s.rg, 1664525) + 1013904223) | 0; return (s.rg >>> 9) % n; }, rf = s => rnd(s, 2001) / 1000 - 1, hz = (a, b) => ((Math.imul(Math.imul(a | 0, 73856093) ^ Math.imul((b | 0) + 7, 19349663), 1103515245) >>> 14) % 1000) / 1000;
-  const DIM = m => m < 4 ? [15, 8.4] : [17, 9.4];
+  const DIM = m => [[], [10.6, 6.2], [13, 7.4], [15, 8.4], [17, 9.4]][m];
   /* dónde se para cada uno al sacar: fracción del largo y del ancho de su mitad */
-  const FORM = { 3: [[-.2, 0], [-.5, .5], [-.5, -.5]], 4: [[-.2, .15], [-.45, -.55], [-.45, .6], [-.72, 0]] };
+  const FORM = { 1: [[-.3, 0]], 2: [[-.2, 0], [-.55, .4]], 3: [[-.2, 0], [-.5, .5], [-.5, -.5]], 4: [[-.2, .15], [-.45, -.55], [-.45, .6], [-.72, 0]] };
 
   /* op: li goles · cn cancha · sd semilla · lv nivel de los que mueve el motor · tr práctica · dm demo */
   function make(F, te, rot, op) {
-    op = op || {}; const n = F.length, c = [te.filter(t => !t).length, te.filter(t => t).length], m = Math.max(3, c[0], c[1]), [A, B] = DIM(m), s = { f: 0, t: 0, ph: 'intro', n, m, A, B, cn: op.cn | 0, to: op.li || 3, lv: op.lv === undefined ? 1 : op.lv, tr: op.tr ? 1 : 0, dm: op.dm ? 1 : 0, rg: (op.sd | 0) ^ 0x51ab3c7, pts: [0, 0], pw: F.map(() => 30), kp: F.map(poderDe), el: F.map(() => 0), mu: [0, 0], kt: rot & 1, ck: 0, gg: 0, w: -1, ow: -1, sh: 0, gi: -1, p: [], c: [], ls: -1, b: { x: 0, y: R, z: 0, vx: 0, vy: 0, vz: 0, lt: -1, lp: -1, hot: 0, to: -1, sf: 0, ti: 0, d0: 0, im: -1, gi: 0, vo: 0 }, ev: [] };
+    op = op || {}; const n = F.length, c = [te.filter(t => !t).length, te.filter(t => t).length], m = Math.max(1, c[0], c[1]), [A, B] = DIM(m), s = { f: 0, t: 0, ph: 'intro', n, m, A, B, cn: op.cn | 0, to: op.li || 3, lv: op.lv === undefined ? 1 : op.lv, tr: op.tr ? 1 : 0, dm: op.dm ? 1 : 0, rg: (op.sd | 0) ^ 0x51ab3c7, pts: [0, 0], pw: F.map(() => 30), kp: F.map(poderDe), el: F.map(() => 0), mu: [0, 0], kt: rot & 1, ck: 0, gg: 0, w: -1, ow: -1, sh: 0, gi: -1, p: [], c: [], ls: -1, b: { x: 0, y: R, z: 0, vx: 0, vy: 0, vz: 0, lt: -1, lp: -1, hot: 0, to: -1, sf: 0, ti: 0, d0: 0, im: -1, gi: 0, vo: 0 }, ev: [] };
     const add = (t, ex, gk, o) => { s.p.push({ i: s.p.length, te: t, o, ex, gk, x: 0, y: 0, z: 0, vx: 0, vz: 0, vy: 0, fx: dr(t), fz: 0, ac: 0, at: 0, st: 0, nc: 0, tc: 0, ev: 0, tt: 0, ch: 0, tb: 0, qc: 0, pi: 0, gh: 0, sv: 0, dz: 0, go: 0, ol: 0, ro: 0, aj: 0, pz: 0, pt: 0, inm: 0, ag: 0, agt: 0, pc: 0, pd: 0 }); };
     const k = [0, 0]; for (let i = 0; i < n; i++) { add(te[i], 0, 0, k[te[i]]++); s.c.push(i); } for (const t of [0, 1]) while (k[t] < m) add(t, 1, 0, k[t]++); for (const t of [0, 1]) add(t, 1, 1, m); coloca(s); return s;
   }
@@ -53,7 +53,7 @@ const Calle = (() => {
   /* ---------- pases y tiros ---------- */
   function companero(s, p, dx, dz) { let b = null, m = -1e9; for (const q of s.p) if (q.te === p.te && q.i !== p.i && !q.gk) { const x = q.x + q.vx * 14 - p.x, z = q.z + q.vz * 14 - p.z, l = len(x, z) || 1, c = (x * dx + z * dz) / l, k = c * 9 - Math.abs(l - 7) * .25; if (c > .15 && k > m) { m = k; b = q; } } return b; }
   function pase(s, p, dx, dz, alto) {
-    const b = s.b, q = companero(s, p, dx, dz); suelta(s, p, 16); p.ac = 5; p.at = 0; s.ls = seat(s, p.i); b.x = p.x + dx * .6; b.z = p.z + dz * .6; b.y = R; if (!q) { const v = alto ? .24 : .36; b.vx = dx * v; b.vz = dz * v; b.vy = alto ? .2 : 0; emit(s, 'cpasa', { i: p.i, a: alto ? 1 : 0, j: -1 }); return; }
+    const b = s.b, q = companero(s, p, dx, dz); suelta(s, p, 16); p.ac = 5; p.at = 0; s.ls = seat(s, p.i); b.x = p.x + dx * .6; b.z = p.z + dz * .6; b.y = R; if (!q) { const v = alto ? .2 : s.m < 2 ? .27 : .36; b.vx = dx * v; b.vz = dz * v; b.vy = alto ? .2 : 0; emit(s, 'cpasa', { i: p.i, a: alto ? 1 : 0, j: -1 }); return; }
     const D = len(q.x - b.x, q.z - b.z), T = alto ? 34 + D * 1.9 : D / (.27 + D * .008), tx = cl(q.x + q.vx * T * .8, -s.A + 1, s.A - 1), tz = cl(q.z + q.vz * T * .8, -s.B + .8, s.B - .8); if (alto) { b.vx = (tx - b.x) / T; b.vz = (tz - b.z) / T; b.vy = (1.1 - b.y) / T + GR * (T - 1) / 2; } else { const x = tx - b.x, z = tz - b.z, l = len(x, z) || 1, v = cl(.25 + l * .0145, .27, .5); b.vx = x / l * v; b.vz = z / l * v; b.vy = 0; } b.to = q.i; b.ti = 0; emit(s, 'cpasa', { i: p.i, a: alto ? 1 : 0, j: q.i });
   }
   /* k: fuerza 0 a 1 · ty: 0 tiro, 1 volea, 2 cabezazo, 3 chilena */

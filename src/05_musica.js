@@ -119,6 +119,15 @@ const Musica = (() => {
     tejo: { bpm: 122, dr: 'samba', bs: ['cumbia', 'contra'], cp: ['off', 'organo'], ar: ['diez', 'campana'], ld: 'marimba', l2: 'metales', oc: 0, fo: 'iAABaBx',
       A: ['C F G C', 'E2 G2 C\'4 G4 E4|F2 A2 C\'4 A4 F4|D2 G2 B4 G2 B2 D\'4|C\'4 G4 E4 -4'],
       B: ['F G Em Am Dm G C G', 'A4 C\'2 A2 F4 A4|B4 G2 B2 D\'4 B4|G4 E2 G2 B4 G4|A4 C\'2 A2 E4 C4|F2 A2 D\'4 A4 F4|G2 B2 D\'2 B2 G4 F4|E2 G2 C\'2 G2 E4 C4|D4 F4 G4 -4'] },
+    aro: { bpm: 98, dr: 'boom', bs: ['boom', 'slap'], cp: ['funk', 'rhodes'], pd: 'cuerdas', ar: ['oct', 'campana'], ld: 'keytar', l2: 'metales', oc: 0, fo: 'iAABaBx',
+      A: ['Em7 Em7 Am7 B7', 'E2 G2 -2 A2 Bb2 A2 G2 E2|-4 E2 G2 A4 G2 E2|A2 C\'2 -2 D\'2 C\'2 A2 G2 A2|B4 -2 A2 F#4 D#4'],
+      B: ['C D Em Em C D B7 B7', 'G4 E2 G2 C\'4 B4|A4 F#2 A2 D\'4 A4|B2 A2 G2 E2 G4 A4|B8 -4 E4|C\'4 B2 A2 G4 E4|D\'4 A2 F#2 A4 D\'4|B2 A2 F#2 D#2 F#4 A4|B8 -8'] },
+    petardos: { bpm: 144, dr: 'techno', bs: ['synth', 'bajosyn'], cp: ['off', 'golpe'], ar: ['diez', 'marimba'], ld: 'steel', l2: 'keytar', oc: 0, fo: 'iAABaBx',
+      A: ['Am F G E7', 'A2 C\'2 E\'2 C\'2 A2 E2 A4|F2 A2 C\'2 A2 F2 C2 F4|G2 B2 D\'2 B2 G2 D2 G4|E2 G#2 B2 G#2 E4 -4'],
+      B: ['Dm Am E7 Am Dm Am B7 E7', 'D\'4 A2 F2 A4 D\'4|C\'4 A2 E2 A4 C\'4|B4 G#2 E2 G#4 B4|A2 B2 C\'2 B2 A8|F2 A2 D\'4 A2 F2 D4|E2 A2 C\'4 A2 E2 C4|D#4 F#4 A4 B4|G#2 B2 E\'4 B2 G#2 E4'] },
+    truco: { bpm: 112, dr: 'etango', bs: ['polka', 'contra'], cp: ['tres', 'organo'], pd: 'cuerdas', ar: ['ola', 'pua'], ld: 'bando', l2: 'quena', oc: 0, fo: 'iAABaBx',
+      A: ['Dm Gm A7 Dm', 'A4 F2 D2 F4 A4|Bb4 G2 D2 G4 Bb4|A2 G2 E2 C#2 E4 G4|F4 E4 D4 -4'],
+      B: ['Bb F A7 Dm Gm Dm A7 Dm', 'D\'4 Bb2 F2 Bb4 D\'4|C\'4 A2 F2 A4 C\'4|C#\'4 A2 E2 A4 G4|F2 A2 D\'4 A8|Bb4 G2 Bb2 D\'4 Bb4|A4 F2 A2 D\'4 A4|G4 E2 C#2 E4 G4|D8 -8'] },
     timba: { bpm: 126, sw: .16, dr: 'swing', bs: ['walk', 'contra'], cp: ['off', 'rhodes'], ar: ['diez', 'campana'], ld: 'marimba', l2: 'bando', oc: 0, fo: 'iAABaBx',
       A: ['Cm Ab G7 Cm', 'C4 Eb2 G2 C\'4 G4|Ab4 C\'2 Ab2 Eb4 C4|D2 F2 G2 B2 D\'4 B4|C\'4 G4 Eb4 -4'],
       B: ['Fm Bb7 Eb Ab Fm G7 Cm G7', 'F2 Ab2 C\'4 Ab4 F4|D2 F2 Ab4 F4 D4|G2 Bb2 Eb\'4 Bb4 G4|C\'4 Ab4 Eb4 Ab4|F4 Ab4 C\'4 Ab4|G2 B2 D\'2 B2 G4 F4|Eb2 G2 C\'2 G2 Eb4 C4|D4 F4 G4 -4'] },
@@ -180,7 +189,7 @@ const Musica = (() => {
   /* ---------- mesa de mezcla ---------- */
   let M = null, rev = null, curva = null;
   /* para que todos los temas suenen igual de fuerte: medido con parlantes chicos */
-  const NIV = { menu: 1.27, party: 1.48, ganaste: .94, canchita: .79, terraza: 1.31, subte: 1.44, volar: 1.22, c_obelisco: 1.24, c_colores: .66, c_cataratas: .64, c_fin: 1.05, c_palermo: 1.07, c_boca: 1.05, c_mardel: 1.05, c_bariloche: 1.45, tiros: .6, tejo: 1.2, timba: 1.3, verso: 1.29, traicion: 1.2, esconder: 1.2, calesita: .61, fierros: .7, fierros2: .8, voley: 1.18, voleyplaya: 1.02, voleynoche: 1.07, voleyhielo: .95, calle: 1.1, tutti: 1.9, tenis: 1.9, ribera: 1.05, autopista: .72, jaula: 1.05 };
+  const NIV = { menu: 1.27, party: 1.48, ganaste: .94, canchita: .79, terraza: 1.31, subte: 1.44, volar: 1.22, c_obelisco: 1.24, c_colores: .66, c_cataratas: .64, c_fin: 1.05, c_palermo: 1.07, c_boca: 1.05, c_mardel: 1.05, c_bariloche: 1.45, tiros: .6, aro: 1.2, petardos: 1, truco: 1.2, tejo: 1.2, timba: 1.3, verso: 1.29, traicion: 1.2, esconder: 1.2, calesita: .61, fierros: .7, fierros2: .8, voley: 1.18, voleyplaya: 1.02, voleynoche: 1.07, voleyhielo: .95, calle: 1.1, tutti: 1.9, tenis: 1.9, ribera: 1.05, autopista: .72, jaula: 1.05 };
   function mesa(n) {
     const S = T[n], x = Snd.ctx, out = x.createGain(); out.gain.value = NIV[n] || 1; out.connect(Snd.mg); if (!rev || rev.context !== x) { const L = Math.floor(x.sampleRate * 1.5), b = x.createBuffer(2, L, x.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3.2); } rev = x.createConvolver(); rev.buffer = b; const g = x.createGain(); g.gain.value = .5; rev.connect(g); g.connect(Snd.mg); }
     if (!curva) { curva = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const v = i / 512 - 1; curva[i] = Math.tanh(v * 5.5); } }

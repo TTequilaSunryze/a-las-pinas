@@ -52,7 +52,7 @@ const ROSTER = [
 ];
 /* ===== FAMOSOS =====
    Personajes inspirados en figuras argentinas, en caricatura. Los usa la compu en los lugares libres, y también los puede elegir cualquiera.
-   look.num: número en la camiseta · fem: pestañas y labios · tie: corbata */
+   look.num: número en la camiseta · fem: pestañas y labios · tie: corbata · raya: traje a rayas finitas */
 const FAMOSOS = [
   {
     id: 'lio', car: 0, name: 'LIO', job: 'El mejor del mundo', kit: 2, fin: 1, color: '#6cb8ea', phrase: '¿Qué mirás, bobo?', item: 'pelota', heavy: '@copa',
@@ -103,6 +103,11 @@ const FAMOSOS = [
     id: 'gaby', car: 0, name: 'GABY', job: 'Tenista', kit: 2, fin: 1, color: '#8fd06a', phrase: '¡Punto para mí!', item: 'tenis', heavy: '@tenis',
     moves: { sN: 'Saque', sF: 'Subida a la red', sD: 'Globo', sB: 'Revés', su: '¡GAME, SET Y MATCH!' }, fatal: 'Partido liquidado',
     look: { skin: '#d9a077', hair: 'colita', hairC: '#17110f', hat: 'vincha', hatC: '#ffffff', body: 'atleta', height: 'alto', top: 'musculosa', topC: '#ffffff', topC2: '#6cb8ea', bottom: 'pollera', bottomC: '#ffffff', shoesC: '#ffffff', fem: 1 }
+  },
+  {
+    id: 'chiqui', car: 5, name: 'CHIQUI', job: 'El capo de la AFA', kit: 1, fin: 1, color: '#7b8bb8', phrase: 'Acá el fixture lo armo yo.', item: 'tarjeta', heavy: '@copa',
+    moves: { sN: 'Roja directa', sF: 'Charla en el despacho', sD: 'Ascenso directo', sB: 'Se reprograma', su: '¡TORNEO DE CIEN EQUIPOS!' }, fatal: 'Quedaste libre en la fecha',
+    look: { skin: '#e9b48b', face: 'redonda', hair: 'corto', hairC: '#1c1512', brow: 'gruesas', beard: 'sombra', glasses: 'sol', hat: 'funyi', hatC: '#2a2e40', body: 'grandote', height: 'bajo', top: 'campera', topC: '#2a2e40', topC2: '#ffffff', raya: '#6f7898', tie: '#6cb8ea', bottom: 'pantalon', bottomC: '#2a2e40', shoesC: '#14121c', extra: 'clavel' }
   }
 ];
 /* los que atajan en A LOS CAÑOS */
