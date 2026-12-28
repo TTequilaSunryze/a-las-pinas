@@ -112,6 +112,11 @@ Dev.verso = function (d, i, s) {
   const K = Verso; let r = 0; for (const k of d ? [d] : this.ids) { const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), has = m => (v & m) !== 0; if (!v) continue; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK | B.LP)) r |= K.OK; if (has(B.BL)) r |= K.M; if (has(B.HK)) r |= K.TRA; if (has(B.HP)) r |= K.FIN; if (has(B.SP)) r |= K.DEN; const g = has(B.U) ? 1 : has(B.D) ? 2 : has(B.TA | B.TH) ? 3 : 0; if (g) r = r & ~(3 << K.CARA) | g << K.CARA; }
   if (!d || d === 'k0') { const te = c => this.on.has(c); if (te('KeyE')) r |= K.TRA; if (te('KeyR')) r |= K.FIN; if (te('KeyF')) r |= K.DEN; const b = Ptr.tap; Ptr.tap = 0; if (b & 1) r |= VVerso.at(Ptr.x, Ptr.y, s, i); if (!d && taps0.q) { taps0.q = 0; VVerso.guia = !VVerso.guia; } } return r;
 };
+/* A LA TIMBA: caminar, aceptar, volver, ficha de oro y chancleta */
+Dev.timba = function (d) {
+  const K = Timba.K; let r = 0; for (const k of d ? [d] : this.ids) { const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), has = m => (v & m) !== 0; if (!v) continue; if (has(B.U)) r |= K.U; if (has(B.D)) r |= K.D; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK | B.LP)) r |= K.OK; if (has(B.HK)) r |= K.VO; if (has(B.HP)) r |= K.FI; if (has(B.SP)) r |= K.CH; }
+  if (!d || d === 'k0') { const te = c => this.on.has(c); if (te('KeyE')) r |= K.OK; if (te('KeyQ')) r |= K.VO; if (te('KeyR')) r |= K.FI; if (te('KeyF')) r |= K.CH; } return r;
+};
 const taps0 = { q: 0 }; addEventListener('keydown', e => { if (e.code === 'KeyQ' && !e.repeat) taps0.q = 1; });
 const rd0 = D => ((D.cur.k0 || 0) & ~(D.mask.k0 || 0)) | ((D.cur.k1 || 0) & ~(D.mask.k1 || 0)); // uno solo: vale cualquier parte del teclado
 Pad.load();
