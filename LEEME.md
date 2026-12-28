@@ -5,14 +5,14 @@ Juego para PC, de 1 a 8 personas, con online directo entre casas. Todo el juego 
 Personajes: Gasti, Gus, Lucho, Mauro, Rodri, Axel y Facu. Los lugares que no ocupa una persona los juegan parodias de famosos argentinos: Lio, Diego, Susana, Mirtha, Guille, Ricardo, Manu, Charly, Marcelo y Gaby (Dibu y Pato atajan en el fútbol). También los puede elegir cualquiera, en todos los juegos: en la pantalla de elegir están los amigos arriba y los famosos abajo. La compu usa a los que nadie eligió.
 
 ## Modo Party
-Todos los juegos seguidos, sumando puntos. Se juegan 4, 8 o 14 partidas: salen al azar y ninguno se repite hasta que salieron todos. En cada una el 1º suma 10, el 2º 7, el 3º 5, y siguen 4, 3, 2, 1 y 0 (de a dos: 10 y 4). La última vale doble. Los empatados suman lo mismo.
+Todos los juegos seguidos, sumando puntos. Se juegan 4, 8 o 15 partidas: salen al azar y ninguno se repite hasta que salieron todos. En cada una el 1º suma 10, el 2º 7, el 3º 5, y siguen 4, 3, 2, 1 y 0 (de a dos: 10 y 4). La última vale doble. Los empatados suman lo mismo.
 - Entre partida y partida está el tablero: cuánto sumó cada uno, quién va primero, qué juego sigue y con qué teclas se juega.
 - Online es de 2 a 8. Si alguien se cae, la compu juega por esa persona; si vuelve a entrar con el código, recupera el lugar y los puntos. El que llega con la party empezada toma el lugar de una compu, o suma uno nuevo.
 - En la misma PC o contra la compu es de 2 a 4.
 - Con más de 4 no sale Clásico, que es de a cuatro.
 - En A la red, A los caños y A raquetazos los equipos salen por sorteo y los que ganan suman lo mismo. Si son impares, un famoso completa el equipo.
 
-## Catorce juegos en uno
+## Quince juegos en uno
 - **A volar**: plataformas, poderes y objetos. Cada golpe suma % y cuanto más tenés, más lejos salís volando. Se pierde una vida al salir de la pantalla. Se gana por vidas, por bajas o juntando empanadas.
 - **Clásico**: pelea de frente con barra de vida, combos y remate.
 - **A fondo**: carreras de 8 autos argentinos en 3D, a tres vueltas, con derrapes, turbos y objetos. Hay 8 pistas: Obelisco, Siete Colores, Cataratas, Fin del Mundo, Bosques de Palermo, Caminito, Mar del Plata y Bariloche. Las últimas cuatro siguen calles reales, con sus edificios en su lugar (el Planetario y el Rosedal; la Bombonera y el Transbordador; el Casino, los lobos marinos y el Torreón; el Centro Cívico y la Catedral). **Carrera** es una pista; **Copa Argentina** son cuatro seguidas desde la que elijan, sumando puntos. En **Practicar** se corre contra el reloj y se guarda tu récord.
@@ -27,6 +27,7 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 8 o 14 partidas: salen a
 - **A esconderse**: escondidas con disfraz en la misma quinta, al estilo de Prop Hunt. Unos copian una cosa (hay 20: macetas, garrafas, enanos de jardín, flotadores…) y se meten entre las de verdad; los otros cuentan hasta 15 con los ojos tapados y salen con pistolas de agua. Al primer chorro el escondido sale corriendo; al segundo, lo encontraron y se pone a buscar. Mojar una cosa de verdad vacía el tanque. Cada tanto a los escondidos se les escapa un silbido, y tienen un señuelo por ronda. En **Practicar** se elige si te toca esconderte o buscar.
 - **Tutti Frutti**: sale una letra y se escribe una palabra por categoría. El que completa todo canta ¡BASTA! y a los demás les quedan cinco segundos. Después se vota palabra por palabra: arrancan todas en "vale" y, si más de la mitad vota en contra, no suma. Nadie vota la suya, y si hay otras personas jugando la compu no opina. Suma 20 el único que puso una que vale, 10 si nadie más puso la misma y 5 si está repetida. Categorías **Clásico** (nombre, animal, comida, lugar, cosa…) o **Mezcla**, que cambian en cada ronda y hay de las raras. En **Practicar** no hay reloj.
 - **A la timba**: un casino de mentira, al estilo de Gamble With Your Friends. Cada noche es un piso con seis mesas (de ocho: tragamonedas, ruleta, dados, el cohete, carreras de carpinchos, mayor o menor, veintiuno y el martillo). Se camina, uno se arrima y apuesta. En **La vaquita** la plata es de todos y cada noche hay que juntar lo que pide el usurero, que perdona una sola vez y nunca la última noche. En **Cada uno la suya** gana el que termina más rico, descontando lo que le fiaron. Si varios apuestan en la misma mano, paga hasta un 30 % más. Entre noches se gastan los tickets en el kiosco (trébol, estampita, anteojos, cábala, ficha de oro, fernet, coima o chancleta). En **Practicar** no hay cuota. Son fichas de mentira: no se juega por plata.
+- **Al tejo**: tejo de cubierta, inspirado en el minijuego del Madagascar de 2005, pero el tejo sos vos, montado en un salvavidas. Se apunta, se carga y se suelta; mientras te deslizás le podés dar comba. Cuando tiraron todos, cada uno vale según dónde quedó: 10, 8 o 7 en el triángulo y −10 en la franja de atrás. Hay tres salvavidas especiales, una vez cada uno por partido (yunque, resorte y ancla), y cuatro canchas: El Crucero (se mueve), La Pileta (charcos), La Costa (boyas) y El Glaciar (hielo y paredes).
 
 ## Modos
 - **Clásico**: 1 vs 1, 2 vs 2 y todos contra todos, con 4 peleando como máximo. Si en la sala hay más gente, el resto mira y **Cambiar quién pelea** los va rotando.
@@ -43,8 +44,9 @@ Todos los juegos seguidos, sumando puntos. Se juegan 4, 8 o 14 partidas: salen a
 - **A esconderse**: todos contra todos, de 3 a 8, con 60, 90 o 120 segundos para buscar. Busca uno (dos, si son 5 o más) y se juegan las rondas que hagan falta para que a todos les toque una vez. Escondido se suma 1 cada 10 segundos, 1 por silbar y 5 por salvarse; buscando, 5 por cada uno (2 si ya te habían encontrado). Gana el que suma más. Con 3 o 4 se cierra la mitad de la quinta. Tampoco se juega entre varios en la misma PC.
 - **Tutti Frutti**: 1 vs 1 y todos contra todos (de 3 a 8), con 5 o 7 palabras, 60, 90 o 120 segundos y 2, 3, 5 u 8 rondas. Se juega con teclado, así que no va entre varios en la misma PC ni con joystick.
 - **A la timba**: de a dos o toda la barra (de 3 a 8), juntos o cada uno la suya, con 2, 3 o 4 noches de 60, 75 o 90 segundos. Con más de 4 no salen las mesas para uno solo.
-- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red, A los caños, A raquetazos, A traición, A esconderse, Tutti Frutti y A la timba, que llegan a 8).
-- Los catorce juegos van online o contra la compu, y todos menos A traición, A esconderse y Tutti Frutti, varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
+- **Al tejo**: 1 contra 1, equipos de hasta 4 contra 4 o todos contra todos de 3 a 8, a 1, 2 o 3 rondas. Si empatan, desempatan con un tiro.
+- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red, A los caños, A raquetazos, A traición, A esconderse, Tutti Frutti, A la timba y Al tejo, que llegan a 8).
+- Los quince juegos van online o contra la compu, y todos menos A traición, A esconderse y Tutti Frutti, varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado cubrirse y los demás no miran. Los lugares libres los juega la compu.
 
 ## Jugar online
 1. Entren todos a https://ttequilasunryze.github.io/party-con-los-pibes/ con Chrome o Edge.
@@ -58,7 +60,7 @@ Si dos casas no logran conectarse directo por el router, el juego pasa solo por 
 Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewall, o router. El código del final (`h2s1r0-h2s1r0`) cuenta los caminos que ofreció cada PC: red de la casa, internet y TURN. Con una cuenta en un servicio TURN se puede cargar en `src/15_net.js` (`NETCFG.turn`).
 
 ## Relator, voces y música
-- **Cacho**, el relator, presenta la party y comenta las jugadas en los catorce juegos, con cartel y voz.
+- **Cacho**, el relator, presenta la party y comenta las jugadas en los quince juegos, con cartel y voz.
 - Cada personaje tiene su voz, sus gritos y sus frases. Las palabras las dice el lector de voz de la PC: si no tiene voces en español, se escucha un murmullo con el tono de cada uno y la frase se lee en el cartel. Edge suele traer más voces que Chrome.
 - Cada juego tiene su música, y casi cada lugar la suya; en el final se acelera.
 - El botón **Volumen** (abajo o arriba a la derecha, y en la pausa) tiene una barra para la **Música**, otra para los **Efectos** y otra para las **Voces y el relator**. Ahí mismo se apagan el relator y las voces. Queda guardado en esa PC.
@@ -67,7 +69,7 @@ Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewa
 Enchufalo y apretá cualquier botón para que el navegador lo vea. Si algún botón no coincide: **Controles y joystick → Configurar joystick**. Queda guardado en esa PC.
 
 ## Sumar un amigo
-Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los catorce juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
+Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los quince juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
 Si cambian golpes, reglas o personajes, subir también `VERSION` en `src/15_net.js` para que no se crucen versiones distintas.
 
 ## Sumar una carta
@@ -90,6 +92,7 @@ Agregar un renglón en `CARDS` (`src/14_tiros.js`): nombre, dibujo (`ic`, de los
 - A traición: `14_traicion.js` motor, mapa y reglas · `14_traicion_ia.js` compu · `14_traicion_tareas.js` minijuegos · `14_traicion_quinta.js` dibujo de la quinta · `14_traicion_vista.js` niebla, votación y marcador · `16_input_traicion.js` controles
 - A esconderse: `14_u_esconder.js` motor, cosas y compu (usa el mapa de A traición) · `14_u_esconder_vista.js` dibujo de las cosas, pantallas y marcador · `16_input_esconder.js` controles
 - Tutti Frutti: `14_x_tutti.js` motor, categorías, palabras de la compu y votación · `14_x_tutti_vista.js` hoja, votación y tabla · `16_input_tutti.js` controles
+- Al tejo: `14_z_tejo.js` motor, física y compu · `14_z_tejo_vista.js` canchas, cámara y marcador
 - A la timba: `14_y_timba.js` motor, mesas, kiosco y compu · `14_y_timba_vista.js` salón, mesas y carteles
 - A los fierros: `14_fierros_arenas.js` arenas, paredes y rampas · `14_fierros.js` motor, armas, choques y especiales · `14_fierros_ia.js` compu · `14_fierros_mundo.js` arenas y armas en 3D · `14_fierros_vista.js` cámara, efectos y marcador (los autos y el dibujo 3D son los de A fondo)
 - `tools/publicar.sh` sube `main` y actualiza la web (rama `gh-pages`); se usa después de cada commit

@@ -145,3 +145,4 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 
 #modes{inset:2% 2.2%;padding:.7em 1.3em}#modes .three.games{grid-template-columns:repeat(8,minmax(0,1fr));gap:.4em}#modes .games b,#modes #gParty b{font-size:.7em}#modes .games [data-game=pelotas] b{font-size:.6em;line-height:1.75}#modes .games [data-game=esconder] b,#modes .games [data-game=tenis] b{font-size:.65em;line-height:1.6}#modes .games span{font-size:.79em}#modes .games canvas{aspect-ratio:400/215}
 #select #selMode{gap:.3em}#select #selMode button{font-size:.95em;padding:.25em .42em}
+.fight.tejo .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.tejo #net{left:1em;transform:none}#ui.tejo.fin .corner{display:none}#select #selMode{gap:.26em}#select #selMode button{font-size:.9em;padding:.25em .4em}

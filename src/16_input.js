@@ -117,6 +117,11 @@ Dev.timba = function (d) {
   const K = Timba.K; let r = 0; for (const k of d ? [d] : this.ids) { const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), has = m => (v & m) !== 0; if (!v) continue; if (has(B.U)) r |= K.U; if (has(B.D)) r |= K.D; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK | B.LP)) r |= K.OK; if (has(B.HK)) r |= K.VO; if (has(B.HP)) r |= K.FI; if (has(B.SP)) r |= K.CH; }
   if (!d || d === 'k0') { const te = c => this.on.has(c); if (te('KeyE')) r |= K.OK; if (te('KeyQ')) r |= K.VO; if (te('KeyR')) r |= K.FI; if (te('KeyF')) r |= K.CH; } return r;
 };
+/* AL TEJO: apuntar, elegir salvavidas, correrse y cargar */
+Dev.tejo = function (d) {
+  const K = Tejo.K; let r = 0; for (const k of d ? [d] : this.ids) { const v = (this.cur[k] || 0) & ~(this.mask[k] || 0), has = m => (v & m) !== 0; if (!v) continue; if (has(B.U)) r |= K.U; if (has(B.D)) r |= K.D; if (has(B.L)) r |= K.L; if (has(B.R)) r |= K.R; if (has(B.LK | B.LP)) r |= K.OK; if (has(B.BL)) r |= K.IZ; if (has(B.TH)) r |= K.DE; }
+  if (!d || d === 'k0') { const te = c => this.on.has(c); if (te('KeyQ')) r |= K.IZ; if (te('KeyE')) r |= K.DE; } return r;
+};
 const taps0 = { q: 0 }; addEventListener('keydown', e => { if (e.code === 'KeyQ' && !e.repeat) taps0.q = 1; });
 const rd0 = D => ((D.cur.k0 || 0) & ~(D.mask.k0 || 0)) | ((D.cur.k1 || 0) & ~(D.mask.k1 || 0)); // uno solo: vale cualquier parte del teclado
 Pad.load();
