@@ -46,9 +46,18 @@ const VBola = (() => {
       this.t++; if (this.shk > .3) this.shk *= .86; else this.shk = 0; if (this.fl > 0) this.fl--; if (this.ann && ++this.ann.t > this.ann.dur) this.ann = null; if (this.ban && ++this.ban.t > this.ban.dur) this.ban = null;
       for (const p of this.parts) { p.l--; p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .93; } this.parts = this.parts.filter(p => p.l > 0); for (const p of this.pop) p.t++; this.pop = this.pop.filter(p => p.t < 72); for (const p of this.co) { p.y += p.v; p.a += .1; } this.co = this.co.filter(p => p.y < VH + 20); for (let i = 0; i < this.ex.length; i++) { if (this.ex[i] > 0) this.ex[i]--; if (this.sm[i] > 0) this.sm[i]--; }
     },
-    /* un fondo que se dibuja una sola vez */
-    una(k, f, w, h) { const q = this.fo[k]; if (q) return q; const v = document.createElement('canvas'), e = 1.5; v.width = (w || VW) * e; v.height = (h || VH) * e; const c = v.getContext('2d'); c.scale(e, e); f(c); const L = Object.keys(this.fo); if (L.length > 7) delete this.fo[L[0]]; return this.fo[k] = v; },
-    pibe(c, i, x, y, z, d, q, e, F) { c.save(); c.translate(x, y); c.scale(z, z); drawFighter(c, F || this.F[i], q || SEN, d || 1, { exp: e || 'n', t: this.t + i * 23 }); c.restore(); },
+    /* dibujos que se hacen una sola vez y después se pegan */
+    lienzo(w, h) { w = Math.ceil(w); h = Math.ceil(h); try { const o = new OffscreenCanvas(w, h); if (o.getContext('2d') && o.transferToImageBitmap) return o; } catch (e) { } const v = document.createElement('canvas'); v.width = w; v.height = h; return v; },
+    fija(v) { return v.transferToImageBitmap ? v.transferToImageBitmap() : v; },
+    una(k, f, w, h) { if (!this.fo) this.fo = {}; const q = this.fo[k]; if (q) return q; const e = 1.5, v = this.lienzo((w || VW) * e, (h || VH) * e), c = v.getContext('2d'); c.scale(e, e); f(c); const L = Object.keys(this.fo); if (L.length > 7) delete this.fo[L[0]]; return this.fo[k] = this.fija(v); },
+    /* chi: cuando son muchos y chiquitos, cada pose se dibuja una vez, se guarda y se pega. Pieza por pieza, siendo ocho, no llega a 60 cuadros en cualquier PC */
+    figu: new Map(),
+    chico(c, i, x, y, z, d, q, e) {
+      const F = this.F[i], k = Math.ceil(z * this.chi * 1.3 * 20) / 20, r = v => Math.round(v / 6), id = [F.id, F.name, k, d, e, r(q.hx), r(q.hy), r(q.ln), r(q.hd), r(q.nx), r(q.ny), r(q.fx), r(q.fy), r(q.ax), r(q.ay), r(q.bx), r(q.by), r(q.rot)].join(), M = this.figu; let v = M.get(id);
+      if (!v) { const o = this.lienzo(400 * k, 370 * k), g = o.getContext('2d'); g.scale(k, k); g.translate(200, 326); drawFighter(g, F, q, d, { exp: e, t: 40 }); v = this.fija(o); if (M.size > 260) { let n = 60; for (const a of M.keys()) { M.delete(a); if (!--n) break; } } M.set(id, v); }
+      c.drawImage(v, x - 200 * z, y - 326 * z, v.width / k * z, v.height / k * z);
+    },
+    pibe(c, i, x, y, z, d, q, e, F) { if (this.chi && !F && !(e === 'w' && this.F[i].look.extra === 'keytar')) { this.chico(c, i, x, y, z, d || 1, q || SEN, e || 'n'); return; } c.save(); c.translate(x, y); c.scale(z, z); drawFighter(c, F || this.F[i], q || SEN, d || 1, { exp: e || 'n', t: this.t + i * 23 }); c.restore(); },
     cara(c, i, x, y, z, col) { caja(c, x - 2, y - 2, z + 4, z + 4, z * .2, INK); c.save(); c.beginPath(); c.roundRect(x, y, z, z, z * .17); c.clip(); c.drawImage(this.pt[i], x, y, z, z); c.restore(); if (col) caja(c, x - 1, y - 1, z + 2, z + 2, z * .19, null, 3, col); },
     encima(c) { for (const p of this.parts) this.part(c, p); for (const p of this.pop) { const k = p.t < 7 ? 1.7 - p.t * .1 : 1; c.globalAlpha = clamp((72 - p.t) / 14, 0, 1); txt(c, p.s, p.x, p.y - p.t * .5, p.sz, p.col, { st: p.sz * .28, sc: k }); c.globalAlpha = 1; } },
     letrero(c) { if (this.ban) { const b = this.ban, k = b.t < 9 ? .7 + .3 * eo(b.t / 9) : 1; c.save(); c.globalAlpha = clamp(Math.min(b.t / 5, (b.dur - b.t) / 12), 0, 1); c.translate(640, this.banY || 330); c.scale(k * (this.banZ || 1), k * (this.banZ || 1)); caja(c, -300, -48, 600, 96, 16, 'rgba(12,8,24,.94)', 4, b.col); txt(c, b.s, 0, -14, 38, b.col, { st: 0, mw: 570 }); tx(c, b.sub || '', 0, 25, 25, '#fff', { mw: 570 }); c.restore(); } this.annDraw(c); },

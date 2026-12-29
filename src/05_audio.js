@@ -41,7 +41,7 @@ const Snd = {
       case 'parry': T(.4, 1900, 900, .3, 'triangle'); T(.3, 2500, 1300, .2, 'square'); N(.1, 7000, 3000, .3, 'highpass'); break;
       case 'crash': T(.35, 130, 30, 1); N(.35, 2500, 90, .9); break;
       case 'turbo': N(.45, 500, 4200, .42, 'bandpass'); T(.4, 130, 620, .22, 'sawtooth'); break;
-      case 'chispa': T(.12, 700 + pw * 260, 1100 + pw * 400, .12, 'square'); N(.1, 5000, 7000, .14, 'highpass'); break;
+      case 'chispa': pw = pw || 0; T(.12, 700 + pw * 260, 1100 + pw * 400, .12, 'square'); N(.1, 5000, 7000, .14, 'highpass'); break;
       case 'caja': T(.06, 900, 1300, .2, 'square'); N(.16, 7000, 2400, .4, 'highpass'); this.tone(t + .06, .16, 1320, 1330, .16, 'square'); break;
       case 'rulo': T(.035, 640 + (pw || 0) * 60, 660 + (pw || 0) * 60, .09, 'square'); break;
       case 'choque': N(.12, 1500, 200, .5); T(.13, 170, 70, .5, 'square'); break;
@@ -54,7 +54,7 @@ const Snd = {
       case 'tiro': pw = pw || 0; N(.07 + pw * .05, 5200, 500, .4 + pw * .16); T(.09 + pw * .05, 560 - pw * 170, 90, .34 + pw * .12, 'square'); break;
       case 'pega': pw = pw || 0; N(.05 + pw * .03, 3200, 700, .22 + pw * .1, 'bandpass'); break;
       case 'reb': T(.05, 900 + (pw || 0) * 130, 1350 + (pw || 0) * 130, .13, 'triangle'); break;
-      case 'dano': N(.09 + pw * .05, 2600, 300, .5 + pw * .15); T(.12 + pw * .06, 240, 70, .5 + pw * .2); break;
+      case 'dano': pw = pw || 0; N(.09 + pw * .05, 2600, 300, .5 + pw * .15); T(.12 + pw * .06, 240, 70, .5 + pw * .2); break;
       case 'escudo': T(.22, 420, 980, .2, 'triangle'); N(.16, 1800, 5200, .16, 'bandpass'); break;
       case 'hielo': T(.4, 2400, 1100, .14, 'triangle'); this.tone(t + .05, .35, 3100, 1500, .09, 'triangle'); N(.3, 9000, 4000, .16, 'highpass'); break;
       case 'borde': T(.28, 180, 60, .5, 'sawtooth'); N(.24, 6000, 900, .5, 'highpass'); break;
