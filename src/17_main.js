@@ -108,7 +108,7 @@ function begin(run) {
 const mix8 = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [L[i], L[j]] = [L[j], L[i]]; } return L; }, times = () => { try { return JSON.parse(localStorage.getItem('alp-tiempos') || '{}') || {}; } catch (_) { return {}; } };
 function raceOp(S) { // S: las personas. El resto de la grilla lo completa la compu
   const c = App.cup, n = App.mode === 'train' ? 1 : 8; if (c && c.n < 4) return { tk: (c.t0 + c.n) % Pistas.n, lv: App.lv, it: App.it, sd: Math.random() * 1e9 | 0, dr: c.dr, cars: c.cars, cpu: c.dr.map((_, i) => i < c.seats.length ? 0 : 1), cup: { n: c.n, tot: c.tot.slice() } };
-  const dr = S.map(q => q.id), cars = S.map(carOf), pool = mix8(famosos().filter(id => !dr.includes(id))), cp = mix8([0, 1, 2, 3, 4, 5]).concat(mix8([0, 1, 2, 3, 4, 5])).filter((k, i) => i > 5 || !cars.includes(k)); // la compu no repite a los que ya eligieron while (dr.length < n) { dr.push(pool.shift()); cars.push(cp.shift()); }
+  const dr = S.map(q => q.id), cars = S.map(carOf), pool = mix8(famosos().filter(id => !dr.includes(id))), cp = mix8([0, 1, 2, 3, 4, 5]).concat(mix8([0, 1, 2, 3, 4, 5])).filter((k, i) => i > 5 || !cars.includes(k)); /* la compu no repite a los que ya eligieron */ while (dr.length < n) { dr.push(pool.shift()); cars.push(cp.shift()); }
   const op = { tk: App.tk, lv: App.lv, it: App.it, sd: Math.random() * 1e9 | 0, tr: App.mode === 'train' ? 1 : 0, dr, cars, cpu: dr.map((_, i) => i < S.length ? 0 : 1) };
   if (App.kc === 'copa' && App.mode !== 'train') { App.cup = { n: 0, t0: App.tk, tot: dr.map(() => 0), dr, cars, seats: S.map(q => [q.k === 'pc' ? q.pid : -1, q.id]) }; op.cup = { n: 0, tot: App.cup.tot.slice() }; } else App.cup = null; return op;
 }
