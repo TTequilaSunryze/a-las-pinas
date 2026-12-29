@@ -51,8 +51,8 @@ const Snd = {
       case 'bocina': { const f = [430, 350, 392, 196, 262, 330][pw || 0]; T(.3, f, f, .16, 'square'); this.tone(t, .3, f * 1.26, f * 1.26, .13, 'square'); if (pw === 0) this.tone(t + .32, .2, f, f, .15, 'square'); } break;
       case 'cumbia': { const n = [0, 3, 7, 5, 3, 0, -2, 0, 7, 7, 5, 3, 5, 3, 0], d = .17; n.forEach((s, i) => { const f = 440 * Math.pow(2, s / 12), z = 440 * Math.pow(2, (i ? n[i - 1] : s) / 12), o = x.createOscillator(), a = x.createGain(), l = x.createBiquadFilter(), w = t + i * d; o.type = 'sawtooth'; o.frequency.setValueAtTime(z, w); o.frequency.exponentialRampToValueAtTime(f, w + .05); l.type = 'lowpass'; l.frequency.value = 3200; a.gain.setValueAtTime(.001, w); a.gain.linearRampToValueAtTime(.15, w + .012); a.gain.exponentialRampToValueAtTime(.001, w + d * 1.25); o.connect(l); l.connect(a); a.connect(this.out); o.start(w); o.stop(w + d * 1.3); if (i % 4 === 0) this.tone(w, .16, 120, 55, .55); this.noise(w, i % 2 ? .035 : .09, 5200, 3600, .16, 'bandpass'); }); break; }
       case 'grua': T(.5, 300, 700, .14, 'triangle'); this.tone(t + .5, .5, 700, 300, .12, 'triangle'); break;
-      case 'tiro': N(.07 + pw * .05, 5200, 500, .4 + pw * .16); T(.09 + pw * .05, 560 - pw * 170, 90, .34 + pw * .12, 'square'); break;
-      case 'pega': N(.05 + pw * .03, 3200, 700, .22 + pw * .1, 'bandpass'); break;
+      case 'tiro': pw = pw || 0; N(.07 + pw * .05, 5200, 500, .4 + pw * .16); T(.09 + pw * .05, 560 - pw * 170, 90, .34 + pw * .12, 'square'); break;
+      case 'pega': pw = pw || 0; N(.05 + pw * .03, 3200, 700, .22 + pw * .1, 'bandpass'); break;
       case 'reb': T(.05, 900 + (pw || 0) * 130, 1350 + (pw || 0) * 130, .13, 'triangle'); break;
       case 'dano': N(.09 + pw * .05, 2600, 300, .5 + pw * .15); T(.12 + pw * .06, 240, 70, .5 + pw * .2); break;
       case 'escudo': T(.22, 420, 980, .2, 'triangle'); N(.16, 1800, 5200, .16, 'bandpass'); break;
