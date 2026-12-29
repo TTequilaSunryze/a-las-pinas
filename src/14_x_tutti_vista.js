@@ -45,7 +45,7 @@ const VTutti = (() => {
   }
 
   return Object.assign(Object.create(View), {
-    tags: [], cols: [], me: -1, eye: -1, bg, W,
+    tags: [], cols: [], me: -1, eye: -1, bg, W, H: { caja, ent, boton, grilla, eo, en },
     olvida() { BG = null; HJ = {}; },
     reset(F, stage) { View.reset.call(this, F, stage); this.cam = { x: 640, y: 0, z: 1 }; W.r = -1; W.w = []; W.a = 0; W.P = null; W.q = []; W.k = ''; W.no = W.sn = 0; W.li = W.ok = 0; this.conf = []; this.b0 = 0; this.vs = F.map(() => 0); this.eye = App.mode === 'demo' || !App.run || App.run.game !== 'tutti' ? -1 : this.me >= 0 ? this.me : App.run.seats.findIndex(q => q.k === 'dev'); if (INP) INP.value = ''; },
     suelta() { if (INP && document.activeElement === INP) INP.blur(); },

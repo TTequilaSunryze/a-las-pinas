@@ -5,14 +5,15 @@ Juego para PC, de 1 a 8 personas, con online directo entre casas. Todo el juego 
 Personajes: Gasti, Gus, Lucho, Mauro, Rodri, Axel y Facu. Los lugares que no ocupa una persona los juegan parodias de famosos argentinos: Lio, Diego, Susana, Mirtha, Guille, Ricardo, Manu, Charly, Marcelo, Gaby y Chiqui, más los arqueros Dibu y Goyco, que atajan en el fútbol. También los puede elegir cualquiera, en todos los juegos: en la pantalla de elegir están los amigos arriba y los famosos abajo. La compu usa a los que nadie eligió.
 
 ## Modo Party
-Todos los juegos seguidos, sumando puntos. En **Juegos** se marca cuáles entran (o **Todos** / **Ninguno**), y en **Salen** se elige cómo: **Al azar**, con 4, 8 o 18 partidas y sin repetir hasta que salieron todos los marcados, o **En el orden que los toco**, una partida de cada uno. En cada una el 1º suma 10, el 2º 7, el 3º 5, y siguen 4, 3, 2, 1 y 0 (de a dos: 10 y 4). La última vale doble. Los empatados suman lo mismo.
+Todos los juegos seguidos, sumando puntos. En **Juegos** se marca cuáles entran (o **Todos** / **Ninguno**), y en **Salen** se elige cómo: **Al azar**, con 4, 8 o 21 partidas y sin repetir hasta que salieron todos los marcados, o **En el orden que los toco**, una partida de cada uno. En cada una el 1º suma 10, el 2º 7, el 3º 5, y siguen 4, 3, 2, 1 y 0 (de a dos: 10 y 4). La última vale doble. Los empatados suman lo mismo.
 - Entre partida y partida está el tablero: cuánto sumó cada uno, quién va primero, qué juego sigue y con qué teclas se juega.
 - Online es de 2 a 8. Si alguien se cae, la compu juega por esa persona; si vuelve a entrar con el código, recupera el lugar y los puntos. El que llega con la party empezada toma el lugar de una compu, o suma uno nuevo.
 - En la misma PC o contra la compu es de 2 a 4.
-- Con más de 4 no sale Clásico, que es de a cuatro.
+- Con más de 4 no sale Clásico, que es de a cuatro. El impostor sale solo online y si son 3 o más personas, sin compu.
 - En A la red, A los caños, A raquetazos, Al aro y Al truco los equipos salen por sorteo y los que ganan suman lo mismo. Si son impares, un famoso completa el equipo.
 
-## Dieciocho juegos en uno
+## Veintiún juegos en uno
+En el menú están separados por tipo: **Party**, **Deportes**, **Autos**, **Peleas** y **Mesa**.
 - **A volar**: plataformas, poderes y objetos. Cada golpe suma % y cuanto más tenés, más lejos salís volando. Se pierde una vida al salir de la pantalla. Se gana por vidas, por bajas o juntando empanadas.
 - **Clásico**: pelea de frente con barra de vida, combos y remate.
 - **A fondo**: carreras de 8 autos argentinos en 3D, a tres vueltas, con derrapes, turbos y objetos. Hay 8 pistas: Obelisco, Siete Colores, Cataratas, Fin del Mundo, Bosques de Palermo, Caminito, Mar del Plata y Bariloche. Las últimas cuatro siguen calles reales, con sus edificios en su lugar (el Planetario y el Rosedal; la Bombonera y el Transbordador; el Casino, los lobos marinos y el Torreón; el Centro Cívico y la Catedral). **Carrera** es una pista; **Copa Argentina** son cuatro seguidas desde la que elijan, sumando puntos. En **Practicar** se corre contra el reloj y se guarda tu récord.
@@ -31,6 +32,9 @@ Todos los juegos seguidos, sumando puntos. En **Juegos** se marca cuáles entran
 - **Al aro**: básquet callejero de arcade. Se mantiene apretado para tirar y se suelta en el verde; cerca del aro sale bandeja, con turbo sale volcada y de atrás de la línea vale tres. Hay pases, gambetas, robos, tapas, rebotes y empujones, sin faltas ni laterales. El que mete varias seguidas se prende fuego. Canchas: El Playón, La Terraza, El Club de Barrio y El Estadio. En **Practicar** el rival juega tranquilo.
 - **A los petardos**: laberinto con cajones, al estilo de Bomberman. El petardo explota en cruz, rompe cajones y prende a los otros; adentro hay más petardos, alcance, velocidad, patada, casco, rompeportones y uno que marea. El que cae sigue desde la vereda tirando petardos para adentro. A los 45 segundos el lugar se achica. Lugares: El Patio, El Túnel (se sale por un lado y se entra por el otro), La Cinta (arrastra) y El Corralón.
 - **Al truco**: truco argentino con envido, real envido, falta envido, truco, retruco y vale cuatro, sin flor. En las figuras de las cartas están los pibes y los famosos. En equipos hay señas, y la compu también las usa. Con Tab se ve qué carta mata a cuál. Se juega con el mouse, el teclado o el joystick.
+- **La papa caliente**: uno arranca con una papa que hace tic tac y se la pasa a otro tocándolo. Nadie sabe cuándo explota, pero el tic tac se apura cuando falta poco. El que la tiene corre un poco más; con J se pica. El que explota sigue de fantasma, tirando cáscaras de banana. Con 5 o más en pie hay dos papas. Lugares: El Quincho, El Lavadero (se patina), La Plaza (camas elásticas) y La Calesita (gira). En **Practicar** nadie queda afuera.
+- **El impostor**: todos ven la misma palabra menos uno, que a lo sumo sabe el tema. Por turnos cada uno escribe una pista; después se discute y se vota. Votar bien suma 10; si lo agarran y no adivina, 5 más para todos. El impostor suma 25 si zafa y 15 si lo agarran pero adivina la palabra. Si empatan, se juega una ronda más.
+- **Al pulsador**: trivia con unas 180 preguntas argentinas y las que escriban ustedes. Hay de tres tipos: contestan todos (más rápido, más puntos), al pulsador (la pregunta aparece de a poco, el primero que pulsa contesta solo y si le erra pierde) y los pibes (se vota quién es más capaz de tal cosa, si son 3 o más personas). La última vale doble.
 
 ## Modos
 - **Clásico**: 1 vs 1, 2 vs 2 y todos contra todos, con 4 peleando como máximo. Si en la sala hay más gente, el resto mira y **Cambiar quién pelea** los va rotando.
@@ -51,8 +55,11 @@ Todos los juegos seguidos, sumando puntos. En **Juegos** se marca cuáles entran
 - **Al aro**: 1 vs 1 y por equipos (hasta 4 vs 4), a 11, 15, 21 o 30 puntos o hasta que se acabe el reloj. Si empatan, la próxima vale el partido.
 - **A los petardos**: 1 vs 1, por equipos (hasta 4 vs 4) y todos contra todos (de 3 a 8), a 1, 2, 3 o 5 rondas. Si los últimos caen juntos, gana el que más bajas lleva.
 - **Al truco**: 1 vs 1 y por equipos (hasta 4 vs 4), a 9, 15 o 30.
-- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red, A los caños, A raquetazos, A traición, A esconderse, Tutti Frutti, A la timba, Al tejo, Al aro, A los petardos y Al truco, que llegan a 8).
-- Los dieciocho juegos van online o contra la compu, y todos menos A traición, A esconderse y Tutti Frutti, varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso y en Al truco, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado un botón (el cartel dice cuál) y los demás no miran. Los lugares libres los juega la compu.
+- **La papa caliente**: 1 vs 1, por equipos (hasta 4 vs 4) y todos contra todos (de 3 a 8), a 1, 2, 3 o 5 rondas.
+- **El impostor**: solo online, de 3 a 8 personas, sin compu. 3, 5 u 8 rondas, 1, 2 o 3 pistas cada uno y 45, 90 o 150 segundos para discutir. Lo mejor es estar en una llamada.
+- **Al pulsador**: 1 vs 1 y todos contra todos (de 3 a 8), con 8, 12 o 18 preguntas de la **Argentina**, **Mezcla** o **Del grupo**, y 10, 15 o 20 segundos para contestar.
+- En la misma PC entran hasta 4 personas, y contra la compu se juega de a 4 como máximo (menos A los fierros, A la red, A los caños, A raquetazos, A traición, A esconderse, Tutti Frutti, A la timba, Al tejo, Al aro, A los petardos, Al truco, La papa caliente y Al pulsador, que llegan a 8).
+- Los juegos van online o contra la compu (menos El impostor, que es solo online), y todos menos A traición, A esconderse, Tutti Frutti y El impostor, varios en la misma PC (en A fondo y en A los fierros la pantalla se divide). En A los tiros hay un solo mouse: los demás usan joystick, o el teclado de flechas, que apunta solo. En A puro verso y en Al truco, si juegan varios en la misma PC, cada uno mira sus cartas manteniendo apretado un botón (el cartel dice cuál) y los demás no miran. Los lugares libres los juega la compu.
 
 ## Jugar online
 1. Entren todos a https://ttequilasunryze.github.io/party-con-los-pibes/ con Chrome o Edge.
@@ -65,8 +72,11 @@ Un servidor público gratuito (PeerJS) solo los presenta.
 Si dos casas no logran conectarse directo por el router, el juego pasa solo por un puente (`src/15_a_puente.js`): las dos PC se mandan los datos, cifrados, a través de un servidor público gratuito de mensajes (HiveMQ; EMQX de repuesto, bastante más lento). Tarda unos 10 segundos más en entrar y se siente algo menos fluido que la conexión directa. Son servidores ajenos, sin garantía.
 Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewall, o router. El código del final (`h2s1r0-h2s1r0`) cuenta los caminos que ofreció cada PC: red de la casa, internet y TURN. Con una cuenta en un servicio TURN se puede cargar en `src/15_net.js` (`NETCFG.turn`).
 
+## Preguntas del grupo
+Al elegir **Al pulsador** (o la party, si lo incluye) aparece el botón **Sus preguntas**. Ahí cada uno escribe las suyas, con la correcta y tres que no. Quedan guardadas en ese navegador, hasta 40. Online se juntan las últimas 12 de cada uno sin mostrárselas a nadie, y el que escribió una no la contesta: suma si algunos la saben y otros no.
+
 ## Relator, voces y música
-- **Cacho**, el relator, presenta la party y comenta las jugadas en los dieciocho juegos, con cartel y voz.
+- **Cacho**, el relator, presenta la party y comenta las jugadas en los veintiún juegos, con cartel y voz.
 - Cada personaje tiene su voz, sus gritos y sus frases. Las palabras las dice el lector de voz de la PC: si no tiene voces en español, se escucha un murmullo con el tono de cada uno y la frase se lee en el cartel. Edge suele traer más voces que Chrome.
 - Cada juego tiene su música, y casi cada lugar la suya; en el final se acelera.
 - El botón **Volumen** (abajo o arriba a la derecha, y en la pausa) tiene una barra para la **Música**, otra para los **Efectos** y otra para las **Voces y el relator**. Ahí mismo se apagan el relator y las voces. Queda guardado en esa PC.
@@ -75,7 +85,7 @@ Si tampoco puede, dice por qué: versiones distintas, sala cerrada, VPN o firewa
 Enchufalo y apretá cualquier botón para que el navegador lo vea. Si algún botón no coincide: **Controles y joystick → Configurar joystick**. Queda guardado en esa PC.
 
 ## Sumar un amigo
-Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los dieciocho juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
+Agregar una ficha en `ROSTER` (`src/02_roster.js`): nombre, oficio, frase, estilo de pelea (`kit`), auto preferido (`car`), nombres de los golpes, textos de A volar (`pod`) y aspecto (`look`). Sirve para los veintiún juegos. Su voz va en `Voz.PF` y sus frases en `Voz.FR` (`src/05_voces.js`). Los famosos están en `FAMOSOS`, en el mismo archivo. Después ejecutar `tools/build.sh` con Git Bash.
 Si cambian golpes, reglas o personajes, subir también `VERSION` en `src/15_net.js` para que no se crucen versiones distintas.
 
 ## Sumar una carta
@@ -102,6 +112,10 @@ Agregar un renglón en `CARDS` (`src/14_tiros.js`): nombre, dibujo (`ic`, de los
 - Al tejo: `14_z_tejo.js` motor, física y compu · `14_z_tejo_vista.js` canchas, cámara y marcador
 - A los petardos: `14_u_petardos.js` motor, lugares y compu · `14_u_petardos_vista.js` lugares en 3D, efectos y marcador
 - Al truco: `14_z_truco.js` motor, cantos, señas y compu · `14_z_truco_vista.js` mesa, cartas, botones y guía
+- La papa caliente: `14_u_papa.js` motor, lugares y compu · `14_u_papa_vista.js` lugares en 3D, efectos y marcador
+- El impostor: `14_x_u_impostor.js` motor, palabras y puntos · `14_x_u_impostor_vista.js` tarjetas, votación y tabla
+- Al pulsador: `14_x_u_preguntas.js` preguntas · `14_x_u_pulsador.js` motor y compu · `14_x_u_pulsador_vista.js` estudio y atriles · `16_preg.js` preguntas del grupo
+- Esos tres: `16_input_tanda.js` controles
 - A la timba: `14_y_timba.js` motor, mesas, kiosco y compu · `14_y_timba_vista.js` salón, mesas y carteles
 - A los fierros: `14_fierros_arenas.js` arenas, paredes y rampas · `14_fierros.js` motor, armas, choques y especiales · `14_fierros_ia.js` compu · `14_fierros_mundo.js` arenas y armas en 3D · `14_fierros_vista.js` cámara, efectos y marcador (los autos y el dibujo 3D son los de A fondo)
 - `tools/publicar.sh` sube `main` y actualiza la web (rama `gh-pages`); se usa después de cada commit

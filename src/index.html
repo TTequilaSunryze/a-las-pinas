@@ -34,28 +34,31 @@
     </section>
     <section id="modes" class="scr panel" hidden>
       <h2>¿A qué juegan?</h2>
-      <div class="three games">
-        <button data-game="party" id="gParty"><canvas id="gCaras" width="400" height="225"></canvas><b>Party</b><span>Todos los juegos, sumando puntos. La última vale doble.</span></button>
-        <button data-game="volar"><canvas data-foto="volar" width="400" height="225"></canvas><b>A volar</b><span>Plataformas y poderes. Pierde el que sale volando de la pantalla.</span></button>
-        <button data-game="pinas"><canvas data-foto="pinas" width="400" height="225"></canvas><b>Clásico</b><span>Pelea de frente, con barra de vida, combos y remate.</span></button>
-        <button data-game="fondo"><canvas data-foto="fondo" width="400" height="225"></canvas><b>A fondo</b><span>Carreras con autos argentinos en 8 lugares reales del país.</span></button>
-        <button data-game="tiros"><canvas data-foto="tiros" width="400" height="225"></canvas><b>A los tiros</b><span>Duelos con el mouse. El que pierde elige una carta y mejora.</span></button>
-        <button data-game="pelotas"><canvas data-foto="pelotas" width="400" height="225"></canvas><b>A los pelotazos</b><span>Cuidá tu arco con un autito chocador. Cada gol saca una vida.</span></button>
-        <button data-game="verso"><canvas data-foto="verso" width="400" height="225"></canvas><b>A puro verso</b><span>Póker de mentirosos. Se apuestan piñas: el que pierde, reza.</span></button>
-        <button data-game="fierros"><canvas data-foto="fierros" width="400" height="225"></canvas><b>A los fierros</b><span>Autos armados en una arena, a los choques y a los tiros.</span></button>
+      <div id="tipos"><button data-tipo="party" aria-pressed="false">Party</button><button data-tipo="deportes" aria-pressed="false">Deportes</button><button data-tipo="autos" aria-pressed="false">Autos</button><button data-tipo="peleas" aria-pressed="false">Peleas</button><button data-tipo="mesa" aria-pressed="false">Mesa</button></div>
+      <div class="games" id="juegos">
+        <button data-game="party" id="gParty"><canvas id="gCaras" width="400" height="225"></canvas><b>Modo Party</b><span>Todos los juegos, sumando puntos. La última vale doble.</span></button>
+        <button data-game="papa"><canvas data-foto="papa" width="400" height="225"></canvas><b>La papa caliente</b><span>Una papa que hace tic tac. Tocá a otro y pasásela antes de que explote.</span></button>
+        <button data-game="impostor"><canvas data-foto="impostor" width="400" height="225"></canvas><b>El impostor</b><span>Todos saben la palabra menos uno, que tiene que disimular. Online, de 3 a 8.</span></button>
+        <button data-game="petardos"><canvas data-foto="petardos" width="400" height="225"></canvas><b>A los petardos</b><span>Encerralos con petardos en un laberinto de cajones.</span></button>
+        <button data-game="traicion"><canvas data-foto="traicion" width="400" height="225"></canvas><b>A traición</b><span>Tareas en una quinta, con un traidor escondido. De 4 a 8.</span></button>
+        <button data-game="esconder"><canvas data-foto="esconder" width="400" height="225"></canvas><b>A esconderse</b><span>Unos se disfrazan de cosas y otros los buscan. De 3 a 8.</span></button>
         <button data-game="voley"><canvas data-foto="voley" width="400" height="225"></canvas><b>A la red</b><span>Vóley con armado, remate y bloqueo. Hasta 4 contra 4.</span></button>
         <button data-game="calle"><canvas data-foto="calle" width="400" height="225"></canvas><b>A los caños</b><span>Fútbol con gambetas y poderes: tiros de fuego, muros, imanes.</span></button>
         <button data-game="tenis"><canvas data-foto="tenis" width="400" height="225"></canvas><b>A raquetazos</b><span>Tenis con saques, smash y palomitas. Hasta 4 contra 4.</span></button>
         <button data-game="aro"><canvas data-foto="aro" width="400" height="225"></canvas><b>Al aro</b><span>Básquet callejero con volcadas y tapones. Hasta 4 contra 4.</span></button>
-        <button data-game="petardos"><canvas data-foto="petardos" width="400" height="225"></canvas><b>A los petardos</b><span>Encerralos con petardos en un laberinto de cajones.</span></button>
+        <button data-game="tejo"><canvas data-foto="tejo" width="400" height="225"></canvas><b>Al tejo</b><span>Deslizate en salvavidas hasta el triángulo y sacá a los demás.</span></button>
+        <button data-game="fondo"><canvas data-foto="fondo" width="400" height="225"></canvas><b>A fondo</b><span>Carreras con autos argentinos en 8 lugares reales del país.</span></button>
+        <button data-game="fierros"><canvas data-foto="fierros" width="400" height="225"></canvas><b>A los fierros</b><span>Autos armados en una arena, a los choques y a los tiros.</span></button>
+        <button data-game="pelotas"><canvas data-foto="pelotas" width="400" height="225"></canvas><b>A los pelotazos</b><span>Cuidá tu arco con un autito chocador. Cada gol saca una vida.</span></button>
+        <button data-game="volar"><canvas data-foto="volar" width="400" height="225"></canvas><b>A volar</b><span>Plataformas y poderes. Pierde el que sale volando de la pantalla.</span></button>
+        <button data-game="pinas"><canvas data-foto="pinas" width="400" height="225"></canvas><b>Clásico</b><span>Pelea de frente, con barra de vida, combos y remate.</span></button>
+        <button data-game="tiros"><canvas data-foto="tiros" width="400" height="225"></canvas><b>A los tiros</b><span>Duelos con el mouse. El que pierde elige una carta y mejora.</span></button>
+        <button data-game="verso"><canvas data-foto="verso" width="400" height="225"></canvas><b>A puro verso</b><span>Póker de mentirosos. Se apuestan piñas: el que pierde, reza.</span></button>
         <button data-game="truco"><canvas data-foto="truco" width="400" height="225"></canvas><b>Al truco</b><span>Truco argentino con señas y envido. Hasta 4 contra 4.</span></button>
         <button data-game="timba"><canvas data-foto="timba" width="400" height="225"></canvas><b>A la timba</b><span>Un casino de mentira y un usurero de verdad. Juntos o cada uno la suya.</span></button>
-        <button data-game="tejo"><canvas data-foto="tejo" width="400" height="225"></canvas><b>Al tejo</b><span>Deslizate en salvavidas hasta el triángulo y sacá a los demás.</span></button>
         <button data-game="tutti"><canvas data-foto="tutti" width="400" height="225"></canvas><b>Tutti Frutti</b><span>Una letra, cinco palabras y ¡basta! Después se vota cuáles valen.</span></button>
-        <button data-game="traicion"><canvas data-foto="traicion" width="400" height="225"></canvas><b>A traición</b><span>Tareas en una quinta, con un traidor escondido. De 4 a 8.</span></button>
-        <button data-game="esconder"><canvas data-foto="esconder" width="400" height="225"></canvas><b>A esconderse</b><span>Unos se disfrazan de cosas y otros los buscan. De 3 a 8.</span></button>
+        <button data-game="pulsador"><canvas data-foto="pulsador" width="400" height="225"></canvas><b>Al pulsador</b><span>Trivia con preguntas argentinas y las que escriban ustedes.</span></button>
       </div>
-      <p id="gmQ" role="status"></p>
       <h3 id="gmH">¿Cómo pelean?</h3>
       <div class="three" id="gmFight">
         <button data-gm="duel"><b>1 vs 1</b><span>Mano a mano.</span></button>
@@ -69,7 +72,7 @@
       <div class="three" id="gmParty" hidden>
         <button data-pn="4"><b>Corta</b><span>4 partidas. Unos 10 minutos.</span></button>
         <button data-pn="8"><b>Larga</b><span>8 partidas. Media hora, más o menos.</span></button>
-        <button data-pn="18"><b>Completa</b><span>18 partidas, para que salgan todos los juegos.</span></button>
+        <button data-pn="21"><b>Completa</b><span>21 partidas, para que salgan todos los juegos.</span></button>
       </div>
       <p id="gmP">Los lugares que falten los juega la compu.</p>
       <button class="back" data-go="title">Volver</button>
@@ -89,7 +92,24 @@
       <div id="cars" hidden></div>
       <p id="selTip" hidden></p>
       <div class="row" id="opts"></div>
-      <div class="row"><button class="back" id="bSelBack">Volver</button><button class="big" id="bLock">¡Listo!</button></div>
+      <div class="row"><button class="back" id="bSelBack">Volver</button><button id="bPreg" hidden>Sus preguntas</button><button class="big" id="bLock">¡Listo!</button></div>
+    </section>
+    <section id="preg" class="scr panel" hidden>
+      <h2>Preguntas del grupo</h2>
+      <p>Escribí preguntas sobre ustedes. Quedan guardadas en esta PC y nadie las ve hasta que salen en el juego. Online se juntan las de todos, y el que la escribió no la contesta.</p>
+      <div class="two">
+        <form id="fPreg" autocomplete="off">
+          <label for="pQ">Pregunta</label><input id="pQ" maxlength="110" spellcheck="false" placeholder="¿Quién rompió la parrilla en Año Nuevo?">
+          <label for="pA">La correcta</label><input id="pA" maxlength="34" spellcheck="false">
+          <label for="pB">Mal</label><input id="pB" maxlength="34" spellcheck="false">
+          <label for="pC">Mal</label><input id="pC" maxlength="34" spellcheck="false">
+          <label for="pD">Mal</label><input id="pD" maxlength="34" spellcheck="false">
+          <button class="big">Guardar</button>
+        </form>
+        <div><h3 id="pregN"></h3><ul id="pregL"></ul></div>
+      </div>
+      <p id="pregMsg" role="status"></p>
+      <button class="back" id="bPregBack">Volver</button>
     </section>
     <section id="help" class="scr panel" hidden>
       <div id="helpTop"><h2>Controles</h2><div class="row" id="helpGame"></div></div>

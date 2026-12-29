@@ -36,6 +36,7 @@ const Snd = {
       case 'pick': T(.07, 620, 640, .16, 'square'); this.tone(t + .07, .07, 820, 840, .16, 'square'); this.tone(t + .14, .16, 1240, 1250, .16, 'square'); break;
       case 'ledge': T(.08, 380, 240, .2, 'triangle'); break;
       case 'beep': T(.16, 880, 880, .22, 'square'); break;
+      case 'tic': T(.03, 900 + (pw || 0) * 700, 700, .13, 'square'); break;
       case 'kick': N(.08, 2400, 500, .6); T(.16, 330, 120, .7, 'triangle'); break;
       case 'parry': T(.4, 1900, 900, .3, 'triangle'); T(.3, 2500, 1300, .2, 'square'); N(.1, 7000, 3000, .3, 'highpass'); break;
       case 'crash': T(.35, 130, 30, 1); N(.35, 2500, 90, .9); break;

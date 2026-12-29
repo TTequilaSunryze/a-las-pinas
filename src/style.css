@@ -45,7 +45,7 @@ button:disabled{opacity:.45;cursor:default}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4em;width:100%}
 .three button{display:flex;flex-direction:column;gap:.5em;align-items:flex-start;justify-content:flex-start;text-align:left;padding:1em 1.1em;min-height:6.6em}
 .three b{font:400 1.45em/1.1 "Bowlby One",Impact,sans-serif;color:var(--sun)}.three span{font-weight:600}
-#modes{inset:5% 9%;padding:1.2em 2.2em;gap:.8em}.games button{display:flex;flex-direction:column;gap:.4em;align-items:flex-start;text-align:left;padding:.9em 1.1em}.games b{font:400 1.7em/1.1 "Bowlby One",Impact,sans-serif}.games button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--ink);outline:.18em solid var(--w)}.games button[aria-pressed=true]:focus-visible,.pad .games button:focus{outline:.24em solid var(--cel)}
+#modes{inset:5% 9%;padding:1.2em 2.2em;gap:.8em}
 #helpTop{display:flex;justify-content:space-between;align-items:center;width:100%}#help .pw{font-size:1.15em}#help .pw td{padding:.12em .5em .12em 0;line-height:1.15}#help .pw b{color:var(--w)}#selMode span{opacity:.4}#modes p{margin-top:.4em}
 #cards{display:flex;gap:.7em}
 #cards button{padding:0;width:7.2em;border-width:.18em;border-color:var(--ink);background:var(--ink);overflow:hidden;position:relative;font-size:1em}
@@ -80,23 +80,23 @@ kbd{font:700 .92em "Barlow Condensed",Arial,sans-serif;background:var(--w);color
 #select.kart #cards button{width:5.7em}#select.kart #cards b{font-size:.92em}#select.kart{gap:.5em}
 .fight.kart .corner{top:.7em;right:auto;left:50%;transform:translateX(-50%)}
 #gmKart button{display:flex;flex-direction:column;gap:.5em;align-items:flex-start;text-align:left;padding:1em 1.1em;min-height:6.6em}#gmKart b{font:400 1.45em/1.1 "Bowlby One",Impact,sans-serif;color:var(--sun)}#gmKart span{font-weight:600}
-.games b{color:inherit}.three.games button{min-height:7.4em}#helpO td:first-child{width:2.2em}#helpO td{vertical-align:middle}
+#helpO td:first-child{width:2.2em}#helpO td{vertical-align:middle}
 #ui.kart #end{padding-bottom:1.2em}#ui.kart #end h2{font-size:2.8em}
 .fight.kart.split .corner{top:50%;transform:translate(-50%,-50%)}
 #ui.kart.fin .corner{display:none}
 #ui.many #net{top:.7em;bottom:auto;left:6em}
 .gr{display:flex;gap:.8em;align-items:center}#select.many #cards button{width:5.7em}#select.many #cards b{font-size:.92em}#select.many #opts{row-gap:.5em}#select.many{gap:.5em}
 
-.three.games{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7em}.three.games button{padding:.8em .9em}.three.games span{font-size:.9em}.fight.pelotas .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.pelotas #net{left:1em;transform:none}#ui.pelotas #end{background:linear-gradient(0deg,rgba(8,14,24,.92),rgba(8,14,24,0) 40%)}
+.fight.pelotas .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.pelotas #net{left:1em;transform:none}#ui.pelotas #end{background:linear-gradient(0deg,rgba(8,14,24,.92),rgba(8,14,24,0) 40%)}
 body.mira #game{cursor:none}.fight.tiros .corner{display:none}#ui.tiros.fin .corner,#ui.tiros:not(.fight) .corner{display:flex}#ui.tiros.fin .corner{top:auto;bottom:1em;right:1em;transform:none}
 #helpC{max-height:25.5em;overflow-y:auto;width:100%;padding-right:.4em}#helpC td{vertical-align:middle}#helpC td:first-child{width:2.6em}#helpC i{font-style:normal;opacity:.7;font-size:.92em}
-#modes{padding:.9em 2em;gap:.55em}#modes h2{font-size:2.2em}#modes .games b{font-size:1.06em}#modes .three button,#modes #gmKart button{min-height:4.6em;padding:.65em .9em;gap:.3em}#modes #gmFight b,#modes #gmKart b{font-size:1.18em}#modes p{margin:0}
+#modes{padding:.9em 2em;gap:.55em}#modes h2{font-size:2.2em}#modes .three button,#modes #gmKart button{min-height:4.6em;padding:.65em .9em;gap:.3em}#modes #gmFight b,#modes #gmKart b{font-size:1.18em}#modes p{margin:0}
 #helpC,.panel{scrollbar-color:rgba(255,255,255,.45) transparent;scrollbar-width:thin}#helpC{max-height:29em}
 
 .fight.timba .corner{top:.45em;right:1em;transform:none}#ui.timba #net{top:4.4em;bottom:auto;left:1em;transform:none}#ui.timba.fin .corner{top:auto;bottom:1em;right:1em;transform:none}
 .fight.verso .corner{top:.7em;right:1em;transform:none}#ui.verso #net{top:4.2em;bottom:auto;left:1em;transform:none}#ui.verso.fin .corner{top:auto;bottom:1em;right:1em;transform:none}
-.three.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.5em}.fight.traicion .corner,.fight.esconder .corner{top:.7em;right:1em;transform:none}#ui.esconder #net{top:auto;bottom:4.4em;left:1em;transform:none}#ui.esconder.fin .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.traicion #net{top:15.9em;bottom:auto;left:.5em;transform:none;font-size:1em}#ui.traicion.fin .corner{top:auto;bottom:1em;right:1em;transform:none}.fight.fierros .corner{top:auto;bottom:.7em;right:auto;left:50%;transform:translateX(-50%)}.fight.fierros.split .corner{bottom:auto;top:50%;transform:translate(-50%,-50%)}#ui.fierros.fin .corner{display:none}#ui.fierros #net{top:3em;bottom:auto;left:50%;transform:translateX(-50%);opacity:.75}#ui.fierros #end{padding-bottom:1.2em}#ui.fierros #end h2{font-size:2.8em}#modes{inset:4% 5%}#cv{touch-action:manipulation}
-#modes .games b{font-size:.92em}#modes .games [data-game=pelotas] b{font-size:.74em;line-height:1.45}#select #selMode{gap:.4em;flex-wrap:nowrap}#select #selMode button{font-size:1.02em;padding:.25em .5em}#select #selTop h2{font-size:1.6em}
+.fight.traicion .corner,.fight.esconder .corner{top:.7em;right:1em;transform:none}#ui.esconder #net{top:auto;bottom:4.4em;left:1em;transform:none}#ui.esconder.fin .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.traicion #net{top:15.9em;bottom:auto;left:.5em;transform:none;font-size:1em}#ui.traicion.fin .corner{top:auto;bottom:1em;right:1em;transform:none}.fight.fierros .corner{top:auto;bottom:.7em;right:auto;left:50%;transform:translateX(-50%)}.fight.fierros.split .corner{bottom:auto;top:50%;transform:translate(-50%,-50%)}#ui.fierros.fin .corner{display:none}#ui.fierros #net{top:3em;bottom:auto;left:50%;transform:translateX(-50%);opacity:.75}#ui.fierros #end{padding-bottom:1.2em}#ui.fierros #end h2{font-size:2.8em}#modes{inset:4% 5%}#cv{touch-action:manipulation}
+#select #selMode{gap:.4em;flex-wrap:nowrap}#select #selMode button{font-size:1.02em;padding:.25em .5em}#select #selTop h2{font-size:1.6em}
 #selTop button,#selTop span{white-space:nowrap}#select.sala #selMode{gap:.35em}#select.sala #selMode button{font-size:.96em;padding:.25em .42em}#select.sala #selTop h2{font-size:1.2em}#select.sala #opts{gap:.45em .8em}#select.sala #opts .gr{gap:.45em}#select.sala #opts button{font-size:1.05em;padding:.2em .55em}
 
 /* menú principal */
@@ -109,9 +109,9 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 .fiesta b{font-size:1.4em;font-weight:400;line-height:1;text-shadow:.05em .07em 0 var(--ink)}.fiesta span{font:700 .8em "Barlow Condensed",Arial,sans-serif}
 #con{inset:17% 12%}#con p{max-width:38em}
 #modes{inset:2.5% 4%;padding:.8em 1.8em;gap:.5em}
-#modes .games button{padding:0 0 .6em;overflow:hidden;gap:.25em;min-height:0}#modes .games canvas{display:block;width:100%;height:auto;background:#2a2740}#modes .games b{padding:.2em .5em 0;font-size:.95em}#modes .games span{padding:0 .6em;font-size:.84em;line-height:1.12}
-#gParty{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.15em;text-align:left;min-height:4.9em;padding:.4em 1.1em;overflow:hidden;background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);border-color:var(--ink)}#gParty b{font:400 1.75em/1 "Bowlby One",Impact,sans-serif;text-shadow:.05em .07em 0 var(--ink)}#gParty span{width:19em;line-height:1.1;font-size:.95em}#gParty canvas{position:absolute;right:0;bottom:0;height:100%;width:auto}
-#gParty[aria-pressed=true]{outline:.18em solid var(--w)}#gParty[aria-pressed=true]:focus-visible,.pad #gParty:focus{outline:.24em solid var(--cel)}
+
+
+
 #modes #gmParty button{min-height:4.6em;padding:.65em .9em;gap:.3em}#modes #gmParty b{font-size:1.18em}
 /* tablero de la party */
 #party{justify-content:flex-end;align-items:center;gap:.55em;padding-bottom:.8em}
@@ -122,11 +122,10 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 #con .three b{font-size:1.25em;white-space:nowrap}
 #osm{margin-left:auto;opacity:.65;font-size:.72em;max-width:22em;text-align:right}
 
-/* la party y nueve juegos: dos filas de cinco */
-#modes{padding:.7em 1.8em .7em;gap:.45em}#modes .three.games{grid-template-columns:repeat(6,minmax(0,1fr));gap:.55em}#modes .games canvas{aspect-ratio:400/160;object-fit:cover}#modes .games button{padding-bottom:.35em;gap:.1em}#modes .games span{font-size:.86em;line-height:1.08}#modes .games b,#modes #gParty b{font-size:.8em;white-space:nowrap}#modes h2{font-size:1.75em}#modes>.back{margin-top:-2.6em;align-self:flex-end}#modes #gmP{min-height:1.6em}
-#modes #gParty{min-height:0;padding:0 0 .4em;justify-content:flex-start;gap:.15em;border-color:var(--w);background:linear-gradient(100deg,#c2352b,#a02a86 55%,#5a2fb0)}#modes #gParty canvas{position:static;height:auto;width:100%}#modes #gParty b{color:var(--sun)}#modes #gParty span{width:auto}#modes #gParty[aria-pressed=true]{background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);border-color:var(--ink);outline:.24em solid var(--sun)}
-#iTutti{position:absolute;left:45%;top:45%;width:2em;height:1.4em;padding:0;border:0;opacity:0;pointer-events:none;font-size:16px}
-#modes .three.games{grid-template-columns:repeat(7,minmax(0,1fr));gap:.45em}#modes .games b,#modes #gParty b{font-size:.74em}#modes .games [data-game=pelotas] b{font-size:.63em;line-height:1.7}#modes .games [data-game=esconder] b{font-size:.69em;line-height:1.55}#modes .games span{font-size:.82em}#modes .games canvas{aspect-ratio:400/208}
+#modes{padding:.7em 1.8em .7em;gap:.45em}#modes h2{font-size:1.75em}#modes>.back{margin-top:-2.6em;align-self:flex-end}#modes #gmP{min-height:1.6em}
+
+.invisible,#iTutti{position:absolute;left:45%;top:45%;width:2em;height:1.4em;padding:0;border:0;opacity:0;pointer-events:none;font-size:16px}
+
 .fight.tutti .corner{top:auto;bottom:.6em;right:1em;transform:none}#ui.tutti #net{left:1em;bottom:.6em;top:auto;transform:none}#ui.tutti.fin .corner{display:none}
 .fight.voley .corner,.fight.calle .corner,.fight.tenis .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.voley #net,#ui.calle #net,#ui.tenis #net{left:1em;transform:none}#ui.voley.fin .corner,#ui.calle.fin .corner,#ui.tenis.fin .corner{display:none}
 .corner [hidden]{display:none}
@@ -143,13 +142,26 @@ button.fiesta{display:flex;flex-direction:column;align-items:flex-start;gap:.1em
 #vols input{-webkit-appearance:none;appearance:none;width:100%;height:1.3em;border-radius:1em;border:.18em solid var(--w);background:linear-gradient(90deg,var(--sun) var(--v),#2c2a40 var(--v));cursor:pointer;margin:0}#vols input::-webkit-slider-thumb{-webkit-appearance:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--w);border:.22em solid var(--ink)}#vols input::-moz-range-thumb{width:1.4em;height:1.4em;border-radius:50%;background:var(--w);border:.22em solid var(--ink)}
 #pause{inset:17% 34%}
 
-#modes{inset:2% 2.2%;padding:.7em 1.3em}#modes .three.games{grid-template-columns:repeat(8,minmax(0,1fr));gap:.4em}#modes .games b,#modes #gParty b{font-size:.7em}#modes .games [data-game=pelotas] b{font-size:.6em;line-height:1.75}#modes .games [data-game=esconder] b,#modes .games [data-game=tenis] b{font-size:.65em;line-height:1.6}#modes .games span{font-size:.79em}#modes .games canvas{aspect-ratio:400/215}
+#modes{inset:2% 2.2%;padding:.7em 1.3em}
 #select #selMode{gap:.3em}#select #selMode button{font-size:.95em;padding:.25em .42em}
 .fight.tejo .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.tejo #net{left:1em;transform:none}#ui.tejo.fin .corner{display:none}#select #selMode{gap:.26em}#select #selMode button{font-size:.9em;padding:.25em .4em}
 
 /* party: elegir los juegos */
 #opts .ancho{flex-wrap:wrap;justify-content:center;gap:.35em .4em;max-width:72em}#opts .ancho button{padding:.18em .6em}
-/* 19 juegos: la tarjeta es la foto y el nombre, y abajo se lee de qué se trata el elegido */
-#modes .three.games{grid-template-columns:repeat(7,minmax(0,1fr));gap:.4em .5em}#modes .games canvas{aspect-ratio:400/222}#modes .games span{display:none}#modes .games button{padding-bottom:.3em}#modes .games b,#modes #gParty b,#modes .games [data-game] b{font-size:.8em;line-height:1.35;padding-top:.15em}#modes .games [data-game=pelotas] b{font-size:.67em;line-height:1.6}#modes .games [data-game=petardos] b,#modes .games [data-game=tenis] b,#modes .games [data-game=esconder] b{font-size:.7em;line-height:1.54}#modes #gmQ{color:var(--w);font-size:1.15em;min-height:1.3em;text-align:center;width:100%}
+
 .fight.truco .corner{top:.3em;bottom:auto;right:.9em;transform:none}.fight.aro .corner,.fight.petardos .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.aro #net,#ui.petardos #net,#ui.truco #net{left:1em;transform:none}#ui.aro.fin .corner,#ui.petardos.fin .corner,#ui.truco.fin .corner{display:none}
 #select:not(.sala) #selMode{gap:.22em}#select:not(.sala) #selMode button{font-size:.86em;padding:.25em .36em}#select:not(.sala) #selTop h2{font-size:1.5em}#helpTop #helpGame{gap:.25em}#helpTop #helpGame button{font-size:.84em;padding:.25em .34em}#helpTop h2{font-size:1.5em}
+
+/* menú de juegos: una solapa por tipo y tarjetas grandes con la foto */
+#modes{gap:.5em}#modes>.back{position:absolute;top:.75em;right:1.3em;margin:0}#tipos{display:flex;gap:.5em;justify-content:center;width:100%;margin-top:-2.75em}#tipos button{font:400 1.15em/1 "Bowlby One",Impact,sans-serif;padding:.5em 1em;min-height:0}#tipos button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--ink)}
+.games{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:.7em 1em;width:100%;min-height:26em}.games button{font-size:1em;width:19em;display:flex;flex-direction:column;align-items:flex-start;gap:.12em;text-align:left;padding:0 0 .5em;overflow:hidden;min-height:0}.games canvas{display:block;width:100%;aspect-ratio:400/158;object-fit:cover;background:#2a2740}.games b{font:400 1.2em/1.25 "Bowlby One",Impact,sans-serif;padding:.15em .6em 0;white-space:nowrap}.games span{font-weight:600;font-size:1.08em;line-height:1.08;padding:0 .75em;min-height:2.16em}
+.games.pocos button{width:22em}.games.pocos canvas{aspect-ratio:400/225}
+.games button[aria-pressed=true]{background:var(--sun);color:var(--ink);border-color:var(--ink);outline:.18em solid var(--w)}.games button:focus-visible,.pad .games button:focus{outline:.24em solid var(--cel)}
+#gParty{background:linear-gradient(100deg,#c2352b,#a02a86 55%,#5a2fb0)}#gParty b{color:var(--sun)}.games #gParty[aria-pressed=true]{background:linear-gradient(100deg,#ff4a3a,#d63aa0 45%,#7a3fe0);color:var(--w)}
+/* al elegir: primero el tipo y al lado los juegos de ese tipo */
+#select #selMode>button,#helpTop #helpGame>button{white-space:nowrap}#select #selMode .gr{gap:.3em;border-left:.16em solid rgba(255,255,255,.4);padding-left:.6em;margin-left:.2em}#select #selMode .gr span{display:none}#select #selMode>button{border-style:solid}#select #selMode>button[aria-pressed=true],#helpTop #helpGame>button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}#helpGame i{border-left:.16em solid rgba(255,255,255,.4);align-self:stretch;margin:0 .3em}
+#select:not(.sala) #selMode button,#helpTop #helpGame button{font-size:1.12em;padding:.25em .55em}#select.sala #selMode button{font-size:.98em}
+/* las preguntas del grupo */
+#preg{inset:5% 8%;gap:.7em}#preg p{max-width:52em}#fPreg{display:grid;grid-template-columns:auto 1fr;gap:.5em .8em;align-items:center}#fPreg label{font-size:1.2em;font-weight:700}#fPreg input{font:600 1.25em "Barlow Condensed",Arial,sans-serif;padding:.35em .6em;border-radius:.4em;border:.14em solid var(--w);background:#1d1a2c;color:var(--w);width:100%;min-width:0}#fPreg input:focus{outline:.18em solid var(--cel)}#fPreg #pA{border-color:#6cf08a}#fPreg .big{grid-column:2;justify-self:start;font-size:1.3em}
+#pregL{list-style:none;margin:.4em 0 0;padding:0 .4em 0 0;max-height:21em;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}#pregL li{display:flex;gap:.8em;align-items:center;justify-content:space-between;padding:.4em 0;border-bottom:.08em solid rgba(255,255,255,.22);font-size:1.1em}#pregL i{display:block;font-style:normal;color:#6cf08a}#pregL button{font-size:.9em;padding:.2em .6em;min-height:0}#pregMsg{min-height:1.3em;color:var(--sun);font-size:1.15em}
+.fight.impostor .corner{top:auto;bottom:.1em;right:1em;transform:none}.fight.pulsador .corner{top:.35em;right:1em;bottom:auto;transform:none}.fight.papa .corner{top:auto;bottom:1em;right:1em;transform:none}#ui.papa #net,#ui.impostor #net,#ui.pulsador #net{left:1em;transform:none}#ui.papa.fin .corner,#ui.impostor.fin .corner,#ui.pulsador.fin .corner{display:none}
