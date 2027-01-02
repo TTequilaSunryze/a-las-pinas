@@ -5,7 +5,7 @@
 const Tejo = (() => {
   const K = { U: 1, D: 2, L: 4, R: 8, OK: 16, IZ: 32, DE: 64 }, CN = ['El Crucero', 'La Pileta', 'La Costa', 'El Glaciar'], LI = [1, 2, 3];
   /* W medio ancho · ZF el fondo · ZC antes de acá no vale · ZA y ZB el triángulo, y hasta ZM el −10 */
-  const W = 3.3, ZF = 27.4, ZC = 11, ZA = 16, ZB = 23.8, ZM = 25.6, PE = .335, R = .5, FR = .0009, MU = [1, 1, 1, .62], RM = [1, 1, 1, .7874], TT = 1800, AN = 100, PX = 28;
+  const W = 3.3, ZF = 27.4, ZC = 11, ZA = 16, ZB = 23.8, ZM = 25.6, PE = .335, R = .5, FR = .0009, MU = [1, 1, 1, .62], RM = [1, 1, 1, .7874], TT = 1800, AN = 175, PX = 28;
   const TY = [{ n: 'Común', t: 'El de siempre' }, { n: 'Yunque', t: 'Pesa el cuádruple: empuja y no lo mueve nadie' }, { n: 'Resorte', t: 'Al que toca, lo manda a volar' }, { n: 'Ancla', t: 'Apretá otra vez mientras se desliza y frena' }];
   const emit = (s, k, o) => s.ev.push(Object.assign({ k }, o)), rnd = (s, n) => { s.rg = (Math.imul(s.rg, 1664525) + 1013904223) | 0; return (s.rg >>> 9) % n; }, go = (s, ph) => { s.ph = ph; s.pt = 0; }, len = (x, z) => Math.sqrt(x * x + z * z);
   const nd = n => n < 3 ? 4 : n < 5 ? 3 : 2, vel = pw => .09 + pw * .00015, alcance = pw => vel(pw) * vel(pw) / (2 * FR);
