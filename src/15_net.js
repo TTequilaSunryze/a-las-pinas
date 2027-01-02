@@ -1,7 +1,7 @@
 /* ===== ONLINE: sala de hasta 8 casas (WebRTC directo) + rollback =====
    El que crea la sala es el centro: cada amigo se conecta directo con su PC y ella reparte los botones.
    El servidor público de PeerJS solo los presenta; la pelea no pasa por ahí. */
-const VERSION = 'p24', MAXPC = 8;
+const VERSION = 'p25', MAXPC = 8;
 const NETCFG = {
   signal: 'wss://0.peerjs.com/peerjs',
   ice: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }],

@@ -5,7 +5,7 @@
 const Tejo = (() => {
   const K = { U: 1, D: 2, L: 4, R: 8, OK: 16, IZ: 32, DE: 64 }, CN = ['El Crucero', 'La Pileta', 'La Costa', 'El Glaciar'], LI = [1, 2, 3];
   /* W medio ancho · ZF el fondo · ZC antes de acá no vale · ZA y ZB el triángulo, y hasta ZM el −10 */
-  const W = 3.3, ZF = 27.4, ZC = 11, ZA = 16, ZB = 23.8, ZM = 25.6, PE = .335, R = .5, FR = .0009, MU = [1, 1, 1, .62], RM = [1, 1, 1, .7874], TT = 900, AN = 50, PX = 24;
+  const W = 3.3, ZF = 27.4, ZC = 11, ZA = 16, ZB = 23.8, ZM = 25.6, PE = .335, R = .5, FR = .0009, MU = [1, 1, 1, .62], RM = [1, 1, 1, .7874], TT = 1800, AN = 100, PX = 28;
   const TY = [{ n: 'Común', t: 'El de siempre' }, { n: 'Yunque', t: 'Pesa el cuádruple: empuja y no lo mueve nadie' }, { n: 'Resorte', t: 'Al que toca, lo manda a volar' }, { n: 'Ancla', t: 'Apretá otra vez mientras se desliza y frena' }];
   const emit = (s, k, o) => s.ev.push(Object.assign({ k }, o)), rnd = (s, n) => { s.rg = (Math.imul(s.rg, 1664525) + 1013904223) | 0; return (s.rg >>> 9) % n; }, go = (s, ph) => { s.ph = ph; s.pt = 0; }, len = (x, z) => Math.sqrt(x * x + z * z);
   const nd = n => n < 3 ? 4 : n < 5 ? 3 : 2, vel = pw => .09 + pw * .00015, alcance = pw => vel(pw) * vel(pw) / (2 * FR);
@@ -58,7 +58,7 @@ const Tejo = (() => {
       case 'intro': if (s.pt >= 100) { go(s, 'ronda'); emit(s, 'jronda', { n: 0 }); } break;
       case 'ronda': if (s.pt >= 100) turno(s); break;
       case 'turno': {
-        const p = s.p[s.tu], [v, e] = E[p.i], x = v & K.R ? 1 : v & K.L ? -1 : 0; if (x) { p.hl++; if (p.hl === 1 || p.hl > 10 && (p.hl & 1 || p.hl > 34)) p.an = Math.max(-AN, Math.min(AN, p.an + x)); } else p.hl = 0;
+        const p = s.p[s.tu], [v, e] = E[p.i], x = v & K.R ? 1 : v & K.L ? -1 : 0; if (x) { p.hl++; if (p.hl === 1 || p.hl > 10 && (p.hl & 1 || p.hl > 34)) p.an = Math.max(-AN, Math.min(AN, p.an + (p.hl > 55 ? 2 * x : x))); } else p.hl = 0;
         const m = v & K.DE ? 1 : v & K.IZ ? -1 : 0; if (m && s.pt % 2 === 0 && !p.ca) p.px = Math.max(-PX, Math.min(PX, p.px + m));
         if (!p.ca && e & (K.U | K.D)) { const u = e & K.D ? 1 : 3; do p.ty = (p.ty + u) % 4; while (p.ty && p.us >> p.ty & 1); emit(s, 'jelige', { i: p.i, n: p.ty }); }
         if (!p.ca && e & K.OK && s.pt > 12) { p.ca = 1; p.pw = 0; p.dir = 1; emit(s, 'jcarga', { i: p.i }); }

@@ -56,7 +56,7 @@ En el menú están separados por tipo: **Party**, **Deportes**, **Autos**, **Pel
 - **A esconderse**: todos contra todos, de 3 a 8, con 60, 90 o 120 segundos para buscar. Busca uno (dos, si son 5 o más) y se juegan las rondas que hagan falta para que a todos les toque una vez. Escondido se suma 1 cada 10 segundos, 1 por silbar y 5 por salvarse; buscando, 5 por cada uno (2 si ya te habían encontrado). Gana el que suma más. Con 3 o 4 se cierra la mitad de la quinta. Tampoco se juega entre varios en la misma PC.
 - **Tutti Frutti**: 1 vs 1 y todos contra todos (de 3 a 8), con 5 o 7 palabras, 60, 90 o 120 segundos y 2, 3, 5 u 8 rondas. Se juega con teclado, así que no va entre varios en la misma PC ni con joystick.
 - **A la timba**: de a dos o toda la barra (de 3 a 8), juntos o cada uno la suya, con 2, 3 o 4 noches de 60, 75 o 90 segundos. Con más de 4 no salen las mesas para uno solo.
-- **Al tejo**: 1 contra 1, equipos de hasta 4 contra 4 o todos contra todos de 3 a 8, a 1, 2 o 3 rondas. Si empatan, desempatan con un tiro.
+- **Al tejo**: 1 contra 1, equipos de hasta 4 contra 4 o todos contra todos de 3 a 8, a 1, 2 o 3 rondas. Si empatan, desempatan con un tiro. Hay 30 segundos para cada tiro.
 - **Al aro**: 1 vs 1 y por equipos (hasta 4 vs 4), a 11, 15, 21 o 30 puntos o hasta que se acabe el reloj. Si empatan, la próxima vale el partido.
 - **A los petardos**: 1 vs 1, por equipos (hasta 4 vs 4) y todos contra todos (de 3 a 8), a 1, 2, 3 o 5 rondas. Si los últimos caen juntos, gana el que más bajas lleva.
 - **Al truco**: 1 vs 1 y por equipos (hasta 4 vs 4), a 9, 15 o 30.
